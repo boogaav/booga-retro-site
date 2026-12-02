@@ -4,8 +4,7 @@
   "bio": {
     "builder": "Built with AI coding agents and shipped live. The generative ones first.",
     "media": "AI-made trailers, music videos and shows, from my own studio.",
-    "career": "Ten years of building communities: builders, partners, creators.",
-    "ask": "My clone, briefed on the fal role. The human is one email away."
+    "career": "Ten years of building communities: builders, partners, creators."
   },
   "bench": [
     "oursong",
@@ -19,12 +18,5 @@
     "zerion",
     "incognito",
     "por"
-  ],
-  "hello": "I'm Booga's clone, briefed on fal's Community Growth role. Ask me what I've done that fits.",
-  "openers": [
-    "Why would you fit fal?",
-    "What communities have you built?",
-    "What have you made with AI video?",
-    "How would you run a fal hackathon?"
   ]
 }
