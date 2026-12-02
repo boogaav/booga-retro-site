@@ -8,15 +8,15 @@
 <title>BOOGA — career, plotted</title>
 <meta name="description" content="Physicist (MSc), ecosystem operator by heart, founder by mindset. Nine years crypto-native — partnerships, builder programs, and a few industry-wide initiatives.">
 
-<link rel="canonical" href="https://booga.civ.fm/">
+<link rel="canonical" href="https://booga.me/">
 <link rel="icon" href="portrait.webp" type="image/webp">
 
 <meta property="og:type" content="profile">
-<meta property="og:site_name" content="booga.civ.fm">
-<meta property="og:url" content="https://booga.civ.fm/">
+<meta property="og:site_name" content="booga.me">
+<meta property="og:url" content="https://booga.me/">
 <meta property="og:title" content="BOOGA — career, plotted">
 <meta property="og:description" content="Physicist (MSc), ecosystem operator by heart, founder by mindset. Nine years crypto-native — partnerships, builder programs, and a few industry-wide initiatives.">
-<meta property="og:image" content="https://booga.civ.fm/og.png">
+<meta property="og:image" content="https://booga.me/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A minimal plot of career against time: roles as piecewise segments across deals, ecosystem, and company.">
@@ -26,7 +26,7 @@
 <meta name="twitter:creator" content="@boogaav">
 <meta name="twitter:title" content="BOOGA — career, plotted">
 <meta name="twitter:description" content="Physicist (MSc), ecosystem operator by heart, founder by mindset. Nine years crypto-native — partnerships, builder programs, and a few industry-wide initiatives.">
-<meta name="twitter:image" content="https://booga.civ.fm/og.png">
+<meta name="twitter:image" content="https://booga.me/og.png">
 <style>
   :root{
     --paper:#fbfaf7;
@@ -1238,7 +1238,7 @@ const BUILDER = [
     lead: 'An owned exchange on HyperEVM: one market, one button each way, and a live Bitcoin chart to call it on.',
     points: [],
     links: [
-      { label: 'mobile design · booga.civ.fm/yellowhands', href: 'https://booga.civ.fm/yellowhands/' },
+      { label: 'mobile design · booga.me/yellowhands', href: 'https://booga.me/yellowhands/' },
       { label: 'yellowhands.wtf', href: 'https://yellowhands.wtf/' }
     ]
   },
@@ -1256,7 +1256,7 @@ const BUILDER = [
     lead: 'Money with a longer view: one basket token, U, that keeps its purchasing power, and NIT to own and govern it. A clickable prototype of the app.',
     points: [],
     links: [
-      { label: 'booga.civ.fm/unit', href: 'https://booga.civ.fm/unit/#mobile' }
+      { label: 'booga.me/unit', href: 'https://booga.me/unit/#mobile' }
     ]
   },
   {
@@ -1715,7 +1715,7 @@ function wireProofs(scope) {
 
 /* the reader-view log lives on the clone service; nothing else calls it since the Ask tab went */
 const CLONE = 'https://booga-clone.fly.dev';
-/* reader view: booga.civ.fm/<slug> (via 404.html) or ?for=<slug> loads readers/<slug>.json */
+/* reader view: booga.me/<slug> (via 404.html) or ?for=<slug> loads readers/<slug>.json */
 const READER_SLUG = (new URLSearchParams(location.search).get('for') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
 let READER = null;
 const bioFor = (key, S) => (READER && READER.bio && READER.bio[key]) || S.bio;
