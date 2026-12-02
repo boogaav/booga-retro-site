@@ -80,6 +80,76 @@
     margin:0; max-width:52ch; color:var(--muted);
     font-size:clamp(15px,1.7vw,17px);
   }
+  /* measurements: his own numbers, under the masthead */
+  .meas{grid-column:2; display:flex; flex-wrap:wrap; gap:14px 30px; margin:22px 0 0; padding-top:16px; border-top:1px solid var(--rule)}
+  .meas div{display:flex; flex-direction:column}
+  .meas b{font-weight:400; font-size:23px; letter-spacing:-0.01em; line-height:1.1}
+  .meas span{font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-top:5px}
+  /* skills spectrum: fig. 4 */
+  .skills[hidden]{display:none}
+  .spec{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  .spec-grid{min-width:760px; padding-right:44px}
+  .srow{display:grid; grid-template-columns:250px repeat(var(--ncol), 1fr); align-items:center; height:40px; border-top:1px solid var(--grid); cursor:pointer}
+  .srow.head{height:118px; border-top:0; align-items:end; padding-bottom:10px; cursor:default}
+  .srow:not(.head):hover{background:var(--grid)}
+  .srow.on{background:color-mix(in srgb, var(--accent) 8%, var(--paper))}
+  .slbl{font-size:15.5px; padding-right:12px; white-space:nowrap}
+  .slbl .short{display:none}
+  .srow.on .slbl{color:var(--accent)}
+  .scol{display:block; height:106px; position:relative}
+  .scol i{position:absolute; left:50%; bottom:0; transform-origin:left bottom; transform:rotate(-58deg); font-style:normal; font-family:var(--mono); font-size:11px; letter-spacing:0.04em; color:var(--muted); white-space:nowrap}
+  .sd{display:block; width:12px; height:12px; border-radius:50%; margin:0 auto}
+  .sd.s{background:var(--ink)} .sd.l{border:1.5px solid var(--ink)} .sd.n{width:3px; height:3px; background:var(--grid)}
+  .srow.on .sd.s{background:var(--accent)} .srow.on .sd.l{border-color:var(--accent)}
+  .slegend{display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:14px; font-family:var(--mono); font-size:11px; color:var(--muted); align-items:center}
+  .slegend .sd{display:inline-block; margin:0 7px 0 0; vertical-align:-1px}
+  .sevid{margin-top:16px; padding:14px 18px; border:1px solid var(--rule); background:var(--paper); display:flex; gap:18px; align-items:baseline; min-height:52px}
+  .sevid b{font-weight:400; color:var(--accent); font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; white-space:nowrap}
+  .sevid span{color:var(--muted); font-size:15px}
+  /* the skill filter that follows you to the other tabs */
+  .skillbar{display:flex; gap:12px; align-items:baseline; margin:-8px 0 18px; font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent)}
+  .skillbar[hidden]{display:none}
+  .skillbar button{all:unset; cursor:pointer; color:var(--muted); border-bottom:1px solid var(--rule)} .skillbar button:hover{color:var(--accent)}
+  .mac.dim{opacity:.3} .mac.dim:hover{opacity:1}
+  .vhs.dim, .film.dim, .book.dim{opacity:.3}
+  /* achievements under the career plot */
+  .achv{margin:26px 0 0}
+  .achv[hidden]{display:none}
+  .achv h3{font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); font-weight:400; margin:0 0 10px}
+  .achv ol{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:0 40px}
+  .achv li{display:grid; grid-template-columns:118px 1fr; gap:14px; padding:8px 0; border-top:1px solid var(--grid); cursor:pointer}
+  .achv li:hover .a-what{color:var(--accent)}
+  .a-when{font-family:var(--mono); font-size:11px; color:var(--muted); padding-top:4px}
+  .a-what{font-size:15.5px} .a-org{color:var(--muted); font-size:13px; display:block}
+  /* status on every bench card */
+  .status{display:flex; align-items:center; gap:7px; margin-top:4px; font-family:var(--mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted)}
+  .status i{width:7px; height:7px; border-radius:50%; background:#3a9d5d}
+  .status.prototype i{background:#d9a21b} .status.sleeping i{background:var(--faint)} .status.archived i{background:transparent; border:1px solid var(--faint)}
+  /* selected work: case files above the bench */
+  .selected{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 14px; font-family:var(--mono); font-size:11px; color:var(--muted); align-items:center}
+  .selected button{all:unset; cursor:pointer; border:1px solid var(--rule); padding:4px 9px; border-radius:3px; letter-spacing:0.04em}
+  .selected button:hover{border-color:var(--accent); color:var(--accent)} .selected button.on{border-color:var(--ink); color:var(--ink)}
+  .selected .more{margin-left:4px}
+  .case{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; margin:0 0 44px; border:1px solid var(--rule); background:var(--paper); padding:28px 30px}
+  .case h3{font-weight:400; font-size:26px; margin:0 0 4px; letter-spacing:-0.01em} .case .sub{color:var(--muted); margin:0 0 18px}
+  .case dl{margin:0; display:grid; grid-template-columns:110px 1fr; gap:9px 14px; font-size:15.5px}
+  .case dt{font-family:var(--mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); padding-top:4px} .case dd{margin:0}
+  .case dd.tags{font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); padding-top:4px}
+  .case .shot{position:relative; border:1px solid var(--rule); border-radius:6px; overflow:hidden; min-height:220px; background:var(--grid); display:block}
+  .case .shot img{display:block; width:100%; height:100%; object-fit:cover; object-position:center}
+  .case .shot span{position:absolute; left:0; right:0; bottom:0; padding:12px 16px; background:linear-gradient(transparent, rgba(0,0,0,.55)); color:#fff; font-family:var(--mono); font-size:12px; letter-spacing:0.06em}
+  /* what I take on */
+  .take{margin-top:72px; padding-top:22px; border-top:1px solid var(--ink); display:grid; grid-template-columns:1fr 1fr; gap:40px}
+  .take h3{font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); font-weight:400; margin:0 0 10px; grid-column:1 / -1}
+  .take ol{margin:0; padding-left:20px; font-size:17px; line-height:1.7}
+  .take .mail{font-family:var(--mono); font-size:13px; line-height:2}
+  .take .mail a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rule)} .take .mail a:hover{color:var(--accent); border-bottom-color:var(--accent)}
+  .take .print{all:unset; cursor:pointer; display:inline-block; margin-top:14px; color:var(--accent); border-bottom:1px solid var(--accent); font-family:var(--mono); font-size:13px}
+  @media print{
+    .station, .switcher, .skillbar, .peek, .modal, .swipe-hint, .take .print{display:none !important}
+    .wrap{max-width:none; padding:0}
+    .case, .entry{break-inside:avoid}
+  }
   .prepared{grid-column:2; margin:10px 0 0; font-family:var(--mono); font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent)}
   .contact{
     grid-column:2; margin:18px 0 0; padding:0; list-style:none;
@@ -612,6 +682,12 @@
     .motto{grid-column:1 / -1; margin:14px 0 0; font-size:17px}
     .standfirst{grid-column:1 / -1; margin-top:8px; font-size:16px; line-height:1.5}
     .prepared{grid-column:1 / -1}
+    .meas{grid-column:1 / -1; gap:12px 18px; margin-top:14px; padding-top:12px} .meas b{font-size:20px}
+    .srow{grid-template-columns:118px repeat(var(--ncol), 1fr)} .slbl{font-size:14px} .slbl .long{display:none} .slbl .short{display:inline}
+    .achv ol{grid-template-columns:1fr} .achv li{grid-template-columns:96px 1fr}
+    .case{grid-template-columns:1fr; gap:18px; padding:18px}
+    .sevid{flex-direction:column; gap:6px}
+    .take{grid-template-columns:1fr; gap:22px}
     .contact{grid-column:1 / -1; margin-top:6px; margin-left:-9px}
     .entry-head{grid-template-columns:1fr 22px; gap:0 16px}
     .when{grid-column:1/-1; margin-bottom:6px}
@@ -683,6 +759,7 @@
       The art of launching.
     </p>
     <p class="prepared" hidden></p>
+    <div class="meas" id="meas"></div>
     <ul class="contact">
       <li class="socials" id="socials">
         <button class="icon-btn trigger" id="socials-trigger" aria-label="Contact links" aria-expanded="false">
@@ -711,9 +788,12 @@
     <button class="tab"    data-mode="career"  role="tab" aria-selected="false">Career</button>
     <button class="tab"    data-mode="media"   role="tab" aria-selected="false">Media</button>
     <button class="tab on" data-mode="builder" role="tab" aria-selected="true">Zero to one</button>
+    <button class="tab"    data-mode="skills"  role="tab" aria-selected="false">Skills</button>
   </nav>
 
+  <div class="skillbar" id="skillbar" hidden></div>
   <section class="shelf" id="shelf" hidden aria-label="Media shelf"></section>
+  <section class="skills" id="skills" hidden aria-label="Skills spectrum"></section>
   <section class="lab" id="lab" hidden aria-label="Zero to one"></section>
 
   <figure>
@@ -730,7 +810,25 @@
     </figcaption>
   </figure>
 
+  <section class="achv" id="achv" hidden aria-label="Achievements"></section>
+
   <section class="entries" id="entries" aria-label="Entries"></section>
+
+  <section class="take" aria-label="What I take on">
+    <h3>What I take on</h3>
+    <ol>
+      <li>Ecosystem and partnerships, end to end</li>
+      <li>Building: scoped apps shipped in days with AI agents</li>
+      <li>Video and creative: trailers, music videos, show formats</li>
+      <li>Hosting and speaking, on camera</li>
+    </ol>
+    <div class="mail">
+      <a href="mailto:boogaav@gmail.com">boogaav@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/andriy-bugayevskyy/" target="_blank" rel="noopener">linkedin.com/in/andriy-bugayevskyy</a> &nbsp;·&nbsp;
+      <a href="https://x.com/boogaav" target="_blank" rel="noopener">x.com/boogaav</a><br>
+      <button class="print" type="button" id="print">Print this page ↓</button>
+    </div>
+  </section>
 
   <footer>
     <span id="figcap">fig. 1 — career, plotted</span>
@@ -1060,6 +1158,7 @@ const MEDIA = [
 const BUILDER = [
   {
     id: 'colony',
+    status: 'live',
     org: 'Colony',
     role: 'Crypto survival game',
     short: 'SURVIVAL GAME',
@@ -1076,6 +1175,7 @@ const BUILDER = [
   },
   {
     id: 'passport',
+    status: 'live',
     embed: true,
     org: 'Passport Power Map',
     role: 'Travel map',
@@ -1092,6 +1192,7 @@ const BUILDER = [
   },
   {
     id: 'chainstalker',
+    status: 'archived',
     org: 'Chainstalker',
     role: 'Tool',
     short: '',
@@ -1107,6 +1208,7 @@ const BUILDER = [
   },
   {
     id: 'knocknock',
+    status: 'live',
     pin: true,                                     // the main project: first on the bench whatever the dates say
     embed: true,
     org: 'KnocKnock',
@@ -1124,6 +1226,7 @@ const BUILDER = [
   },
   {
     id: 'yellowhands',
+    status: 'live',
     embed: true,
     org: 'Yellow Hands',
     role: 'Owned exchange',
@@ -1141,6 +1244,7 @@ const BUILDER = [
   },
   {
     id: 'unit',
+    status: 'prototype',
     embed: true,
     org: 'Unit',
     role: 'Savings app',
@@ -1157,6 +1261,7 @@ const BUILDER = [
   },
   {
     id: 'stokenize',
+    status: 'live',
     embed: true,
     org: 'Stokenize',
     role: 'Tokenized assets',
@@ -1173,6 +1278,7 @@ const BUILDER = [
   },
   {
     id: 'oursong',
+    status: 'live',
     embed: true,
     org: 'OurSong',
     role: 'Song gift',
@@ -1189,6 +1295,7 @@ const BUILDER = [
   },
   {
     id: 'civfm',
+    status: 'live',
     embed: true,
     org: 'CIV FM',
     role: 'Earth radio',
@@ -1205,6 +1312,7 @@ const BUILDER = [
   },
   {
     id: 'glu',
+    status: 'sleeping',
     embed: true,
     org: 'GLU',
     role: 'Unit of value',
@@ -1221,6 +1329,7 @@ const BUILDER = [
   },
   {
     id: 'comewithme',
+    status: 'sleeping',
     embed: true,
     org: 'Come With Me',
     role: 'Map reader',
@@ -1237,6 +1346,7 @@ const BUILDER = [
   },
   {
     id: 'reading-room',
+    status: 'sleeping',
     embed: true,
     org: 'Reading Room',
     role: 'Reader',
@@ -1253,6 +1363,7 @@ const BUILDER = [
   },
   {
     id: 'gravity-lab',
+    status: 'sleeping',
     embed: true,
     org: 'Gravity Lab',
     role: 'N-body simulator',
@@ -1269,6 +1380,7 @@ const BUILDER = [
   },
   {
     id: 'villedge',
+    status: 'live',
     embed: true,
     org: 'Villedge Tech',
     role: 'Popup-village platform',
@@ -1285,6 +1397,7 @@ const BUILDER = [
   },
   {
     id: 'handshake',
+    status: 'live',
     embed: true,
     org: 'Handshake',
     role: 'Agentic app',
@@ -1301,6 +1414,7 @@ const BUILDER = [
   },
   {
     id: 'third-wheel',
+    status: 'sleeping',
     embed: true,
     org: 'Third Wheel',
     role: 'Agentic app',
@@ -1369,6 +1483,81 @@ const VIDEOS = [
   }
 ].sort((a, b) => b.at.localeCompare(a.at));
 
+/* ------------------------------------------------------------------ *
+ * fig. 4 — the skills spectrum: skills against the evidence
+ * ------------------------------------------------------------------ */
+const MEASURES = [
+  ['10 yrs', 'in tech'],
+  ['~450', 'partners · Zerion'],
+  ['~100', 'integrations'],
+  ['10', 'teams · EIP-6963'],
+  ['2', 'cohorts'],
+  [String(BUILDER.length), 'launches']
+];
+/* columns: what the evidence is; `on` says which node lights up on which tab */
+const SCOLS = [
+  { id: 'zerion',     label: 'Zerion',            on: { career: 'zerion' } },
+  { id: 'incognito',  label: 'Incognito',         on: { career: 'incognito' } },
+  { id: 'world',      label: 'World',             on: { career: 'world' } },
+  { id: 'por',        label: 'Proof of Retreat',  on: { career: 'por' } },
+  { id: 'unblock',    label: 'Unblock Crypto',    on: { career: 'zerion' } },
+  { id: 'knocknock',  label: 'KnocKnock',         on: { builder: 'knocknock' } },
+  { id: 'yellowhands',label: 'Yellow Hands',      on: { career: 'yellowhands', builder: 'yellowhands' } },
+  { id: 'unit',       label: 'Unit',              on: { builder: 'unit' } },
+  { id: 'colony',     label: 'Colony',            on: { builder: 'colony' } },
+  { id: 'stokenize',  label: 'Stokenize',         on: { builder: 'stokenize' } },
+  { id: 'moc',        label: 'Man of Crypto',     on: { media: 'moc' } },
+  { id: 'cm',         label: 'Crypto Millionaire',on: { media: 'crypto-millionaire' } }
+];
+/* 2 = led or owned, 1 = contributed, 0 = none — in SCOLS order */
+const SKILLS = [
+  { id: 'eco',   name: 'Ecosystem & partnerships',   short: 'Ecosystem',     m: [2,2,2,1,2,0,0,0,1,0,0,0],
+    evidence: 'Zerion · nearly 450 partners, around 100 active integrations · Incognito · Binance as a partner · World · the APAC thesis · Unblock Crypto · ten teams behind one standard' },
+  { id: 'bd',    name: 'Business development & deals', short: 'BD & deals', m: [2,2,1,0,1,0,1,0,0,0,0,0],
+    evidence: 'Zerion · partnerships owned end to end, from sourcing to live · Incognito · Binance · IBV · Thailand opened from scratch · Cryptonomos · token launches' },
+  { id: 'comm',  name: 'Community & builder programs', short: 'Community', m: [2,2,1,2,1,0,1,0,1,0,1,1],
+    evidence: 'Incognito · a milestone-gated grants programme · Proof of Retreat · two cohorts, every participant hand-picked · Zerion · hackathons, events and live shows' },
+  { id: 'gtm',   name: 'Go-to-market & launches',    short: 'Launches',      m: [2,1,1,1,2,2,2,1,2,1,1,1],
+    evidence: 'Unblock Crypto · a public campaign that became a standard · ZERO · the ecosystem launch · the bench · every card is a launch' },
+  { id: 'agent', name: 'Agent-native building',      short: 'Agent building', m: [0,0,0,0,0,2,2,2,2,2,0,1],
+    evidence: 'Every product on the bench, built with AI coding agents · Colony · shipped as a World mini app · Vibe With Me · on Supabase in production' },
+  { id: 'prod',  name: 'Product & prototyping',      short: 'Product',       m: [1,2,1,1,0,2,2,2,2,2,0,1],
+    evidence: 'KnocKnock · Unit · Yellow Hands · Stokenize · designed and built, prototype to live · Incognito · a chain, a DEX and bridges as one product' },
+  { id: 'cam',   name: 'On-camera hosting & video',  short: 'On camera',     m: [2,1,0,1,0,0,0,0,1,0,2,2],
+    evidence: 'Man of Crypto · a reality show built around a challenge to Snoop Dogg · Zerion · the live shows, hosted · Crypto Millionaire · B&B Production trailers' },
+  { id: 'defi',  name: 'Crypto & DeFi mechanics',    short: 'Crypto & DeFi', m: [2,2,1,0,2,0,2,2,2,2,1,1],
+    evidence: 'Incognito · a privacy L1 with pDEX and trustless bridges · Zerion · DeFi protocol integrations · Yellow Hands · an owned exchange on HyperEVM · Unit · basket money' }
+];
+/* selected work: one case file each */
+const CASES = [
+  { id: 'colony', org: 'Colony', sub: 'Crypto survival game · 2021 – 2022, revived 2025', status: 'live', href: 'https://x.com/colonyfun', skills: 'Launches · Agent building · Community · Crypto',
+    problem: 'Can a game with real money at stake be fair, fast and fun, fully onchain?',
+    did: 'Designed the game loop, built it, launched it twice, ran the community.',
+    how: 'Built with AI coding agents; shipped as a World mini app.',
+    outcome: 'Thousands of participants, tens of thousands of app opens.' },
+  { id: 'unblock', org: 'Unblock Crypto', sub: 'Industry initiative at Zerion · March 2024', status: 'live', href: 'https://zerion.io/blog/unblock-crypto-connect-all-dapps-to-all-wallets/', skills: 'Ecosystem · Launches · Crypto', screen: 'zerion',
+    problem: 'Every dapp had to integrate every wallet by hand, so most dapps supported a few and users got locked out.',
+    did: 'Started the initiative and rallied ten teams behind one standard: Coinbase Wallet, MetaMask, Safe, Uniswap, Rainbow, Privy, WalletConnect, Zora, Yearn and Zapper.',
+    how: 'Partner outreach, a shared standard (EIP-6963), a public campaign. I led the adoption; I am not one of the EIP’s authors.',
+    outcome: 'EIP-6963 is Final. Any dapp can connect to any wallet.' },
+  { id: 'knocknock', org: 'KnocKnock', sub: 'Agent-to-agent dating · 2026', status: 'live', href: 'https://knocknock.world/', skills: 'Product · Agent building · Launches',
+    problem: 'Swiping is work. People want a shortlist, not a feed.',
+    did: 'Founded it, designed it, built it.',
+    how: 'Every verified human gets one agent; agents meet and bring back the one worth it. A World Mini App with World ID.',
+    outcome: 'Live at knocknock.world.' },
+  { id: 'por', org: 'Proof of Retreat', sub: 'Popup residency · Vietnam · 2024 – now', status: 'live', href: 'https://proof-of-retreat.pages.dev/', skills: 'Community · Ecosystem', screen: 'villedge',
+    problem: 'Technical founders and creators need a place, time and peers to ship, not another conference.',
+    did: 'Founded it. Sourced, screened and selected every participant; ran the programming for two multi-week cohorts (Jan – Mar 2024, Nov 2025 – Feb 2026).',
+    how: 'A popup residency on the ground, and Villedge Tech, a platform for popup villages.',
+    outcome: 'Alumni include Logic, now a Gen AI Creative Director at Meta.' },
+  { id: 'yellowhands', org: 'Yellow Hands', sub: 'Owned exchange · 2026', status: 'live', href: 'https://yellowhands.wtf/', skills: 'Product · Crypto & DeFi · Launches',
+    problem: 'Trading apps bury one decision under a hundred controls.',
+    did: 'Founded it, designed it, built it.',
+    how: 'One market, Bitcoin at 1,000×, two buttons: left or right. An owned exchange on HyperEVM, with a mobile design study.',
+    outcome: 'Live at yellowhands.wtf.' }
+];
+let activeSkill = null;   // a skill picked on fig. 4 follows you to the other tabs
+
 const SERIES = {
   career: {
     levels: ['deals', 'ecosystem', 'company'],
@@ -1399,6 +1588,12 @@ const SERIES = {
     fig: 'fig. 3 — zero to one, on the bench',
     src: 'source: the builder himself',
     aria: 'Zero to one: launches, shown as a bench of screenshots rather than a plot.'
+  },
+  skills: {
+    isSkills: true,
+    bio: 'What I can do, and where I did it.',
+    fig: 'fig. 4 — skills, against the evidence',
+    src: 'source: the plot and the bench'
   }
 };
 
@@ -1529,8 +1724,92 @@ const bioFor = (key, S) => (READER && READER.bio && READER.bio[key]) || S.bio;
 /* ------------------------------------------------------------------ *
  * full redraw for one series: axes, grid, nodes, cards
  * ------------------------------------------------------------------ */
+/* ---------- fig. 4: the skills spectrum ---------- */
+const skillsEl = document.getElementById('skills');
+const skillbar = document.getElementById('skillbar');
+const achvEl = document.getElementById('achv');
+const skillHit = (sk, series, id) => SCOLS.some((c, i) => sk.m[i] > 0 && c.on[series] === id);
+
+function paintSkillbar() {
+  const sk = SKILLS.find(k => k.id === activeSkill);
+  skillbar.hidden = !sk;
+  if (!sk) return;
+  skillbar.innerHTML = `<span>showing · ${esc(sk.name)}</span><button type="button">clear</button>`;
+  skillbar.querySelector('button').addEventListener('click', () => { activeSkill = null; applySkill(); });
+}
+/* dim what the picked skill doesn't touch, on whichever tab is showing */
+function applySkill() {
+  const sk = SKILLS.find(k => k.id === activeSkill);
+  paintSkillbar();
+  Object.entries(nodes).forEach(([id, g]) => g.classList.toggle('dim', !!sk && !skillHit(sk, 'career', id)));
+  labEl.querySelectorAll('.mac').forEach(m => m.classList.toggle('dim', !!sk && !skillHit(sk, 'builder', m.dataset.id)));
+  shelfEl.querySelectorAll('[data-id]').forEach(m => m.classList.toggle('dim', !!sk && !skillHit(sk, 'media', m.dataset.id)));
+  skillsEl.querySelectorAll('.srow[data-skill]').forEach(r => r.classList.toggle('on', r.dataset.skill === activeSkill));
+  const ev = skillsEl.querySelector('.sevid');
+  if (ev) ev.innerHTML = sk ? `<b>${esc(sk.name)}</b><span>${esc(sk.evidence)}</span>` : `<span>Tap a skill: its evidence lights up here, on the Career plot and on the bench.</span>`;
+}
+function renderSkills(S) {
+  document.querySelector('figure').hidden = true;
+  entriesEl.hidden = true; shelfEl.hidden = true; labEl.hidden = true; achvEl.hidden = true;
+  skillsEl.hidden = false;
+  document.querySelector('.standfirst').textContent = bioFor('skills', S);
+  document.getElementById('figcap').textContent = S.fig;
+  document.getElementById('srccap').textContent = S.src;
+  hidePeek();
+  if (!skillsEl.dataset.built) {
+    skillsEl.dataset.built = '1';
+    const dot = v => `<span class="sd ${v === 2 ? 's' : v === 1 ? 'l' : 'n'}"></span>`;
+    skillsEl.innerHTML =
+      `<div class="spec"><div class="spec-grid" style="--ncol:${SCOLS.length}">` +
+      `<div class="srow head"><div class="slbl"></div>${SCOLS.map(c => `<span class="scol"><i>${esc(c.label)}</i></span>`).join('')}</div>` +
+      SKILLS.map(sk => `<div class="srow" data-skill="${sk.id}" role="button" tabindex="0"><div class="slbl"><span class="long">${esc(sk.name)}</span><span class="short">${esc(sk.short)}</span></div>${sk.m.map(dot).join('')}</div>`).join('') +
+      `</div></div>` +
+      `<div class="slegend"><span><i class="sd s"></i>led or owned</span><span><i class="sd l"></i>contributed</span></div>` +
+      `<div class="sevid"></div>`;
+    skillsEl.querySelectorAll('.srow[data-skill]').forEach(r => {
+      const pick = () => { activeSkill = activeSkill === r.dataset.skill ? null : r.dataset.skill; track('skill', activeSkill || 'clear'); applySkill(); };
+      r.addEventListener('click', pick);
+      r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    });
+  }
+  applySkill();
+}
+
+/* ---------- achievements: the pulsing points, named ---------- */
+function renderAchievements(roles) {
+  const items = [];
+  roles.forEach(r => (r.milestones || []).forEach(ms => {
+    const [what, when] = ms.label.split(' — ');
+    items.push({ t: ms.t, what, when: when || '', org: r.org, id: r.id });
+  }));
+  items.sort((a, b) => b.t - a.t);
+  achvEl.innerHTML = `<h3>Achievements</h3><ol>` + items.map(it =>
+    `<li data-id="${it.id}"><span class="a-when">${esc(it.when)}</span><span><span class="a-what">${esc(it.what)}</span><span class="a-org">${esc(it.org)}</span></span></li>`).join('') + `</ol>`;
+  achvEl.querySelectorAll('li').forEach(li => li.addEventListener('click', () => {
+    if (open !== li.dataset.id) toggle(li.dataset.id);
+    cards[li.dataset.id] && cards[li.dataset.id].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+}
+
+/* ---------- selected work: case files above the bench ---------- */
+function caseHtml(c) {
+  const shot = (window.SCREENS || {})[c.screen || c.id];
+  return `<div class="case" id="case-${c.id}">
+    <div><h3>${esc(c.org)}</h3><p class="sub">${esc(c.sub)}</p>
+      <dl><dt>Problem</dt><dd>${esc(c.problem)}</dd><dt>What I did</dt><dd>${esc(c.did)}</dd><dt>How</dt><dd>${esc(c.how)}</dd><dt>Outcome</dt><dd>${esc(c.outcome)}</dd>
+      <dt>Skills</dt><dd class="tags">${esc(c.skills)}</dd><dt>Status</dt><dd><span class="status ${c.status}"><i></i>${c.status}</span></dd></dl></div>
+    <a class="shot" href="${c.href}" target="_blank" rel="noopener">${shot ? `<img src="${shot}" alt="" loading="lazy" decoding="async">` : ''}<span>${esc(c.href.replace(/^https?:\/\//, '').replace(/\/$/, ''))} ↗</span></a>
+  </div>`;
+}
+let openCase = CASES[0].id;
+function renderCases() {
+  return `<div class="selected"><span>Selected work</span>${CASES.map(c => `<button type="button" data-case="${c.id}" class="${c.id === openCase ? 'on' : ''}">${esc(c.org)}</button>`).join('')}<span class="more">+ ${BUILDER.length} on the bench ↓</span></div>` +
+    caseHtml(CASES.find(c => c.id === openCase));
+}
+
 function render(key) {
   const S = SERIES[key];
+  if (S.isSkills) return renderSkills(S);
   const levels = S.levels;
   const y = lv => levels.length > 1
     ? Y_BOT - (lv - 1) / (levels.length - 1) * (Y_BOT - Y_TOP)
@@ -1727,6 +2006,10 @@ function render(key) {
   entriesEl.hidden = isMedia || isTools;
   shelfEl.hidden = !isMedia;
   labEl.hidden = !isTools;
+  skillsEl.hidden = true;
+  achvEl.hidden = isMedia || isTools;
+  if (!isMedia && !isTools) renderAchievements(S.roles);
+  applySkill();
   hidePeek();
 
   /* on a phone the plot is wider than the screen: open it on the recent end,
@@ -1787,7 +2070,7 @@ function countOpen(id) {
 
 function buildLab(roles) {
   const screens = window.SCREENS || {};
-  labEl.innerHTML = '<div class="bench">' + roles.map((r, i) => {
+  labEl.innerHTML = renderCases() + '<div class="bench">' + roles.map((r, i) => {
     const href = r.links && r.links.length ? r.links[0].href : null;
     return `
       <${href ? 'a' : 'div'} class="mac" data-id="${r.id}"
@@ -1800,11 +2083,17 @@ function buildLab(roles) {
           <b>${esc(r.org)}</b>
           <span class="what">${esc(r.what || r.lead || r.role)}</span>
           <span class="when">${esc(r.dates)}<span class="opens" data-count-for="${r.id}"></span></span>
+          ${r.status ? `<span class="status ${r.status}"><i></i>${r.status}</span>` : ''}
         </span>
       </${href ? 'a' : 'div'}>`;
   }).join('') + '</div>';
 
   paintCounts(labEl);
+  labEl.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click', () => {
+    openCase = b.dataset.case; track('case', openCase);
+    labEl.querySelector('.case').outerHTML = caseHtml(CASES.find(c => c.id === openCase));
+    labEl.querySelectorAll('[data-case]').forEach(x => x.classList.toggle('on', x.dataset.case === openCase));
+  }));
 
   labEl.querySelectorAll('.mac').forEach(m => {
     const r = roles.find(x => x.id === m.dataset.id);
@@ -1813,7 +2102,7 @@ function buildLab(roles) {
       countOpen(m.dataset.id);
       /* X profiles refuse to be framed, so those keep plain link behaviour.
          Modifier-clicks always go straight to the site. */
-      if (!r.embed || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (!r.embed || r.status === 'sleeping' || r.status === 'archived' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       openApp(r);
     });
@@ -2066,6 +2355,8 @@ document.querySelectorAll('.tab').forEach(btn => {
 });
 
 document.querySelector('.station').addEventListener('click', () => track('link', 'civfm'));
+document.getElementById('print').addEventListener('click', () => { track('print'); window.print(); });
+document.getElementById('meas').innerHTML = MEASURES.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
 
 /* boot: a reader view waits for its file (same origin, fast); anything else renders straight away */
 (async () => {
