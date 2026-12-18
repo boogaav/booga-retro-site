@@ -1,0 +1,43 @@
+<script>(()=>{
+const btn=document.getElementById('avatar'),img=btn.querySelector('img'),c=btn.querySelector('canvas'),gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:false});
+if(!gl)return;
+const program=gl.createProgram();
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(program,s)}
+shader(gl.VERTEX_SHADER,`attribute vec2 p;uniform vec2 angle;varying vec2 uv;
+void main(){
+uv=vec2(.5+p.x*.5,.5-p.y*.5);
+vec2 q=p+vec2(.018,-.09);
+float depth=.68*sqrt(max(.025,1.-dot(q*vec2(1.23,1.),q*vec2(1.23,1.))))-.31;
+depth+=.16*exp(-dot((q+vec2(0.,.35))*vec2(8.,5.),(q+vec2(0.,.35))*vec2(8.,5.)));
+vec2 a=cos(angle),b=sin(angle);
+float z=depth*a.x-q.x*b.x;
+gl_Position=vec4((vec2(q.x*a.x+depth*b.x,q.y*a.y+z*b.y)+vec2(0.,.035))*.94,0.,1.);
+}`);
+shader(gl.FRAGMENT_SHADER,`precision mediump float; varying vec2 uv; uniform sampler2D face; void main(){gl_FragColor=texture2D(face,uv);}`);
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
+gl.useProgram(program);
+const vertices=[];
+for(let i=0;i<80;i++)for(let j=0;j<80;j++)for(const [x,y] of [[0,0],[1,0],[0,1],[0,1],[1,0],[1,1]])vertices.push((i+x)/40-1,(j+y)/40-1);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(program,'p'),angle=gl.getUniformLocation(program,'angle');
+gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+let x=0,y=0,u=0,v=0,frame=0,ready=false,timer;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function paint(){frame=0;if(!ready)return;const f=reduced.matches?1:.19;x+=(u-x)*f;y+=(v-y)*f;
+gl.uniform2f(angle,x,y);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,vertices.length/2);
+if(Math.abs(x-u)+Math.abs(y-v)>.001)frame=requestAnimationFrame(paint)}
+function turn(a,b){clearTimeout(timer);u=Math.max(-.31,Math.min(.31,a));v=Math.max(-.18,Math.min(.18,b));if(!frame)frame=requestAnimationFrame(paint)}
+function home(){turn(0,0)}
+function move(e){let r=btn.getBoundingClientRect();turn(((e.clientX-r.left)/r.width-.5)*.62,(.5-(e.clientY-r.top)/r.height)*.36)}
+btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);move(e)};
+btn.onpointermove=e=>{if(e.buttons||!reduced.matches)move(e)};
+btn.onpointerleave=btn.onpointercancel=btn.onpointerup=home;
+btn.onclick=()=>{turn(.23,.1);timer=setTimeout(home,420)};
+btn.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-.3:e.key==='ArrowRight'?.3:0,e.key==='ArrowUp'?.16:e.key==='ArrowDown'?-.16:0);timer=setTimeout(home,700)}};
+c.onwebglcontextlost=()=>{img.style.opacity=1;c.hidden=true};
+img.decode().then(()=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);ready=true;paint();if(!gl.getError()){img.style.opacity=0;c.hidden=false}}).catch(()=>{});
+})();
+</script>
