@@ -19,7 +19,15 @@ widget = widget.replace(hook, """document.querySelectorAll('[data-quote]').forEa
 async function openChat(audio){""").replace('Hey, what brings you here?', 'What would you like me to work on? Tell me about the project and your timeline. To send me your brief for pricing, select Ask Dot before sending or email me below.')
 cards, entries = [], []
 categories = ['All','Products','Career & qualifications','Film & shows','Writing & maps']
-filters = ''.join(f'<button aria-pressed="{str(c=="All").lower()}">{escape(c)}</button>' for c in categories)
+def filter_button(category):
+    pressed = str(category == 'All').lower()
+    hint = ' aria-describedby="product-hint"' if category == 'Products' else ''
+    button = f'<button aria-pressed="{pressed}"{hint}>{escape(category)}</button>'
+    if hint:
+        return f'<span class="product-filter">{button}<span role="tooltip" id="product-hint">Products I’ve created from zero to one</span></span>'
+    return button
+
+filters = ''.join(map(filter_button, categories))
 for cat,title,copy,url,img in projects:
     assert cat in categories
     tag = 'a' if url else 'article'
