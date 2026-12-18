@@ -275,15 +275,17 @@ link.onclick=e=>{
 cinema.querySelector('button').onclick=()=>cinema.close()
 cinema.onclose=()=>{player.pause();player.removeAttribute('src');player.replaceChildren();player.load()}
 </script>
-<script>(()=>{
-const btn=document.getElementById('avatar'),img=btn.querySelector('img'),c=btn.querySelector('canvas'),gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:false});
+<script>function animatePortrait(btn){
+const img=btn.querySelector('img'),c=btn.querySelector('canvas'),gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:false});
 if(!gl)return;
 const program=gl.createProgram();
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(program,s)}
-shader(gl.VERTEX_SHADER,`attribute vec2 p;uniform vec2 angle;varying vec2 uv;
+shader(gl.VERTEX_SHADER,`attribute vec2 p;uniform vec2 angle;uniform float speech;varying vec2 uv;
 void main(){
 uv=vec2(.5+p.x*.5,.5-p.y*.5);
 vec2 q=p+vec2(.018,-.09);
+float jaw=exp(-dot((uv-vec2(.5,.715))*vec2(8.,13.),(uv-vec2(.5,.715))*vec2(8.,13.)));
+q.y-=speech*.032*jaw;
 float depth=.68*sqrt(max(.025,1.-dot(q*vec2(1.23,1.),q*vec2(1.23,1.))))-.31;
 depth+=.16*exp(-dot((q+vec2(0.,.35))*vec2(8.,5.),(q+vec2(0.,.35))*vec2(8.,5.)));
 vec2 a=cos(angle),b=sin(angle);
@@ -301,10 +303,12 @@ gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0)
 gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
 for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+const speech=gl.getUniformLocation(program,'speech');
+let opening=0;
 let x=0,y=0,u=0,v=0,frame=0,ready=false,timer;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function paint(){frame=0;if(!ready)return;const f=reduced.matches?1:.19;x+=(u-x)*f;y+=(v-y)*f;
-gl.uniform2f(angle,x,y);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,vertices.length/2);
+gl.uniform1f(speech,opening);gl.uniform2f(angle,x,y);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,vertices.length/2);
 if(Math.abs(x-u)+Math.abs(y-v)>.001)frame=requestAnimationFrame(paint)}
 function turn(a,b){clearTimeout(timer);u=Math.max(-.31,Math.min(.31,a));v=Math.max(-.18,Math.min(.18,b));if(!frame)frame=requestAnimationFrame(paint)}
 function home(){turn(0,0)}
@@ -316,50 +320,126 @@ btn.onclick=()=>{turn(.23,.1);timer=setTimeout(home,420)};
 btn.onkeydown=e=>{if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-.3:e.key==='ArrowRight'?.3:0,e.key==='ArrowUp'?.16:e.key==='ArrowDown'?-.16:0);timer=setTimeout(home,700)}};
 c.onwebglcontextlost=()=>{img.style.opacity=1;c.hidden=true};
 img.decode().then(()=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);ready=true;paint();if(!gl.getError()){img.style.opacity=0;c.hidden=false}}).catch(()=>{});
-})();
+return level=>{if(!reduced.matches){opening=level;if(!frame)frame=requestAnimationFrame(paint)}}
+}
+animatePortrait(document.getElementById('avatar'))
 </script>
 <!--dot-bridge--><style>
 #avatar{cursor:pointer}
 #avatar::after{content:"Talk to me";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);white-space:nowrap;border:2px solid #faf9f5;border-radius:25px;background:#244a40;color:white;padding:5px 10px;font:500 14px/1.2 Arial;text-transform:none;letter-spacing:0}
-#bridge{width:min(460px,96vw);height:min(670px,92dvh);max-height:none;max-width:none;overflow:hidden;background:#faf9f5;color:#20251f;border:1px solid #dadad2;border-radius:23px;padding:0;box-shadow:0 16px 80px #11201633}
-#bridge::backdrop{background:#12241d70;backdrop-filter:blur(5px)}
+#bridge{--size:clamp(120px,23dvh,176px);width:min(460px,96vw);height:min(672px,94dvh);max-width:none;max-height:none;padding:0;border:1px solid #dcdfd7;border-radius:26px;background:#faf9f5;color:#1c3028;box-shadow:0 25px 90px #12241d42;overflow:auto}
+#bridge::backdrop{background:#12241d75;backdrop-filter:blur(7px)}
 #bridge[open]{display:flex;flex-direction:column}
-#bridge button,#bridge input{font:15px Arial;letter-spacing:0;text-transform:none;background:white;border:1px solid #cbd2cc;border-radius:25px;color:#244a40;cursor:pointer;padding:9px 14px;min-height:42px}
-#bridge button:disabled{opacity:.55}
-#bridge button:hover,#bridge button[aria-pressed=true]{background:#e1eae4}
-#bridge .top,#bridge form,#bridge .actions{display:flex;gap:8px;align-items:center;padding:12px 16px}
-#bridge .top{border-bottom:1px solid #d8d8d0}
-#bridge .top img{width:62px;height:62px;object-fit:contain;border-radius:50%;background:#e9ece5;box-shadow:0 0 0 var(--pulse,0px) #57856c30;transition:box-shadow .1s}
-#bridge .top b{font:23px Georgia;letter-spacing:-.04em}
-#bridge small,#bridge #state{font:14px/1.4 Arial;color:#516456;display:block;text-transform:none;letter-spacing:0}
-#bridge #end{margin-left:auto}
-#bridge #log{flex:1;overflow:auto;overscroll-behavior:contain;padding:20px}
-#bridge #log p{font:16px/1.44 Arial;margin:0 0 16px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:96%;color:#212421;letter-spacing:0}
-#bridge #log .user{margin-left:auto;padding:9px 15px;border-radius:18px 18px 4px;background:#e3ece6;width:fit-content}
-#bridge .actions{padding-block:5px;flex-wrap:wrap}
-#bridge .actions button{font-size:14px;padding:6px 11px}
-#bridge input{flex:1;min-width:0;font-size:16px;cursor:text}
-#bridge #send{background:#244a40;color:white}
-#bridge .notice{padding:0 16px 16px;color:#686963}
-#bridge .notice a{text-decoration:underline}#bridge #forget{font-size:14px;text-decoration:underline;padding:0;min-height:26px;border:0;background:none}
-@media(prefers-reduced-motion:reduce){#bridge .top img{box-shadow:none}}
-@media(max-width:500px){#bridge .top b{font-size:20px}#bridge .top img{width:48px;height:48px}#bridge .actions,#bridge form{padding-inline:10px;gap:5px}#bridge .actions button{padding-inline:9px}}
+#bridge button{color:#244a40;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border-radius:30px}
+#bridge button:hover{background:#e4ebe4}
+#bridge button:disabled{opacity:.5;cursor:default}
+#bridge svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#bridge .top{flex:none;position:relative;display:flex;align-items:center;flex-direction:column;padding:16px 12px 18px;gap:14px;background:radial-gradient(ellipse at center,#e8eee4,transparent 70%)}
+#bridgeTitle{font:25px/1.25 Georgia,serif;letter-spacing:-.045em}
+#info,#end{position:absolute;top:9px}
+#info{left:10px}
+#end{right:10px}
+#bridge #head{position:relative;width:var(--size);height:var(--size);border-radius:50%;touch-action:pan-y;background:#e3e9de;box-shadow:0 0 0 5px #faf9f5,0 0 0 6px #cddace,0 0 0 calc(7px + var(--pulse,0px)) #7bb39540;transition:box-shadow .1s}
+#head img,#head canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:50%;pointer-events:none}
+#bridge #state{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;border-radius:30px;padding:7px 16px;background:#214d3f;color:white;font:600 16px/1.3 Arial}
+#state:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:#c2ebbd}
+#bridge[data-active] #state:before{background:#ffeb99;animation:blink 1.15s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.46;box-shadow:0 0 0 4px #ffeb9933}}
+#bridge #log{flex:1;min-height:88px;overflow-y:auto;overscroll-behavior:contain;border-block:1px solid #e1e4dc;background:#fffefa;padding:16px 20px}
+#bridge #log p{font:15px/1.45 Arial;margin:0 0 13px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:96%;color:#212421}
+#bridge #log p:last-child{margin-bottom:0}
+#bridge #log small{display:block;font:600 12px/1.5 Arial;color:#546c5d;margin-bottom:3px}
+#bridge #log .user{margin-left:auto;padding:8px 14px;border-radius:18px 18px 4px;background:#e3ece6;width:fit-content}
+#bridge .actions,#bridge form{display:flex;align-items:center;gap:10px;flex:none}
+#bridge .actions{justify-content:center;padding:12px 12px 10px}
+#bridge .actions button,#bridge input{background:#fff;border:1px solid #cbd2cc}
+#bridge .actions button[aria-pressed=true],#bridge #send{background:#244a40;color:#fff;border-color:#244a40}
+#bridge .actions button:hover{border-color:#244a40}
+#bridge .actions button[aria-pressed=false] .on,#bridge .actions button[aria-pressed=true] .off{display:none}
+#bridge #dot{padding:0 17px;font:15px Arial}
+#bridge form{padding:0 16px 16px}
+#bridge input{min-width:0;flex:1;height:46px;border-radius:25px;color:#18382f;padding:0 16px;font:16px Arial}
+#bridge #send{padding:0 19px;font:15px Arial}
+#bridge #notice,.handoff{position:absolute;z-index:4;border:1px solid #d1dacf;border-radius:16px;background:#fffefa;box-shadow:0 8px 30px #15372e22;padding:16px;color:#284036;font:14px/1.5 Arial;text-align:left}
+#bridge #notice{left:12px;right:12px;top:56px;max-height:65%;overflow:auto}
+#notice p{margin:0 0 10px}
+#bridge #forget,#notice a{font:14px Arial;text-decoration:underline;text-underline-offset:3px}
+.handoff{visibility:hidden;opacity:0;width:260px;pointer-events:none}
+#head .handoff{top:calc(100% + 64px);left:50%;transform:translateX(-50%)}
+#avatar .handoff{inset:calc(100% + 14px) -6px auto auto;width:min(260px,88vw);height:auto;letter-spacing:normal;text-transform:none}
+@media(hover:hover){#head:hover .handoff,#avatar:hover .handoff{visibility:visible;opacity:1}}
+#head:focus-visible .handoff,#avatar:focus-visible .handoff,#head[aria-expanded=true] .handoff{visibility:visible;opacity:1}
+#bridge.compact-chat{--size:74px}
+#bridge.compact-chat #notice{max-height:calc(100% - 60px)}
+#bridge.compact-chat .top{gap:8px;padding:10px}
+#bridge.compact-chat #head{display:none}
+@media(max-height:600px){#bridge{--size:90px}#bridge .top{padding:10px;gap:10px}#bridge .actions{padding:6px}#bridge form{padding-bottom:8px}}
+@media(max-height:450px){#bridge #head{display:none}#bridge .top{gap:5px;padding:7px}}
+@media(prefers-reduced-motion:reduce){#bridge[data-active] #state:before{animation:none}#bridge #head{transition:none;box-shadow:0 0 0 5px #e3e9de}}
 </style>
 <dialog id="bridge" aria-labelledby="bridgeTitle">
-<div class="top"><img alt=""><div><b id="bridgeTitle">Booga · AI</b><span id="state" role="status">Ready</span></div><button id="end">End</button></div>
-<div id="log" role="log" aria-live="polite"></div>
-<div class="actions"><button id="mic">Start mic</button><button id="speaker">Voice off</button><button id="dot" aria-pressed="false">Ask Dot</button></div>
+<div class="top">
+<b id="bridgeTitle">Booga · AI</b>
+<button id="info" aria-label="Chat information" title="Chat information" aria-controls="notice" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button>
+<button id="end" aria-label="End chat" title="End chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+<button id="head" aria-describedby="handoff" aria-label="Who responds to requests?" aria-controls="handoff" aria-expanded="false"><img alt=""><canvas hidden width="420" height="420"></canvas><span class="handoff" id="handoff">Booga AI collects requests. I personally review and reply to every request sent through Ask Dot. — Booga</span></button>
+<span id="state" role="status" aria-live="polite" aria-atomic="true">Ready</span>
+</div>
+<div id="notice" hidden>
+<p id="handoffInfo"></p>
+<p>The voice is AI-generated. OpenAI transcribes speech. Chats are saved for up to 7 days. I may review them.</p>
+<a href="mailto:boogaav@gmail.com">Email me</a> · <button id="forget">Forget on this device</button>
+</div>
+<div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+<div class="actions">
+<button id="mic" aria-label="Start microphone" title="Start microphone" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/><path class="off" d="M3 3l18 18"/></svg></button>
+<button id="speaker" aria-label="Turn voice on" title="Turn voice on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="M16 10l5 5m0-5-5 5"/></svg></button>
+<button id="dot" aria-pressed="false">Ask Dot</button>
+</div>
 <form><input aria-label="Message" maxlength="1000" placeholder="Type a message…" autocomplete="off" required><button id="send">Send</button></form>
-<small class="notice">AI voice · OpenAI transcribes speech. Chats are saved for up to 7 days. I may review them. <a href="mailto:boogaav@gmail.com">Email me</a> · <button id="forget">Forget on this device</button></small>
 </dialog>
 <script>
 (()=>{
-const el=id=>document.getElementById(id),d=el('bridge'),face=el('avatar'),mic=el('mic'),speaker=el('speaker'),dot=el('dot'),log=el('log'),form=d.querySelector('form'),input=form.querySelector('input'),state=s=>el('state').textContent=s
+const el=id=>document.getElementById(id),d=el('bridge'),face=el('avatar'),mic=el('mic'),speaker=el('speaker'),dot=el('dot'),log=el('log'),form=d.querySelector('form'),input=form.querySelector('input'),state=s=>{
+ el('state').textContent=s
+ d.toggleAttribute('data-active',s.endsWith('…'))
+}
 const base='https://booga-dot-bridge.boogaav.workers.dev/v1/'
 let greeting
 let token='',messages=[],pending=false,direct=false,sound=false,stream,ctx,raf,rec,busy=false,source,timer,poll,epoch=0,voice=0,play=0,started,dragged,activity,chunkStart
 let greetingTimer,waiting=false,transcribing=false
-const portrait=d.querySelector('img');portrait.src=face.querySelector('img').src
+const portrait=el('head'),info=el('info'),notice=el('notice')
+portrait.querySelector('img').src=face.querySelector('img').src
+const moveMouth=animatePortrait(portrait)||(()=>{})
+const note=el('handoff').textContent
+const tip=el('handoff').cloneNode(true)
+tip.id='portrait-tip';face.append(tip);face.setAttribute('aria-describedby',tip.id);face.removeAttribute('title')
+el('handoffInfo').textContent=note
+function toggleInfo(show){
+ notice.hidden=!show;info.setAttribute('aria-expanded',show)
+ portrait.setAttribute('aria-expanded','false')
+}
+info.onclick=()=>toggleInfo(notice.hidden)
+portrait.addEventListener('click',()=>portrait.setAttribute('aria-expanded',portrait.getAttribute('aria-expanded')!=='true'))
+d.addEventListener('click',e=>{
+ if(!info.contains(e.target)&&!notice.contains(e.target)&&!portrait.contains(e.target))toggleInfo(false)
+})
+d.addEventListener('cancel',e=>{
+ if(!notice.hidden||portrait.getAttribute('aria-expanded')==='true'){e.preventDefault();toggleInfo(false);info.focus()}
+})
+function fitChat(){
+ if(!d.open)return
+ const height=window.visualViewport?.height||innerHeight
+ d.classList.toggle('compact-chat',height<480)
+ d.style.maxHeight=Math.floor(height*.96)+'px'
+ log.scrollTop=log.scrollHeight
+}
+window.visualViewport?.addEventListener('resize',fitChat)
+function audioButton(button,on,label){
+ button.setAttribute('aria-pressed',on)
+ button.setAttribute('aria-label',label)
+ button.title=label
+}
 function store(k){token=k;try{localStorage.setItem('booga-bridge',k)}catch{}}
 try{token=localStorage.getItem('booga-bridge')||''}catch{}
 async function api(route,body){
@@ -379,12 +459,12 @@ function paint(){
  log.scrollTop=log.scrollHeight
  el('send').disabled=pending||busy;input.disabled=pending;dot.disabled=pending||busy
 }
-function setSound(on){sound=on;speaker.textContent=on?'Voice on':'Voice off';speaker.setAttribute('aria-pressed',on);if(!on)quiet()}
-function quiet(){play++;clearTimeout(greetingTimer);if(source){source.onended=null;source.stop();source=null}portrait.style.removeProperty('--pulse')}
+function setSound(on){sound=on;audioButton(speaker,on,on?'Turn voice off':'Turn voice on');if(!on)quiet()}
+function quiet(){play++;clearTimeout(greetingTimer);if(source){source.onended=null;source.stop();source=null}moveMouth(0);portrait.style.removeProperty('--pulse')}
 function stopMic(){
  voice++;cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());stream=null
  if(rec){rec.onstop=null;if(rec.state!=='inactive')rec.stop();rec=null}
- mic.textContent='Start mic';mic.setAttribute('aria-pressed','false');clearInterval(timer);quiet()
+ audioButton(mic,false,'Start microphone');clearInterval(timer);quiet()
 }
 function idle(){state(pending?'Awaiting review':stream?'Listening…':'Ready to type')}
 function reset(){epoch++;stopMic();clearTimeout(poll);ctx?.close();ctx=null;busy=false;transcribing=false;waiting=false;setSound(false)}
@@ -396,12 +476,12 @@ async function speak(m){
  const buf=await ctx.decodeAudioData(audio);if(tag!==play)return
  source=ctx.createBufferSource();source.buffer=buf;const analyser=ctx.createAnalyser();source.connect(analyser);analyser.connect(ctx.destination)
  const samples=new Uint8Array(analyser.frequencyBinCount)
- function pulse(){if(tag!==play||!source)return;analyser.getByteFrequencyData(samples);portrait.style.setProperty('--pulse',Math.round(samples[5]/26)+'px');requestAnimationFrame(pulse)}
- source.onended=()=>{source=null;portrait.style.removeProperty('--pulse');idle()};source.start();pulse();state('Speaking…')
+ function pulse(){if(tag!==play||!source)return;analyser.getByteFrequencyData(samples);moveMouth(Math.min(1,samples[8]/210));portrait.style.setProperty('--pulse',Math.round(samples[5]/26)+'px');requestAnimationFrame(pulse)}
+ source.onended=()=>{source=null;moveMouth(0);portrait.style.removeProperty('--pulse');idle()};source.start();pulse();state('Speaking…')
  }catch{if(tag===play)idle()}
 }
 function apply(data){
- messages=data.messages;pending=!!data.pending;paint();idle()
+ messages=data.messages;pending=!!data.pending;paint();if(!source&&el('state').textContent!=='Preparing voice…')idle()
  if(pending){stopMic();idle();clearTimeout(poll);const stamp=epoch
  poll=setTimeout(async()=>{if(stamp!==epoch||!d.open)return;try{const res=await api('messages');if(stamp===epoch){apply(res);if(!pending)speak(messages.at(-1))}}catch(e){state(e.message)}},8000)}
 }
@@ -421,7 +501,7 @@ async function listen(){
  if(v!==voice||!d.open||pending){s.getTracks().forEach(t=>t.stop());return}
  stream=s;const analyser=ctx.createAnalyser();analyser.fftSize=1024;ctx.createMediaStreamSource(s).connect(analyser)
  const samples=new Float32Array(analyser.fftSize)
- mic.textContent='Mute mic';mic.setAttribute('aria-pressed','true');idle()
+ audioButton(mic,true,'Mute microphone');idle()
  let last=0,onset=0,recording=false,parts=[]
  function start(){
  parts=[];rec=new MediaRecorder(s,{audioBitsPerSecond:40000});chunkStart=Date.now()
@@ -461,9 +541,9 @@ async function listen(){
 document.querySelectorAll('[data-quote]').forEach(btn=>btn.onclick=()=>openChat(false,true))
 async function openChat(audio,quote=false){
  if(d.open)return
- greeting=quote?'What would you like me to work on? Tell me about the project and your timeline. To send me your brief for pricing, select Ask Dot before sending or email me below.':'Hey, what brings you here?'
- const stamp=++epoch;d.showModal();waiting=true;messages=[];pending=false;direct=false;dot.setAttribute('aria-pressed','false');paint();input.value=quote?'I’d like a quote for ':'';el('send').disabled=true
- if(audio)listen();else input.focus()
+ greeting=quote?'What’s the project and when do you need it? Select Ask Dot to send me your brief for pricing.':'Hey, what brings you here?'
+ const stamp=++epoch;toggleInfo(false);state('Connecting…');d.showModal();fitChat();waiting=true;messages=[];pending=false;direct=false;dot.setAttribute('aria-pressed','false');paint();input.value=quote?'I’d like a quote for ':'';el('send').disabled=true
+ if(audio)listen();else input.focus({preventScroll:true})
  try{
  let data=token?await api('messages').catch(e=>{if(token)throw e}):null;
  if(!data){const r=await api('start',{});store(r.key);data={messages:[],connected:r.connected}}
@@ -480,8 +560,8 @@ el('end').onclick=()=>d.close()
 d.onclose=reset
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open)d.close()})
 window.addEventListener('pagehide',()=>{if(d.open){reset();d.close()}})
-mic.onclick=()=>{if(stream){if(transcribing){transcribing=busy=false;paint()}stopMic();idle()}else if(!pending&&!busy)listen()}
-speaker.onclick=()=>{if(!sound)wake();setSound(!sound);idle()}
+mic.onclick=()=>{if(busy&&!transcribing)return;if(stream){if(transcribing){transcribing=busy=false;paint()}stopMic();idle()}else if(!pending&&!busy)listen()}
+speaker.onclick=()=>{if(!sound)wake();setSound(!sound);if(!busy&&!waiting)idle()}
 dot.onclick=()=>{direct=!direct;dot.setAttribute('aria-pressed',direct);state(direct?'Next message goes to my inbox':'Ask the AI assistant')}
 form.onsubmit=e=>{e.preventDefault();if(busy)return;if(stream)stopMic();send(input.value)}
 input.onfocus=()=>{if(stream&&!busy){stopMic();idle()}}
