@@ -80,7 +80,7 @@ footer a:hover{text-decoration:underline}
 @media(max-width:760px){nav{height:74px}.hero{display:block;padding:22px 0 32px}.brand{font-size:26px;gap:8px}.brand span{font-size:13px;padding-left:9px}.cta{padding:12px 16px;font-size:15px;gap:10px}.hero h1{font-size:clamp(36px,10.9vw,65px);margin:20px 0 15px}.hero .cta{margin-top:18px}figure{aspect-ratio:1.38;margin-top:26px}.caption{bottom:8%;font-size:24px}.bar{left:auto;bottom:8%;gap:5px}.bar button{width:40px;height:40px}#work{padding:0 0 40px}.row{gap:16px;margin-bottom:20px}.filters button{padding:9px 12px;font-size:13px}.grid{grid-template-columns:1fr;gap:32px}.entry{display:block}.entry h3{margin:6px 0 8px}.bottom{padding:30px 22px}.list{margin-top:30px}}
 @media(max-width:370px){.caption{font-size:20px}.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){.card img{transition:none}}
-#career{margin-top:48px}
+#career{margin-top:28px}
 #career h2{font-size:clamp(31px,3.3vw,48px)}
 #career>p{margin:14px 0 26px}
 #career .kind{padding-right:18px;line-height:1.6}
@@ -102,9 +102,10 @@ footer a:hover{text-decoration:underline}
 #avatar:hover,#avatar:focus-visible{box-shadow:0 0 0 4px #dce8de}
 .filters{margin:0 0 24px;gap:8px}
 .filters button{min-height:42px}
-.filters>.selected-filter{background:#ffea99;border-color:#ffea99;color:#29372d;border-radius:6px;transform:rotate(-2deg);font:italic 18px/1.15 Georgia;letter-spacing:-.03em}
+.filters>.selected-filter{font:italic 18px/1.15 Georgia;letter-spacing:-.03em}
+.filters>.selected-filter[aria-pressed=true]{background:#ffea99;border-color:#ffea99;color:#29372d;border-radius:6px;transform:rotate(-2deg)}
 .filters>.selected-filter::before{content:'✳' / '';font:16px Arial;margin-right:7px}
-.filters>.selected-filter:hover,.filters>.selected-filter[aria-pressed=true]{border-color:#244a40;box-shadow:inset 0 0 0 1px #244a40}
+.filters>.selected-filter:hover{border-color:#244a40}
 #selected{color:#252522}
 .works{border-top:1px solid #d7d6cf}
 .works details{border-bottom:1px solid #dfded7}
@@ -126,7 +127,7 @@ footer a{text-decoration:underline;text-underline-offset:4px}
  .filters{display:grid;grid-template-columns:1fr 1.25fr;gap:7px;margin-bottom:18px}
  #product-hint{grid-column:1/-1;text-align:center}
  .filters button{padding:7px 4px;line-height:1.2}
- .filters>.selected-filter{font-size:16px}
+ .filters>.selected-filter{font-size:17px;grid-column:1/-1}.filters>.selected-filter[aria-pressed=true]{transform:rotate(-1deg)}
  .works summary{grid-template-columns:94px minmax(0,1fr) 12px;gap:10px}
  .works .count{font-size:29px}
  .works .count span{font-size:12px}
@@ -159,7 +160,7 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 <a href="https://screening.civ.fm/">Watch in Screeming Room ↗</a>
 </dialog>
 <section id="work" aria-label="Portfolio">
-<div class="filters" role="group" aria-label="Filter work"><button aria-pressed="true">All</button><button aria-pressed="false" class="selected-filter">Selected works</button><span class="product-filter"><button aria-pressed="false" aria-describedby="product-hint">Products</button><span role="tooltip" id="product-hint">Products I’ve created from zero to one</span></span><button aria-pressed="false">Career &amp; qualifications</button><button aria-pressed="false">Film &amp; shows</button><button aria-pressed="false">Writing &amp; maps</button></div>
+<div class="filters" role="group" aria-label="Filter work"><button aria-pressed="true" class="selected-filter">Selected works</button><span class="product-filter"><button aria-pressed="false" aria-describedby="product-hint">Products</button><span role="tooltip" id="product-hint">Products I’ve created from zero to one</span></span><button aria-pressed="false">Career &amp; qualifications</button><button aria-pressed="false">Film &amp; shows</button><button aria-pressed="false">Writing &amp; maps</button></div>
 <section id="selected" aria-label="Selected works"><div class=works><details><summary><span class=count>≈33M<span>monthly activity¹</span></span><span><strong>Unblock Crypto</strong><span>We bring 30+ teams together to fix connectivity issues for the entire industry.</span></span></summary><p>We tested 100 apps. In 43, people with multiple wallets could run into trouble. I published our findings and helped teams adopt a shared way to detect wallets. <a href="https://zerion.io/blog/unblock-crypto-connect-all-dapps-to-all-wallets/">Campaign ↗</a></p></details>
 <details><summary><span class=count>4,500+<span>protocols tracked</span></span><span><strong>Zerion</strong><span>I managed partnerships that let people buy, swap and move money between networks.</span></span></summary><p>The number describes what Zerion tracks today. My work included revenue-generating integrations with payment providers, trading services and cross-chain bridges. <a href="https://zerion.io/api/defi/">Protocol coverage ↗</a></p></details>
 <details><summary><span class=count>100K<span>users on World</span></span><span><strong>Colony</strong><span>I built a survival game with AI coding tools and ran its player community.</span></span></summary><p>The game reached 100,000 users in its first year on World. <a href="https://x.com/colonyfun">See the launch archive ↗</a></p></details>
@@ -168,8 +169,8 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 <details><summary><span class=count>2<span>media projects</span></span><span><strong>Man of Crypto &amp; ChainstalkerZ</strong><span>I co-created both projects to tell stories about crypto and the people behind it.</span></span></summary><p>Man of Crypto is a video series. ChainstalkerZ explores what people do on public blockchains. <a href="https://www.youtube.com/watch?v=2nvN0Zr7MdQ">Watch teaser ↗</a></p></details>
 <details><summary><span class=count>1<span>comic book</span></span><span><strong>Jackie Chain Adventure</strong><span>I wrote and co-created a comic book about crypto.</span></span></summary><p>We used Jackie’s story to introduce readers to an unfamiliar subject. </p></details>
 </div><aside>¹ Estimated combined monthly activity across three products that adopted the wallet standard around 2024. Audiences may overlap. The number of people directly affected by the campaign is unknown.</aside></section>
-<div class="row" id="catalog-heading"><h2>Projects<sup id="total" aria-live="polite">30</sup></h2></div>
-<div class="grid"><a href="https://oursong.world" class="card" data-type="Products"><div><img loading="lazy" class="" alt="" src="/img/screens/oursong.webp"></div><span class="kind">Products</span><h3>OurSong</h3><p>Turn a shared memory and someone’s favorite style of music into a song just for them.</p></a>
+<div class="row" id="catalog-heading" hidden><h2><span id="category-name"></span><sup id="total" aria-live="polite"></sup></h2></div>
+<div class="grid" hidden><a href="https://oursong.world" class="card" data-type="Products"><div><img loading="lazy" class="" alt="" src="/img/screens/oursong.webp"></div><span class="kind">Products</span><h3>OurSong</h3><p>Turn a shared memory and someone’s favorite style of music into a song just for them.</p></a>
 <a href="https://www.youtube.com/watch?v=DV15DUv47JY" class="card" data-type="Film &amp; shows"><div><img loading="lazy" class="" alt="" src="/img/films/hd/colony-film.jpg"></div><span class="kind">Film &amp; shows</span><h3>Colony · Battle for Survival</h3><p>I made the launch trailer for my onchain survival game. The challenge was to show what was at stake before explaining a single rule.</p></a>
 <a href="https://knocknock.world" class="card" data-type="Products"><div><img loading="lazy" class="" alt="" src="/img/screens/knocknock.webp"></div><span class="kind">Products</span><h3>KnocKnock</h3><p>Your AI dating agent meets other agents and suggests a shortlist of people to meet.</p></a>
 <a href="https://yellowhands.wtf" class="card" data-type="Products"><div><img loading="lazy" class="" alt="" src="/img/screens/yellowhands.webp"></div><span class="kind">Products</span><h3>Yellow Hands</h3><p>A Bitcoin exchange on HyperEVM with one market and two choices, up or down.</p></a>
@@ -196,9 +197,9 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 <a href="https://www.instagram.com/p/DYR79B0BzSU/" class="card" data-type="Film &amp; shows"><div><img loading="lazy" class="vertical" alt="" src="/img/films/hd/berlin.jpg"></div><span class="kind">Film &amp; shows</span><h3>Berlin Calling</h3><p>I made a vertical music video for Berlin Calling, released on Instagram.</p></a>
 <a href="https://boogaav.github.io/road-to-renaissance/" class="card" data-type="Writing &amp; maps"><div><img loading="lazy" class="" alt="" src="/img/peek/renaissance.webp"></div><span class="kind">Writing &amp; maps</span><h3>Road to Renaissance</h3><p>A book in progress. I publish the manuscript online as I write.</p></a>
 <a href="https://comewithme.booga.me" class="card" data-type="Writing &amp; maps"><div><img loading="lazy" class="" alt="" src="/img/screens/comewithme.webp"></div><span class="kind">Writing &amp; maps</span><h3>Come With Me</h3><p>Turn a public Google Maps list into a map you can filter.</p></a>
-<a href="https://screening.civ.fm" class="card" data-type="Film &amp; shows"><div><img loading="lazy" class="" alt="" src="/img/films/hd/screeming-room.jpg"></div><span class="kind">Film &amp; shows</span><h3>Screeming Room</h3><p>I collected four music videos in a single online screening room.</p></a></div><div class="list"><a href="https://open.spotify.com/artist/6fvDdlMvNQDuH67Ov1bsxN" class="entry" data-type="Film &amp; shows"><span class="kind">Film &amp; shows</span><h3>BOOGA · Music</h3><p>I release my music as BOOGA. Listen to the catalog on Spotify.</p></a>
+<a href="https://screening.civ.fm" class="card" data-type="Film &amp; shows"><div><img loading="lazy" class="" alt="" src="/img/films/hd/screeming-room.jpg"></div><span class="kind">Film &amp; shows</span><h3>Screeming Room</h3><p>I collected four music videos in a single online screening room.</p></a></div><div class="list" hidden><a href="https://open.spotify.com/artist/6fvDdlMvNQDuH67Ov1bsxN" class="entry" data-type="Film &amp; shows"><span class="kind">Film &amp; shows</span><h3>BOOGA · Music</h3><p>I release my music as BOOGA. Listen to the catalog on Spotify.</p></a>
 <article class="entry" data-type="Film &amp; shows"><span class="kind">Film &amp; shows</span><h3>Influencer Chess Club</h3><p>I run a chess club in Vietnam.</p></article></div>
-<section id="career"><h2>Career &amp; qualifications</h2>
+<section id="career" hidden><h2>Career &amp; qualifications</h2>
 <p>MSc in Physics · YC Startup School · Binance X Fellow</p>
 <a href="https://proofofretreat.me" class="entry"><span class="kind">Founder · 2024–present</span><h3>Proof of Retreat</h3><p>I co-organize a residency for founders in Vietnam. I select the participants and plan the weeks they spend living and building together.</p></a>
 <a href="https://world.org" class="entry"><span class="kind">APAC Ecosystem Lead · 2026</span><h3>World</h3><p>I mapped potential partners and developer communities for World’s expansion in Japan and Korea.</p></a>
@@ -223,17 +224,19 @@ const items=document.querySelectorAll('[data-type]')
 for(const btn of filters)btn.onclick=()=>{
  for(const b of filters)b.setAttribute('aria-pressed',b===btn)
  const category=btn.textContent
- const all=category==='All'
- const showCatalog=all||Array.from(items).some(item=>item.dataset.type===category)
- document.querySelector('#selected').hidden=!all&&category!=='Selected works'
- document.querySelector('#career').hidden=!all&&category!=='Career & qualifications'
- for(const el of document.querySelectorAll('#catalog-heading,.grid,.list'))el.hidden=!showCatalog
+ document.querySelector('#selected').hidden=category!=='Selected works'
+ document.querySelector('#career').hidden=category!=='Career & qualifications'
  let count=0
  for(const item of items){
-  item.hidden=btn.textContent!=='All'&&btn.textContent!==item.dataset.type
+  item.hidden=item.dataset.type!==category
   if(!item.hidden)count++
  }
+ document.querySelector('#catalog-heading').hidden=!count
+ document.querySelector('#category-name').textContent=category
  document.querySelector('#total').textContent=count
+ for(const group of document.querySelectorAll('#work .grid,#work .list')){
+  group.hidden=!group.querySelector('[data-type]:not([hidden])')
+ }
 }
 const films=[
  ['Pretend','pretend','pretend'],

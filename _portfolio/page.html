@@ -80,7 +80,7 @@ footer a:hover{text-decoration:underline}
 @media(max-width:760px){nav{height:74px}.hero{display:block;padding:22px 0 32px}.brand{font-size:26px;gap:8px}.brand span{font-size:13px;padding-left:9px}.cta{padding:12px 16px;font-size:15px;gap:10px}.hero h1{font-size:clamp(36px,10.9vw,65px);margin:20px 0 15px}.hero .cta{margin-top:18px}figure{aspect-ratio:1.38;margin-top:26px}.caption{bottom:8%;font-size:24px}.bar{left:auto;bottom:8%;gap:5px}.bar button{width:40px;height:40px}#work{padding:0 0 40px}.row{gap:16px;margin-bottom:20px}.filters button{padding:9px 12px;font-size:13px}.grid{grid-template-columns:1fr;gap:32px}.entry{display:block}.entry h3{margin:6px 0 8px}.bottom{padding:30px 22px}.list{margin-top:30px}}
 @media(max-width:370px){.caption{font-size:20px}.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){.card img{transition:none}}
-#career{margin-top:48px}
+#career{margin-top:28px}
 #career h2{font-size:clamp(31px,3.3vw,48px)}
 #career>p{margin:14px 0 26px}
 #career .kind{padding-right:18px;line-height:1.6}
@@ -102,9 +102,10 @@ footer a:hover{text-decoration:underline}
 #avatar:hover,#avatar:focus-visible{box-shadow:0 0 0 4px #dce8de}
 .filters{margin:0 0 24px;gap:8px}
 .filters button{min-height:42px}
-.filters>.selected-filter{background:#ffea99;border-color:#ffea99;color:#29372d;border-radius:6px;transform:rotate(-2deg);font:italic 18px/1.15 Georgia;letter-spacing:-.03em}
+.filters>.selected-filter{font:italic 18px/1.15 Georgia;letter-spacing:-.03em}
+.filters>.selected-filter[aria-pressed=true]{background:#ffea99;border-color:#ffea99;color:#29372d;border-radius:6px;transform:rotate(-2deg)}
 .filters>.selected-filter::before{content:'✳' / '';font:16px Arial;margin-right:7px}
-.filters>.selected-filter:hover,.filters>.selected-filter[aria-pressed=true]{border-color:#244a40;box-shadow:inset 0 0 0 1px #244a40}
+.filters>.selected-filter:hover{border-color:#244a40}
 #selected{color:#252522}
 .works{border-top:1px solid #d7d6cf}
 .works details{border-bottom:1px solid #dfded7}
@@ -126,7 +127,7 @@ footer a{text-decoration:underline;text-underline-offset:4px}
  .filters{display:grid;grid-template-columns:1fr 1.25fr;gap:7px;margin-bottom:18px}
  #product-hint{grid-column:1/-1;text-align:center}
  .filters button{padding:7px 4px;line-height:1.2}
- .filters>.selected-filter{font-size:16px}
+ .filters>.selected-filter{font-size:17px;grid-column:1/-1}.filters>.selected-filter[aria-pressed=true]{transform:rotate(-1deg)}
  .works summary{grid-template-columns:94px minmax(0,1fr) 12px;gap:10px}
  .works .count{font-size:29px}
  .works .count span{font-size:12px}
@@ -161,9 +162,9 @@ QUOTE
 <section id="work" aria-label="Portfolio">
 <div class="filters" role="group" aria-label="Filter work">FILTERS</div>
 <section id="selected" aria-label="Selected works">HIGHLIGHTS</section>
-<div class="row" id="catalog-heading"><h2>Projects<sup id="total" aria-live="polite">TOTAL</sup></h2></div>
-<div class="grid">CARDS</div><div class="list">ENTRIES</div>
-<section id="career"><h2>Career &amp; qualifications</h2>
+<div class="row" id="catalog-heading" hidden><h2><span id="category-name"></span><sup id="total" aria-live="polite"></sup></h2></div>
+<div class="grid" hidden>CARDS</div><div class="list" hidden>ENTRIES</div>
+<section id="career" hidden><h2>Career &amp; qualifications</h2>
 <p>MSc in Physics · YC Startup School · Binance X Fellow</p>
 ROLES
 </section></section>
@@ -180,17 +181,19 @@ const items=document.querySelectorAll('[data-type]')
 for(const btn of filters)btn.onclick=()=>{
  for(const b of filters)b.setAttribute('aria-pressed',b===btn)
  const category=btn.textContent
- const all=category==='All'
- const showCatalog=all||Array.from(items).some(item=>item.dataset.type===category)
- document.querySelector('#selected').hidden=!all&&category!=='Selected works'
- document.querySelector('#career').hidden=!all&&category!=='Career & qualifications'
- for(const el of document.querySelectorAll('#catalog-heading,.grid,.list'))el.hidden=!showCatalog
+ document.querySelector('#selected').hidden=category!=='Selected works'
+ document.querySelector('#career').hidden=category!=='Career & qualifications'
  let count=0
  for(const item of items){
-  item.hidden=btn.textContent!=='All'&&btn.textContent!==item.dataset.type
+  item.hidden=item.dataset.type!==category
   if(!item.hidden)count++
  }
+ document.querySelector('#catalog-heading').hidden=!count
+ document.querySelector('#category-name').textContent=category
  document.querySelector('#total').textContent=count
+ for(const group of document.querySelectorAll('#work .grid,#work .list')){
+  group.hidden=!group.querySelector('[data-type]:not([hidden])')
+ }
 }
 const films=[
  ['Pretend','pretend','pretend'],

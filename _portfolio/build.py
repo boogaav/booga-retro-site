@@ -9,9 +9,9 @@ def fragment(name):
 
 page = fragment('page')
 cards, entries = [], []
-categories = ['All','Selected works','Products','Career & qualifications','Film & shows','Writing & maps']
+categories = ['Selected works','Products','Career & qualifications','Film & shows','Writing & maps']
 def filter_button(category):
-    pressed = str(category == 'All').lower()
+    pressed = str(category == 'Selected works').lower()
     hint = ' aria-describedby="product-hint"' if category == 'Products' else ''
     if category == 'Selected works':
         hint = ' class="selected-filter"'
@@ -38,6 +38,6 @@ for role,title,copy,url in career:
     tag = 'a' if url else 'article'
     href = f' href="https://{escape(url)}"' if url else ''
     roles.append(f'<{tag}{href} class="entry"><span class="kind">{escape(role)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>')
-for key,value in dict(ROLES='\n'.join(roles),QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',TOTAL=str(len(projects)),FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),INTRODUCTION=fragment('intro'),HIGHLIGHTS=fragment('selected'),PORTRAIT_SCRIPT=fragment('portrait'),WIDGET=fragment('assistant')).items():
+for key,value in dict(ROLES='\n'.join(roles),QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),INTRODUCTION=fragment('intro'),HIGHLIGHTS=fragment('selected'),PORTRAIT_SCRIPT=fragment('portrait'),WIDGET=fragment('assistant')).items():
     page = page.replace(key,value)
 (root/'index.html').write_text(page)
