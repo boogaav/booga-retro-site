@@ -40,4 +40,5 @@ for role,title,copy,url in career:
     roles.append(f'<{tag}{href} class="entry"><span class="kind">{escape(role)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>')
 for key,value in dict(ROLES='\n'.join(roles),QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),INTRODUCTION=fragment('intro'),HIGHLIGHTS=fragment('selected'),PORTRAIT_SCRIPT=fragment('portrait'),WIDGET=fragment('assistant')).items():
     page = page.replace(key,value)
-(root/'index.html').write_text(page)
+from measure import label
+(root/'index.html').write_text(label('Home',page)[0])

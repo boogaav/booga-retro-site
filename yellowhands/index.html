@@ -4,22 +4,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><title>Yellow Hands · Mobile design preview</title>
 <link rel="stylesheet" href="preview.css">
+<script defer src="/metrics.js" data-page="Yellow Hands"></script>
 </head>
 <body>
 <aside class="review" aria-label="Design review controls">
-  <a class="review-brand" href="#trading"><img src="assets/logo.png" alt="">YELLOW HANDS</a>
+  <a class="review-brand" href="#trading" data-metric="YELLOW HANDS"><img src="assets/logo.png" alt="">YELLOW HANDS</a>
   <span class="review-kicker">MOBILE VISION / 04</span>
   <h1>One rhythm.<br>Every screen.</h1>
   <p>A design prototype with sample data. No live prices, authentication, transactions or messages.</p>
-  <a class="figma-link" href="final-review.html">Review the final revisions ↗</a><div class="review-pages" id="review-pages"></div>
-  <div class="review-states"><label for="preview-state">Preview a state</label><select id="preview-state"><option value="normal">Ready to trade</option><option value="signedout">Signed out</option><option value="stale">Price feed delayed</option><option value="empty">Empty leaderboard</option><option value="board-error">Rankings unavailable</option><option value="low">Insufficient Money balance</option><option value="backing">Treasury verification unavailable</option><option value="owner">Owner liquidity controls</option></select></div>
-  <div class="review-controls"><span class="review-kicker">SIMULATE EXTERNAL EVENTS</span><button data-demo="approve">Owner approves withdrawal</button><button data-demo="hold">Owner holds withdrawal</button><button data-demo="receipt">Confirm blockchain receipt</button><button data-demo="elapsed">Advance open trade by 30s</button><button data-demo="reset">Reset preview</button></div>
-  <a class="figma-link" href="https://www.figma.com/design/3ogANHw8NulzdMaQMHxYcU" target="_blank" rel="noopener">Profile design in Figma ↗</a>
+  <a class="figma-link" href="final-review.html" data-metric="Review the final revisions">Review the final revisions ↗</a><div class="review-pages" id="review-pages"></div>
+  <div class="review-states"><label for="preview-state">Preview a state</label><select id="preview-state" data-metric="Preview state"><option value="normal">Ready to trade</option><option value="signedout">Signed out</option><option value="stale">Price feed delayed</option><option value="empty">Empty leaderboard</option><option value="board-error">Rankings unavailable</option><option value="low">Insufficient Money balance</option><option value="backing">Treasury verification unavailable</option><option value="owner">Owner liquidity controls</option></select></div>
+  <div class="review-controls"><span class="review-kicker">SIMULATE EXTERNAL EVENTS</span><button data-demo="approve" data-metric="approve">Owner approves withdrawal</button><button data-demo="hold" data-metric="hold">Owner holds withdrawal</button><button data-demo="receipt" data-metric="receipt">Confirm blockchain receipt</button><button data-demo="elapsed" data-metric="elapsed">Advance open trade by 30s</button><button data-demo="reset" data-metric="reset">Reset preview</button></div>
+  <a class="figma-link" href="https://www.figma.com/design/3ogANHw8NulzdMaQMHxYcU" target="_blank" rel="noopener" data-metric="Profile design in Figma">Profile design in Figma ↗</a>
 </aside>
-<div class="mobile-review"><span>Design preview · sample data</span><button id="review-toggle" aria-label="Show design review controls">☷</button></div>
+<div class="mobile-review"><span>Design preview · sample data</span><button id="review-toggle" aria-label="Show design review controls" data-metric="Show design review controls">☷</button></div>
 <section class="device" aria-label="Yellow Hands mobile prototype">
   <header class="telegram-chrome"><span aria-hidden="true">9:41</span><span aria-hidden="true">▰ ▰ ▱</span></header>
-  <div class="telegram-title"><button class="icon" data-action="leave" aria-label="Close preview app"></button><strong>Yellow Hands</strong><button class="icon" data-action="menu" aria-label="Open app settings"></button></div>
+  <div class="telegram-title"><button class="icon" data-action="leave" aria-label="Close preview app" data-metric="Close preview app"></button><strong>Yellow Hands</strong><button class="icon" data-action="menu" aria-label="Open app settings" data-metric="Open app settings"></button></div>
   <main id="screen" tabindex="-1"></main>
   <footer id="footer" class="app-footer"></footer>
   <div class="home-indicator" aria-hidden="true"></div>

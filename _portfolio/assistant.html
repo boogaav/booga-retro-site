@@ -163,7 +163,7 @@ async function send(text){
  quiet();const stamp=epoch;busy=true;activity=Date.now();input.value=''
  const id=crypto.randomUUID(),body={text:text.trim().slice(0,1000),id,dot:direct}
  messages.push({...body,role:'user'});paint();state(direct?'Sending for review…':'Thinking…')
- try{const data=await api('messages',body);if(stamp!==epoch)return;busy=false;apply(data);if(!pending)speak(messages.at(-1))}
+ try{const data=await api('messages',body);if(stamp!==epoch)return;busy=false;window.boogaEvent?.('Message accepted');if(body.dot)window.boogaEvent?.('Review requested');apply(data);if(!pending)speak(messages.at(-1))}
  catch(e){if(stamp===epoch){busy=false;messages.pop();input.value=text;paint();stopMic();state(e.message)}}
 }
 async function listen(){
@@ -215,7 +215,7 @@ document.querySelectorAll('[data-quote]').forEach(btn=>btn.onclick=()=>openChat(
 async function openChat(audio,quote=false){
  if(d.open)return
  greeting=quote?'What’s the project and when do you need it? Select Ask Dot to send me your brief for pricing.':'Hey, what brings you here?'
- const stamp=++epoch;toggleInfo(false);state('Connecting…');d.showModal();fitChat();waiting=true;messages=[];pending=false;direct=false;dot.setAttribute('aria-pressed','false');paint();input.value=quote?'I’d like a quote for ':'';el('send').disabled=true
+ const stamp=++epoch;toggleInfo(false);state('Connecting…');d.showModal();window.boogaEvent?.('Chat opened');fitChat();waiting=true;messages=[];pending=false;direct=false;dot.setAttribute('aria-pressed','false');paint();input.value=quote?'I’d like a quote for ':'';el('send').disabled=true
  if(audio)listen();else input.focus({preventScroll:true})
  try{
  let data=token?await api('messages').catch(e=>{if(token)throw e}):null;

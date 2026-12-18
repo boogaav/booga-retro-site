@@ -61,16 +61,17 @@ footer{border-top:1px solid var(--line);border-bottom:0;height:75px}
 @media(max-width:850px){
 body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-size:clamp(56px,14vw,82px);margin:22px 0}.lead{font-size:25px}.copy{font-size:17px}.examples{margin:30px 0 38px}.examples span{font-size:15px;margin-left:-21%}.steps{display:block}.steps article+article{margin-top:25px}h2{font-size:34px}.jump{display:flex;width:fit-content}aside{scroll-margin:16px;padding:22px}section{padding:30px 0}footer{font-size:13px}}
 </style>
+<script defer src="/metrics.js" data-page="Build"></script>
 </head>
 <body>
-<nav><a class="logo" href="/">Booga</a><a href="/#work">View my work ↗</a></nav>
+<nav><a class="logo" href="/" data-metric="Booga">Booga</a><a href="/#work" data-metric="View my work">View my work ↗</a></nav>
 <main>
 <div>
 <div class="person"><img src="/portrait.webp" alt=""><div>Hi, I’m Booga.<span>I’ll be your creative director.</span></div></div>
 <h1>Build With<br><em>Booga</em></h1>
 <p class="lead">You’ve been staring at your project for weeks. Let me see it for the first time.</p>
 <p class="copy">Bring a half-built app, a rough cut or a sketch. I’ll review your work, show you where I got stuck and help you decide what to keep, what to cut and what to try next.</p>
-<a href="#apply" class="jump pill">Apply to join ↓</a>
+<a href="#apply" class="jump pill" data-metric="Apply to join ↓">Apply to join ↓</a>
 <div class="examples"><img alt="OurSong app" src="/img/screens/oursong.webp"><img alt="Still from my Handshake trailer" src="/img/films/hd/handshake-film.jpg"><span>Apps &amp; films</span></div>
 </div>
 <aside id="apply" aria-labelledby="form-title">
@@ -87,11 +88,11 @@ body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-s
 <input type="url" id="link" maxlength="210" pattern="https?://.+" placeholder="https://" inputmode="url">
 <label for="ask">Where would you like my input?</label>
 <textarea id="ask" required maxlength="360" rows="3" placeholder="For example, people try the demo but never come back."></textarea>
-<button class="pill" id="submit" disabled>Send application →</button>
+<button class="pill" id="submit" disabled data-metric="submit">Send application →</button>
 <small>Sent to my private inbox and stored there for up to 7 days. Share only work you’re comfortable showing me.</small>
 </form>
 <p id="status" role="status" tabindex="-1"></p>
-<p id="contact">Prefer email? <a href="mailto:boogaav@gmail.com?subject=Build%20With%20Booga">boogaav@gmail.com</a></p>
+<p id="contact">Prefer email? <a href="mailto:boogaav@gmail.com?subject=Build%20With%20Booga" data-metric="Email">boogaav@gmail.com</a></p>
 </aside>
 </main>
 <section>
@@ -102,7 +103,7 @@ body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-s
 <article><h3>Between sessions</h3><p>Share revisions in the private group, see what others are making and use the prompts and workflows I use on my own projects.</p></article>
 </div>
 </section>
-<footer><a href="/">← Back to Booga</a><a href="mailto:boogaav@gmail.com">boogaav@gmail.com</a></footer>
+<footer><a href="/" data-metric="← Back to Booga">← Back to Booga</a><a href="mailto:boogaav@gmail.com" data-metric="Email">boogaav@gmail.com</a></footer>
 <script>
 const form=document.getElementById('application'),send=document.getElementById('submit'),statusBox=document.getElementById('status')
 const field=id=>document.getElementById(id).value.trim()
@@ -122,6 +123,7 @@ form.onsubmit=async e=>{
  if(!field('ask')||!field('project')){statusBox.textContent='Please add your project and a question for me.';return}
  const text=['Build With Booga · Founding application','Email: '+field('email'),'Project: '+field('project'),field('link'),'Feedback: '+field('ask')].filter(Boolean).join('\n')
  send.disabled=true
+ globalThis.boogaEvent?.('Application submitted')
  statusBox.textContent='Sending your application…'
  try{
   id??=crypto.randomUUID()
@@ -129,11 +131,13 @@ form.onsubmit=async e=>{
   if(!token)throw Error()
   const data=await post('messages',{text,id,dot:true},token)
   if(!data.messages?.some(m=>m.id===id&&m.text===text))throw Error()
-  submitted=true
+  globalThis.boogaEvent?.('Application received')
+ submitted=true
   form.reset()
   form.hidden=true
   statusBox.textContent='Application received. I’ll follow up by email. No payment has been taken.'
  }catch{
+  globalThis.boogaEvent?.('Delivery unconfirmed')
   statusBox.textContent='I couldn’t confirm delivery. Your answers are still here. Try again or email me below.'
   send.disabled=false
  }
