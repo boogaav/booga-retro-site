@@ -29,7 +29,7 @@ projects = [
 ('Writing & maps', 'Come With Me', 'I built a tool that turns a public Google Maps list into a filterable map.', 'comewithme.booga.me', 'screens/comewithme'),
 ('Film & shows', 'Screeming Room', 'I collected four music videos in a single online screening room.', 'screening.civ.fm', 'films/screeming-room'),
 ('Film & shows', 'BOOGA · Music', 'I release my music as BOOGA. Listen to the catalog on Spotify.', 'open.spotify.com/artist/6fvDdlMvNQDuH67Ov1bsxN', ''),
-('Film & shows', 'Influencer Chess Club', 'I run a chess club in Vietnam with creators @dieplinhchau and @charmmie.vu.', '', ''),
+('Film & shows', 'Influencer Chess Club', 'I run a chess club in Vietnam.', '', ''),
 ]
 
 # Role and dates, organization, contribution, public link
