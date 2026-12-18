@@ -88,7 +88,7 @@ QUOTE
 </div>
 <figure aria-label="Featured films" aria-roledescription="carousel">
 <span class="label">Featured film &nbsp; <span id="position">01 / 03</span></span>
-<a id="film" href="https://www.youtube.com/watch?v=YylVp-8jLUA"><img alt="" src="/img/films/handshake-film.webp"><span class="caption" aria-live="polite">Handshake ↗<small>AI trailer · B&amp;B Production</small></span></a>
+<a id="film" href="https://www.youtube.com/watch?v=YylVp-8jLUA"><img alt="" src="/img/films/hd/handshake-film.jpg"><span class="caption" aria-live="polite">Handshake ↗<small>AI trailer · B&amp;B Production</small></span></a>
 <div class="bar"><button aria-label="Previous film">←</button><button aria-label="Next film">→</button></div>
 </figure>
 </section>
@@ -116,7 +116,7 @@ document.querySelectorAll('.bar button').forEach((b,i)=>b.onclick=()=>{
  current=(current+(i?1:-1)+films.length)%films.length
  const [name,img,id]=films[current],link=document.querySelector('#film')
  link.href='https://www.youtube.com/watch?v='+id
- link.querySelector('img').src='/img/films/'+img+'.webp'
+ link.querySelector('img').src='/img/films/hd/'+img+'.jpg'
  link.querySelector('.caption').firstChild.data=name+' ↗'
  document.querySelector('#position').textContent='0'+(current+1)+' / 03'
 })

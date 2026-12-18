@@ -26,9 +26,10 @@ for cat,title,copy,url,img in projects:
     href = f' href="https://{escape(url)}"' if url else ''
     cover = ''
     if img:
-        assert (root/f'img/{img}.webp').is_file()
+        src = f'img/films/hd/{img.split("/")[-1]}.jpg' if img.startswith('films/') else f'img/{img}.webp'
+        assert (root/src).is_file()
         style = 'vertical' if img in ('covers/jca','films/berlin') else ''
-        cover = f'<div><img loading="lazy" class="{style}" alt="" src="/img/{img}.webp"></div>'
+        cover = f'<div><img loading="lazy" class="{style}" alt="" src="/{src}"></div>'
     markup = f'<{tag}{href} class="{"card" if img else "entry"}" data-type="{escape(cat)}">{cover}<span class="kind">{escape(cat)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>'
     (cards if img else entries).append(markup)
 for key,value in dict(QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',TOTAL=str(len(projects)),FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),PORTRAIT=portrait,WIDGET=widget).items():
