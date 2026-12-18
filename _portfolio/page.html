@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Booga — Freelance portfolio</title>
-<meta name="description" content="Hire Booga to build an app, bring partners together or make a launch film. Explore product, ecosystem and creative work.">
+<meta name="description" content="Hire Booga to build an app or make a launch film. Explore product, ecosystem and creative work.">
 <link rel="canonical" href="https://booga.me/portfolio/">
 <style>
 *{box-sizing:border-box}
@@ -73,6 +73,20 @@ footer a:hover{text-decoration:underline}
 @media(max-width:760px){nav{height:74px}.hero{display:block;padding:34px 0}.brand{font-size:26px;gap:8px}.brand span{font-size:13px;padding-left:9px}.cta{padding:12px 16px;font-size:15px;gap:10px}h1{font-size:clamp(36px,10.9vw,65px);margin:20px 0 15px}.hero .cta{display:none}figure{aspect-ratio:1.38;margin-top:26px}.caption{bottom:8%;font-size:24px}.bar{left:auto;bottom:8%;gap:5px}.bar button{width:40px;height:40px}#work{padding:28px 0 40px}.row{gap:16px;margin-bottom:20px}.filters button{padding:9px 12px;font-size:13px}.grid{grid-template-columns:1fr;gap:32px}.entry{display:block}.entry h3{margin:6px 0 8px}.bottom{padding:30px 22px}.list{margin-top:30px}}
 @media(max-width:370px){.caption{font-size:20px}.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){.card img{transition:none}}
+#career{margin-top:48px}
+#career h2{font-size:clamp(31px,3.3vw,48px)}
+#career>p{margin:14px 0 26px}
+#career .kind{padding-right:18px;line-height:1.6}
+#cinema{padding:0;border:0;border-radius:16px;background:#0d1513;color:#fff;width:min(96vw,1080px);max-width:none;max-height:96dvh}
+#cinema::backdrop{background:#060e0cd9}
+#cinema .row{padding:8px 18px;margin:0}
+#cinema button{font-size:30px;width:44px;height:44px}
+#cinema video{width:100%;height:min(65vw,78dvh);display:block;background:black}
+#cinema a{display:block;padding:12px 18px;text-decoration:underline}
+#film:before{content:"▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:56px;height:56px;border-radius:100%;background:#1119;color:white;border:1px solid #fff9;z-index:1}
+#film:hover:before{background:#214d3f}
+#film img[src$="berlin.jpg"]{object-position:center 34%}
+@media(max-width:760px){#cinema video{height:65dvh}#film:before{width:42px;height:42px}.caption{font-size:clamp(17px,5.4vw,24px)}.caption small{font-size:12px}}
 </style>
 </head>
 <body>
@@ -83,17 +97,26 @@ footer a:hover{text-decoration:underline}
 <div>
 <div class="intro"><button id="avatar" aria-label="Talk to Booga’s AI assistant by voice" aria-haspopup="dialog"><img src="PORTRAIT" alt=""></button><div>Hi, I’m Booga.<span>Based in Vietnam · Working worldwide</span></div></div>
 <h1>I build apps <br>and <em>make films</em> <br>for clients</h1>
-<p>Hire me to turn your idea into a working product, find launch partners or tell your story on screen.</p>
+<p>Hire me to turn your idea into a working product or tell your story on screen.</p>
 QUOTE
 </div>
 <figure aria-label="Featured films" aria-roledescription="carousel">
-<span class="label">Featured film &nbsp; <span id="position">01 / 03</span></span>
-<a id="film" href="https://www.youtube.com/watch?v=YylVp-8jLUA"><img alt="" src="/img/films/hd/handshake-film.jpg"><span class="caption" aria-live="polite">Handshake ↗<small>AI trailer · B&amp;B Production</small></span></a>
+<span class="label">Featured film &nbsp; <span id="position">01 / 07</span></span>
+<a id="film" href="https://screening.civ.fm/films/pretend.mp4"><img alt="" src="/img/films/hd/pretend.jpg"><span class="caption" aria-live="polite">Pretend<small>Music video · Screeming Room</small></span></a>
 <div class="bar"><button aria-label="Previous film">←</button><button aria-label="Next film">→</button></div>
 </figure>
 </section>
-<section id="work"><div class="row"><h2>Projects<sup id="total" aria-live="polite">TOTAL</sup></h2><div class="filters" role="group" aria-label="Filter projects">FILTERS</div></div>
-<div class="grid">CARDS</div><div class="list">ENTRIES</div></section>
+<dialog id="cinema" aria-labelledby="nowPlaying">
+<div class="row"><strong id="nowPlaying"></strong><button aria-label="Close film">×</button></div>
+<video controls playsinline preload="none"></video>
+<a href="https://screening.civ.fm/">Watch in Screeming Room ↗</a>
+</dialog>
+<section id="work"><div class="row"><h2 id="projectsTitle">Projects<sup id="total" aria-live="polite">TOTAL</sup></h2><div class="filters" role="group" aria-label="Filter projects">FILTERS</div></div>
+<div class="grid">CARDS</div><div class="list">ENTRIES</div>
+<section id="career"><h2>Career &amp; qualifications</h2>
+<p>MSc in Physics · YC Startup School · Binance X Fellow</p>
+ROLES
+</section></section>
 <section class="bottom"><div><h2>What are you working on?</h2><p>Tell my AI assistant what you need and when. I price each project myself once I understand the scope.</p></div>QUOTE</section>
 </main>
 <footer class="row"><a href="/">← Back to Booga</a><a href="mailto:boogaav@gmail.com">boogaav@gmail.com ↗</a></footer>
@@ -103,6 +126,10 @@ const filters=document.querySelectorAll('.filters button')
 const items=document.querySelectorAll('[data-type]')
 for(const btn of filters)btn.onclick=()=>{
  for(const b of filters)b.setAttribute('aria-pressed',b===btn)
+ const careerOnly=btn.textContent==='Career & qualifications'
+ document.querySelector('#projectsTitle').firstChild.data=careerOnly?'Experience':'Projects'
+ document.querySelector('#career').hidden=!careerOnly&&btn.textContent!=='All'
+ for(const el of document.querySelectorAll('#total,.grid,.list'))el.hidden=careerOnly
  let count=0
  for(const item of items){
   item.hidden=btn.textContent!=='All'&&btn.textContent!==item.dataset.type
@@ -110,16 +137,47 @@ for(const btn of filters)btn.onclick=()=>{
  }
  document.querySelector('#total').textContent=count
 }
-const films=[['Handshake','handshake-film','YylVp-8jLUA'],['Colony','colony-film','DV15DUv47JY'],['Vibe With Me','vibe','0ogf-bWqLO4']]
+const films=[
+ ['Pretend','pretend','pretend'],
+ ['Berlin Calling','berlin','berlin_v'],
+ ['Дніпро Кобзаря','dnipro5','dnipro5'],
+ ['Champion','champion','champion'],
+ ['Handshake','handshake-film',null,'YylVp-8jLUA'],
+ ['Colony','colony-film',null,'DV15DUv47JY'],
+ ['Vibe With Me','vibe',null,'0ogf-bWqLO4']
+]
 let current=0
-document.querySelectorAll('.bar button').forEach((b,i)=>b.onclick=()=>{
- current=(current+(i?1:-1)+films.length)%films.length
- const [name,img,id]=films[current],link=document.querySelector('#film')
- link.href='https://www.youtube.com/watch?v='+id
+const link=document.querySelector('#film'),cinema=document.querySelector('#cinema'),player=cinema.querySelector('video')
+function showFilm(step){
+ current=(current+step+films.length)%films.length
+ const [name,img,file,id]=films[current]
+ link.href=file?'https://screening.civ.fm/films/'+file+'.mp4':'https://www.youtube.com/watch?v='+id
  link.querySelector('img').src='/img/films/hd/'+img+'.jpg'
- link.querySelector('.caption').firstChild.data=name+' ↗'
- document.querySelector('#position').textContent='0'+(current+1)+' / 03'
-})
+ link.querySelector('.caption').firstChild.data=name+(file?'':' ↗')
+ link.querySelector('small').textContent=file?'Music video · Screeming Room':'AI trailer · YouTube'
+ link.setAttribute('aria-label','Watch '+name)
+ document.querySelector('#position').textContent=[current+1,films.length].map(n=>String(n).padStart(2,'0')).join(' / ')
+}
+showFilm(0)
+document.querySelectorAll('.bar button').forEach((b,i)=>b.onclick=()=>showFilm(i?1:-1))
+link.onclick=e=>{
+ const [name,img,file]=films[current]
+ if(!file||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ cinema.querySelector('strong').textContent=name
+ player.poster=link.querySelector('img').src
+ player.src=link.href
+ const subs=document.createElement('track')
+ subs.kind='subtitles'
+ subs.srclang='en'
+ subs.label='English'
+ subs.src='/portfolio/subtitles/'+(file==='dnipro5'?'dnipro':file)+'.vtt'
+ player.replaceChildren(subs)
+ cinema.showModal()
+ player.play().catch(()=>{}) // Native controls remain available if playback requires another tap.
+}
+cinema.querySelector('button').onclick=()=>cinema.close()
+cinema.onclose=()=>{player.pause();player.removeAttribute('src');player.replaceChildren();player.load()}
 </script>
 WIDGET
 </body></html>

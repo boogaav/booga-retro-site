@@ -2,7 +2,7 @@
 from pathlib import Path
 from html import escape
 import re
-from projects import projects
+from projects import projects, career
 
 root = Path(__file__).resolve().parent.parent
 home = (root/'index.html').read_text()
@@ -18,7 +18,7 @@ widget = widget.replace(hook, """document.querySelectorAll('[data-quote]').forEa
 })
 async function openChat(audio){""").replace('Hey, what brings you here?', 'What would you like me to work on? Tell me about the project and your timeline. To send me your brief for pricing, select Ask Dot before sending or email me below.')
 cards, entries = [], []
-categories = ['All','Products','Partnerships','Film & shows','Writing & maps']
+categories = ['All','Products','Career & qualifications','Film & shows','Writing & maps']
 filters = ''.join(f'<button aria-pressed="{str(c=="All").lower()}">{escape(c)}</button>' for c in categories)
 for cat,title,copy,url,img in projects:
     assert cat in categories
@@ -32,6 +32,11 @@ for cat,title,copy,url,img in projects:
         cover = f'<div><img loading="lazy" class="{style}" alt="" src="/{src}"></div>'
     markup = f'<{tag}{href} class="{"card" if img else "entry"}" data-type="{escape(cat)}">{cover}<span class="kind">{escape(cat)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>'
     (cards if img else entries).append(markup)
-for key,value in dict(QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',TOTAL=str(len(projects)),FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),PORTRAIT=portrait,WIDGET=widget).items():
+roles = []
+for role,title,copy,url in career:
+    tag = 'a' if url else 'article'
+    href = f' href="https://{escape(url)}"' if url else ''
+    roles.append(f'<{tag}{href} class="entry"><span class="kind">{escape(role)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>')
+for key,value in dict(ROLES='\n'.join(roles),QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',TOTAL=str(len(projects)),FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),PORTRAIT=portrait,WIDGET=widget).items():
     page = page.replace(key,value)
 (root/'portfolio/index.html').write_text(page)
