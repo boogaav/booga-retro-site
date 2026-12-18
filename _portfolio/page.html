@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booga — Freelance portfolio</title>
+<meta name="description" content="Hire Booga to build an app, bring partners together or make a launch film. Explore product, ecosystem and creative work.">
+<link rel="canonical" href="https://booga.me/portfolio/">
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:95px}body{margin:0;color:#182d25;background:#faf9f5;font:16px/1.5 Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit;padding:0}
+:focus-visible{outline:3px solid #b56b36;outline-offset:3px}
+.wrap{width:min(90%,1230px);margin:auto}
+nav,.brand,.row,.filters,.cta,.bar,.bottom{display:flex;align-items:center}
+nav,.row,.bottom{justify-content:space-between}
+nav{position:sticky;top:0;z-index:5;background:#faf9f5;height:90px;border-bottom:1px solid #ced4cb}
+.brand{font: bold 30px Georgia;letter-spacing:-1.6px;gap:12px}
+.brand span{font:15px Arial;letter-spacing:0;border-left:1px solid #bbc2b7;padding-left:14px;color:#58645b}
+.cta{border-radius:40px;padding:13px 22px;background:#214d3f;color:white;gap:22px;font-size:16px;line-height:1.3}
+.cta:after{content:'↗';font-size:21px;line-height:1}
+.cta:hover,.filters button[aria-pressed=true]{background:#152d25;color:white}
+.hero{display:grid;grid-template-columns: 46fr 54fr;gap:5%;align-items:center;padding:clamp(42px,5vw,80px) 0}
+h1,h2,h3,.hero p,figure{margin:0;font-weight:400}
+h1,h2,h3{font-family:Georgia,serif}
+h1{font-size:clamp(44px,5.45vw,74px);letter-spacing:-.055em;line-height:1.02;margin:25px 0 21px}
+em{color:#477459}
+.intro{display:flex;align-items:center;gap:14px;font-size:15px}
+#avatar{position:relative;width:56px;height:56px;border-radius:100%;background:#e5e7dc}
+#avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:100%}
+body #avatar::after{display:none}
+.intro span{display:block;color:#5a665f;font-size:14px}
+.hero p,.bottom p{color:#48554e;font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:440px;text-wrap:pretty}
+.hero .cta{margin-top:28px;padding:16px 24px}
+figure{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;background:#101816;color:white;aspect-ratio:1.32}
+figure a,figure img,figure a:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figure a:after{content:'';background:linear-gradient(#0005,transparent 27%,transparent 59%,#000c)}
+figure a:focus-visible{outline-offset:-4px}
+.label,.kind{font:12px/1.4 Arial;letter-spacing:.11em;text-transform:uppercase}
+.label{position:absolute;top:6%;left:5%;z-index:1;pointer-events:none}
+.caption{position:absolute;left:5%;bottom:6%;z-index:1;font:clamp(25px,2.45vw,36px)/1.2 Georgia;letter-spacing:-.035em}
+.caption small{display:block;font:14px/1.6 Arial;letter-spacing:0;color:#fffC}
+.bar{position:absolute;right:5%;bottom:7%;gap:8px;z-index:2}
+.bar button{border-radius:50%;border:1px solid #fff8;width:44px;height:44px;font-size:22px}
+.bar button:hover{background:#fff3}
+#work{border-top:1px solid #ced4cb;padding:36px 0 65px}
+.row{flex-wrap:wrap;gap:24px;margin-bottom:28px}
+h2{font-size:clamp(38px,3.6vw,54px);letter-spacing:-.05em;line-height:1.1}
+sup{font:14px Arial;vertical-align:top;display:inline-block;margin:6px 0 0 9px;letter-spacing:0}
+.filters{gap:6px;flex-wrap:wrap}
+.filters button{font-size:14px;border:1px solid #cbd0c7;border-radius:25px;padding:9px 16px}
+.filters button:hover{border-color:#152d25}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 24px}
+.card{display:block}
+.card div{overflow:hidden;border-radius:13px;aspect-ratio:1.74;margin-bottom:18px;background:#e9ece5}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.card:hover img{transform:scale(1.04)}
+.card .vertical{object-fit:contain;background:#1c2220}
+.kind{color:#536a59;font-size:11px}
+h3{font-size:29px;letter-spacing:-.04em;line-height:1.15;margin:5px 0 9px}
+a h3:after{content:' ↗';font:18px Arial}
+a:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#work p{margin:0;color:#49564e;max-width:64ch}
+.list{margin-top:48px}
+.entry{display:grid;grid-template-columns:18% 31% auto;border-top:1px solid #cbd0c7;padding:24px 0;align-items:baseline}
+.entry h3{margin:0 20px 0 0}
+.bottom{background:#e7ecdf;border-radius:18px;padding:5%;gap:24px;flex-wrap:wrap}
+.bottom p{margin:12px 0 0;max-width:520px}
+footer.row{margin:30px 0 50px;font-size:15px}
+footer a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+@media(max-width:980px){.hero{grid-template-columns:1fr 1fr;gap:3%}figure{aspect-ratio:.94}.grid{grid-template-columns:1fr 1fr}.caption{bottom:21%}.bar{left:5%;bottom:5%}.entry{grid-template-columns:36% 1fr}.entry span{grid-column:1/-1;margin-bottom:8px}}
+@media(max-width:760px){nav{height:74px}.hero{display:block;padding:34px 0}.brand{font-size:26px;gap:8px}.brand span{font-size:13px;padding-left:9px}.cta{padding:12px 16px;font-size:15px;gap:10px}h1{font-size:clamp(36px,10.9vw,65px);margin:20px 0 15px}.hero .cta{display:none}figure{aspect-ratio:1.38;margin-top:26px}.caption{bottom:8%;font-size:24px}.bar{left:auto;bottom:8%;gap:5px}.bar button{width:40px;height:40px}#work{padding:28px 0 40px}.row{gap:16px;margin-bottom:20px}.filters button{padding:9px 12px;font-size:13px}.grid{grid-template-columns:1fr;gap:32px}.entry{display:block}.entry h3{margin:6px 0 8px}.bottom{padding:30px 22px}.list{margin-top:30px}}
+@media(max-width:370px){.caption{font-size:20px}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){.card img{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="/">Booga<span>Portfolio</span></a>QUOTE</nav>
+<main>
+<section class="hero">
+<div>
+<div class="intro"><button id="avatar" aria-label="Talk to Booga’s AI assistant by voice" aria-haspopup="dialog"><img src="PORTRAIT" alt=""></button><div>Hi, I’m Booga.<span>Based in Vietnam · Working worldwide</span></div></div>
+<h1>I build apps, bring<br>people together<br>and <em>make films.</em></h1>
+<p>Hire me to turn your idea into a working product, find launch partners or tell your story on screen.</p>
+QUOTE
+</div>
+<figure aria-label="Featured films" aria-roledescription="carousel">
+<span class="label">Featured film &nbsp; <span id="position">01 / 03</span></span>
+<a id="film" href="https://www.youtube.com/watch?v=YylVp-8jLUA"><img alt="" src="/img/films/handshake-film.webp"><span class="caption" aria-live="polite">Handshake ↗<small>AI trailer · B&amp;B Production</small></span></a>
+<div class="bar"><button aria-label="Previous film">←</button><button aria-label="Next film">→</button></div>
+</figure>
+</section>
+<section id="work"><div class="row"><h2>Projects<sup id="total" aria-live="polite">TOTAL</sup></h2><div class="filters" role="group" aria-label="Filter projects">FILTERS</div></div>
+<div class="grid">CARDS</div><div class="list">ENTRIES</div></section>
+<section class="bottom"><div><h2>What are you working on?</h2><p>Tell my AI assistant what you need and when. I price each project myself once I understand the scope.</p></div>QUOTE</section>
+</main>
+<footer class="row"><a href="/">← Back to Booga</a><a href="mailto:boogaav@gmail.com">boogaav@gmail.com ↗</a></footer>
+</div>
+<script>
+const filters=document.querySelectorAll('.filters button')
+const items=document.querySelectorAll('[data-type]')
+for(const btn of filters)btn.onclick=()=>{
+ for(const b of filters)b.setAttribute('aria-pressed',b===btn)
+ let count=0
+ for(const item of items){
+  item.hidden=btn.textContent!=='All'&&btn.textContent!==item.dataset.type
+  if(!item.hidden)count++
+ }
+ document.querySelector('#total').textContent=count
+}
+const films=[['Handshake','handshake-film','YylVp-8jLUA'],['Colony','colony-film','DV15DUv47JY'],['Vibe With Me','vibe','0ogf-bWqLO4']]
+let current=0
+document.querySelectorAll('.bar button').forEach((b,i)=>b.onclick=()=>{
+ current=(current+(i?1:-1)+films.length)%films.length
+ const [name,img,id]=films[current],link=document.querySelector('#film')
+ link.href='https://www.youtube.com/watch?v='+id
+ link.querySelector('img').src='/img/films/'+img+'.webp'
+ link.querySelector('.caption').firstChild.data=name+' ↗'
+ document.querySelector('#position').textContent='0'+(current+1)+' / 03'
+})
+</script>
+WIDGET
+</body></html>
