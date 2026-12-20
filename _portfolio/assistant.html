@@ -55,7 +55,7 @@
 <b id="bridgeTitle">Booga · AI</b>
 <button id="info" aria-label="Chat information" title="Chat information" aria-controls="notice" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button>
 <button id="end" aria-label="End chat" title="End chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
-<button id="head" aria-describedby="handoff" aria-label="Who responds to requests?" aria-controls="handoff" aria-expanded="false"><img alt=""><canvas hidden width="420" height="420"></canvas><span class="handoff" id="handoff">Booga AI collects requests. I personally review and reply to every request sent through Ask Dot. — Booga</span></button>
+<button id="head" aria-describedby="handoff" aria-label="Who responds to requests?" aria-controls="handoff" aria-expanded="false"><img alt=""><canvas hidden width="420" height="420"></canvas><span class="handoff" id="handoff">Booga AI collects requests. I personally review and reply to every request you send via “Send DM”. — Booga</span></button>
 <span id="state" role="status" aria-live="polite" aria-atomic="true">Ready</span>
 </div>
 <div id="notice" hidden>
@@ -67,7 +67,7 @@
 <div class="actions">
 <button id="mic" aria-label="Start microphone" title="Start microphone" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/><path class="off" d="M3 3l18 18"/></svg></button>
 <button id="speaker" aria-label="Turn voice on" title="Turn voice on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="M16 10l5 5m0-5-5 5"/></svg></button>
-<button id="dot" aria-pressed="false">Ask Dot</button>
+<button id="dot" aria-pressed="false">Send DM</button>
 </div>
 <form><input aria-label="Message" maxlength="1000" placeholder="Type a message…" autocomplete="off" required><button id="send">Send</button></form>
 </dialog>
@@ -214,7 +214,7 @@ async function listen(){
 document.querySelectorAll('[data-quote]').forEach(btn=>btn.onclick=()=>openChat(false,true))
 async function openChat(audio,quote=false){
  if(d.open)return
- greeting=quote?'What’s the project and when do you need it? Select Ask Dot to send me your brief for pricing.':'Hey, what brings you here?'
+ greeting=quote?'What’s the project and when do you need it? Select “Send DM” to share your brief with me for pricing.':'Hey, what brings you here?'
  const stamp=++epoch;toggleInfo(false);state('Connecting…');d.showModal();window.boogaEvent?.('Chat opened');fitChat();waiting=true;messages=[];pending=false;direct=false;dot.setAttribute('aria-pressed','false');paint();input.value=quote?'I’d like a quote for ':'';el('send').disabled=true
  if(audio)listen();else input.focus({preventScroll:true})
  try{
