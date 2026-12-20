@@ -14,7 +14,7 @@
 :root{--ink:#182d25;--green:#214d3f;--paper:#faf9f5;--line:#cdd4c9;--muted:#47594f}
 body{width:min(90%,1160px);margin:auto;background:var(--paper);color:var(--ink);font:17px/1.5 Arial,sans-serif}
 a{color:inherit;text-underline-offset:4px}
-nav,footer,.person,.rate,.pill{display:flex;align-items:center;gap:14px}
+nav,footer,.person,.pill{display:flex;align-items:center;gap:14px}
 nav,footer{justify-content:space-between;border-bottom:1px solid var(--line);height:86px;font-size:15px}
 nav a,footer a,.pill{text-decoration:none}
 nav a:hover,footer a:hover{text-decoration:underline}
@@ -28,8 +28,7 @@ h1,h2,h3{font:normal 40px/1.04 Georgia;letter-spacing:-.05em;text-wrap:balance}
 h1{font-size:clamp(68px,7.5vw,106px);line-height:.95;letter-spacing:-.065em;margin:28px 0}
 em{color:#477459}
 .lead{font:normal clamp(24px,2.3vw,32px)/1.2 Georgia;letter-spacing:-.035em;margin-bottom:15px;text-wrap:pretty}
-.copy,aside p,section p{color:var(--muted);text-wrap:pretty}
-.copy{max-width:49ch;font-size:18px}
+aside p{color:var(--muted);text-wrap:pretty}
 .examples{display:flex;align-items:center;margin:30px 0 34px;padding:0 3%}
 .examples img{display:block;width:48%;border:6px solid white;box-shadow:0 3px 10px #162e211f;transform:rotate(-5deg);border-radius:6px;aspect-ratio:1.7;object-fit:cover}
 .examples img+img{transform:rotate(5deg);margin-left:-7%}
@@ -37,8 +36,6 @@ em{color:#477459}
 .examples span{margin-left:-17%;align-self:flex-end}
 aside{border:1px solid var(--line);background:#fffefa;border-radius:22px;padding:clamp(24px,3vw,38px);box-shadow:0 8px 25px #162e2107}
 aside h2{margin:18px 0 12px;font-size:clamp(34px,3vw,44px)}
-.rate{gap:6px;flex-wrap:wrap;color:var(--muted);font-size:15px;margin:8px 0}
-.rate strong{font-size:19px;color:var(--ink)}
 aside p{font-size:15px}
 label{display:block;margin:18px 0 6px;font-size:15px;font-weight:600}
 label span{color:var(--muted);font-weight:400}
@@ -48,18 +45,18 @@ textarea{resize:vertical;min-height:100px}
 .pill{justify-content:center;background:var(--green);color:white;font:16px Arial;padding:16px 22px;border:0;cursor:pointer;border-radius:30px;width:100%;margin:18px 0 12px}
 .pill:hover{background:var(--ink)}
 .pill:disabled{opacity:.6;cursor:wait}
-small{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
 #status:not(:empty){padding:14px;background:#eef2e9;border-radius:12px;color:var(--ink);margin:16px 0}
-#contact{font-size:14px;margin-top:12px}
 section{border-top:1px solid var(--line);padding:42px 0 54px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:30px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5%;margin-top:30px}
 h3{font-size:26px;margin:0 0 10px}
-.steps p{font-size:16px}
+.steps svg{width:100%;display:block;fill:var(--ink)}
+.steps .paper{filter:drop-shadow(0 4px 4px #182d251c)}
+.steps h3{text-align:center;margin:16px 0 0}
 footer{border-top:1px solid var(--line);border-bottom:0;height:75px}
 .jump{display:none}
 [hidden]{display:none!important}
 @media(max-width:850px){
-body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-size:clamp(56px,14vw,82px);margin:22px 0}.lead{font-size:25px}.copy{font-size:17px}.examples{margin:30px 0 38px}.examples span{font-size:15px;margin-left:-21%}.steps{display:block}.steps article+article{margin-top:25px}h2{font-size:34px}.jump{display:flex;width:fit-content}aside{scroll-margin:16px;padding:22px}section{padding:30px 0}footer{font-size:13px}}
+body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-size:clamp(56px,14vw,82px);margin:22px 0}.lead{font-size:25px}.examples{margin:30px 0 38px}.examples span{font-size:15px;margin-left:-21%}.steps{display:block}.steps article+article{margin-top:25px}h2{font-size:34px}.jump{display:flex;width:fit-content}aside{scroll-margin:16px;padding:22px}section{padding:30px 0}footer{font-size:13px}}
 </style>
 <script defer src="/metrics.js" data-page="Build"></script>
 </head>
@@ -70,15 +67,12 @@ body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-s
 <div class="person"><img src="/portrait.webp" alt=""><div>Hi, I’m Booga.<span>I’ll be your creative director.</span></div></div>
 <h1>Build With<br><em>Booga</em></h1>
 <p class="lead">You’ve been staring at your project for weeks. Let me see it for the first time.</p>
-<p class="copy">Bring a half-built app, a rough cut or a sketch. I’ll review your work, show you where I got stuck and help you decide what to keep, what to cut and what to try next.</p>
 <a href="#apply" class="jump pill" data-metric="Apply to join ↓">Apply to join ↓</a>
 <div class="examples"><img alt="OurSong app" src="/img/screens/oursong.webp"><img alt="Still from my Handshake trailer" src="/img/films/hd/handshake-film.jpg"><span>Apps &amp; films</span></div>
 </div>
 <aside id="apply" aria-labelledby="form-title">
 <span class="label">Founding members</span>
 <h2 id="form-title">Show me your project.</h2>
-<div class="rate"><strong>$29 USD / month</strong> for the first 100 members</div>
-<p>Apply for a spot in the group. I’ll follow up by email. Applying is free and doesn’t start a subscription.</p>
 <form id="application" method="post">
 <label for="email">Your email</label>
 <input type="email" id="email" autocomplete="email" required maxlength="160" placeholder="you@example.com">
@@ -89,18 +83,62 @@ body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-s
 <label for="ask">Where would you like my input?</label>
 <textarea id="ask" required maxlength="360" rows="3" placeholder="For example, people try the demo but never come back."></textarea>
 <button class="pill" id="submit" disabled data-metric="submit">Send application →</button>
-<small>Sent to my private inbox and stored there for up to 7 days. Share only work you’re comfortable showing me.</small>
 </form>
 <p id="status" role="status" tabindex="-1"></p>
-<p id="contact">Prefer email? <a href="mailto:boogaav@gmail.com?subject=Build%20With%20Booga" data-metric="Email">boogaav@gmail.com</a></p>
 </aside>
 </main>
 <section>
 <h2>How we’ll work together</h2>
 <div class="steps">
-<article><h3>Weekly live builds</h3><p>We’ll get on a call and work through real projects together. You can follow along live or catch the recording.</p></article>
-<article><h3>My creative review</h3><p>Projects take turns in the live review. We might cut the first ten seconds of a film or try a simpler first screen for an app. You make the final call.</p></article>
-<article><h3>Between sessions</h3><p>Share revisions in the private group, see what others are making and use the prompts and workflows I use on my own projects.</p></article>
+<article>
+<svg viewBox="0 0 360 232" role="img" aria-label="Join the weekly group call to build together or watch the recording later.">
+<rect width="360" height="232" rx="20" fill="#e4ebdf"/>
+<g transform="rotate(-4 180 116)" class="paper">
+<rect x="65" y="32" width="230" height="164" rx="13" fill="white"/>
+<rect x="75" y="42" width="210" height="119" rx="8" fill="#193e34"/>
+<clipPath id="host"><circle cx="180" cy="101" r="46"/></clipPath>
+<image href="/portrait.webp" x="134" y="55" width="92" height="92" preserveAspectRatio="xMidYMid slice" clip-path="url(#host)"/>
+<g stroke="#ffea99" stroke-width="3" stroke-linecap="round"><path d="M238 103v-8m6 14V89m6 14v-8m6 6v-4"/></g>
+<path d="M85 179H274" stroke="#d6dfd6" stroke-width="4" stroke-linecap="round"/>
+<path d="M85 179H157" stroke="#44765a" stroke-width="4" stroke-linecap="round"/><circle cx="157" cy="179" r="5" fill="#214d3f"/>
+</g>
+<g transform="rotate(5 79 57)" class="paper"><rect x="37" y="40" width="83" height="33" fill="#ffedaa" rx="5"/><circle cx="54" cy="56" r="5" fill="#bd4432"/><text x="66" y="62" font-size="15" font-weight="bold" letter-spacing="1">LIVE</text></g>
+<g class="paper"><circle cx="285" cy="166" r="32" fill="#fffefa"/><path d="M277 153v26l22-13Z" fill="#214d3f"/></g>
+</svg>
+<h3>Weekly live builds</h3>
+</article>
+<article>
+<svg viewBox="0 0 360 232" role="img" aria-label="Projects rotate through live review. I suggest edits to the cut or screen, and you decide what stays.">
+<rect width="360" height="232" rx="20" fill="#f1e8d9"/>
+<g class="paper" transform="rotate(4 180 116)">
+<rect x="62" y="29" width="236" height="176" rx="9" fill="white"/>
+<image href="/img/films/hd/pretend.jpg" x="71" y="38" width="218" height="122" preserveAspectRatio="xMidYMid slice"/>
+<path d="M72 175h52m7 0h114m7 0h36" stroke="#527963" stroke-width="10"/>
+<path d="M72 189h69m6 0h141" stroke="#b5ccb7" stroke-width="7"/>
+<path d="M123 160v39" stroke="#c34e32" stroke-width="2"/><path d="M117 157h12l-6 9Z" fill="#c34e32"/>
+</g>
+<g fill="none" stroke="#ffdf60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M155 140C125 65 201 28 213 99S151 165 151 107Q151 76 174 66"/><path d="M271 52Q233 50 214 74l18-4m-18 4 5-16"/></g>
+<g class="paper" transform="rotate(-9 78 165)"><rect x="30" y="143" width="92" height="43" rx="4" fill="#ffea99"/><text x="76" y="172" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="23">−10s?</text></g>
+</svg>
+<h3>My creative review</h3>
+</article>
+<article>
+<svg viewBox="0 0 360 232" role="img" aria-label="Post revisions in the private group, swap feedback and share prompts and workflows.">
+<rect width="360" height="232" rx="20" fill="#e1e9e7"/>
+<g class="paper" transform="rotate(-7 150 100)">
+<path fill="#fff" d="M63 34H229Q245 34 245 50V144Q245 158 230 158H96L64 177V158Q47 158 47 142V50Q47 34 63 34"/>
+<image href="/img/screens/oursong.webp" x="56" y="43" width="180" height="105" preserveAspectRatio="xMidYMid slice"/>
+</g>
+<g class="paper" transform="rotate(5 228 151)">
+<path fill="#214d3f" d="M157 118h138q16 0 16 16v36q0 16-16 16h-4v17l-29-17H157q-16 0-16-16v-36q0-16 16-16"/>
+<clipPath id="reply"><circle cx="175" cy="152" r="21"/></clipPath>
+<image href="/portrait.webp" x="154" y="131" width="42" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#reply)"/>
+<path stroke="#f8f7ed" stroke-width="5" stroke-linecap="round" d="M211 145h79m-79 14h53"/>
+</g>
+<g class="paper"><circle cx="256" cy="67" r="27" fill="#ffea99"/><path d="m243 67 9 9 17-20" stroke="#254835" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+</svg>
+<h3>Between sessions</h3>
+</article>
 </div>
 </section>
 <footer><a href="/" data-metric="← Back to Booga">← Back to Booga</a><a href="mailto:boogaav@gmail.com" data-metric="Email">boogaav@gmail.com</a></footer>
@@ -135,7 +173,7 @@ form.onsubmit=async e=>{
  submitted=true
   form.reset()
   form.hidden=true
-  statusBox.textContent='Application received. I’ll follow up by email. No payment has been taken.'
+  statusBox.textContent='Application received. I’ll follow up by email.'
  }catch{
   globalThis.boogaEvent?.('Delivery unconfirmed')
   statusBox.textContent='I couldn’t confirm delivery. Your answers are still here. Try again or email me below.'
