@@ -16,6 +16,7 @@ def label(page, source):
         if 'data-quote' in attrs:name='Quote · '+['header','hero','footer'][sum(x.startswith('Quote ·') for x in labels)]
         if attr('href').startswith('mailto:'):name='Email'
         if attr('href')=='/build/':name='Build With Booga'
+        if attr('href').startswith('https://zerion.io/blog/unblock-crypto-connect-all-dapps-to-all-wallets/?') and tag=='a':name='Campaign'
         if tag=='summary':name='Expand · '+name
         if tag=='select':name='Preview state'
         name=' '.join(html.unescape(re.sub('<[^>]*>','',name)).split()).rstrip(' ↗→')[:58] or tag
