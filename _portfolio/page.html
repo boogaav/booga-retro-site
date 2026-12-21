@@ -158,7 +158,8 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 #work-preview{border:0;padding:0;border-radius:16px;background:#101d18;color:#fff;width:min(96vw,1060px);max-width:none;max-height:96dvh}
 #work-preview::backdrop{background:#06110ede}
 #work-preview.book{width:min(96vw,calc(72dvh + 28px),810px)}
-#work-preview video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(96dvh - 100px);background:black}
+#work-preview iframe{border:0;min-height:200px}
+#work-preview iframe,#work-preview video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(96dvh - 100px);background:black}
 .preview-top,.reader-nav{display:flex;justify-content:space-between;align-items:center;padding:5px 14px 5px 20px}
 #work-preview button{font-size:26px;color:inherit;width:44px;height:44px;border-radius:50%;background:#ffffff14}
 #work-preview button:disabled{opacity:.3;cursor:default}

@@ -158,7 +158,8 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 #work-preview{border:0;padding:0;border-radius:16px;background:#101d18;color:#fff;width:min(96vw,1060px);max-width:none;max-height:96dvh}
 #work-preview::backdrop{background:#06110ede}
 #work-preview.book{width:min(96vw,calc(72dvh + 28px),810px)}
-#work-preview video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(96dvh - 100px);background:black}
+#work-preview iframe{border:0;min-height:200px}
+#work-preview iframe,#work-preview video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(96dvh - 100px);background:black}
 .preview-top,.reader-nav{display:flex;justify-content:space-between;align-items:center;padding:5px 14px 5px 20px}
 #work-preview button{font-size:26px;color:inherit;width:44px;height:44px;border-radius:50%;background:#ffffff14}
 #work-preview button:disabled{opacity:.3;cursor:default}
@@ -205,6 +206,10 @@ body:has(#work-preview[open]){overflow:hidden}
 <a data-preview="man-of-crypto" aria-haspopup="dialog" href="https://www.youtube.com/watch?v=2nvN0Zr7MdQ" data-metric="Man of Crypto"><span class="still"><img loading="lazy" src="/media/man-of-crypto.jpg" alt=""></span><b>Man of Crypto · Trailer</b></a>
 <a data-preview="chainstalkerz" aria-haspopup="dialog" href="https://x.com/i/broadcasts/1vOxwXpmrgoKB" data-metric="ChainstalkerZ"><span class="still"><img loading="lazy" src="/media/chainstalkerz.jpg" alt=""></span><b>ChainstalkerZ · Season 2 intro</b></a>
 </div></details>
+<details><summary data-metric="Expand · Crypto Millionaire &amp; Pawn Star"><span class=count>2<span>trailers</span></span><span><strong>Crypto Millionaire &amp; Pawn Star</strong><span>A live crypto quiz show and a cinematic take on chess.</span></span></summary><div class="samples">
+<a data-preview="crypto-millionaire" aria-haspopup="dialog" href="https://youtu.be/ZvzTmFXqn48?si=XURGFNvT6v6fuwJV" data-metric="Crypto Millionaire"><span class="still"><img loading="lazy" src="/media/crypto-millionaire.jpg" alt=""></span><b>Crypto Millionaire · Trailer</b></a>
+<a data-preview="pawn-star" aria-haspopup="dialog" href="https://youtu.be/cRQ3-iEyuUA?si=zPOPixYLGJKxzQHa" data-metric="Pawn Star"><span class="still"><img loading="lazy" src="/media/pawn-star.jpg" alt=""></span><b>Pawn Star · Promo</b></a>
+</div></details>
 <details><summary data-metric="Expand · Jackie Chain Adventure"><span class=count>1<span>comic book</span></span><span><strong>Jackie Chain Adventure</strong><span>I wrote and co-created a comic book about crypto.</span></span></summary><div class="samples"><a class="comic" data-preview="jackie" aria-haspopup="dialog" href="https://jackiechain.world" data-metric="Jackie Chain Adventure"><span class="spread"><img loading="lazy" src="/img/jackie/page-001.jpg" alt=""><img loading="lazy" src="/img/jackie/page-004.jpg" alt=""><img loading="lazy" src="/img/jackie/page-007.jpg" alt=""></span><span><b>Read the preview →</b><small>Episode 1 · 8 pages</small></span></a></div></details>
 </div><aside>¹ Estimated combined monthly active users across three products that adopted the standard around 2024. Audiences may overlap. The campaign’s direct reach is unknown.</aside>
 </section>
@@ -223,7 +228,8 @@ body:has(#work-preview[open]){overflow:hidden}
 <a href="https://www.youtube.com/watch?v=mQ6zHQYMAxc" class="card" data-type="Film &amp; shows" data-metric="Pretend"><div><img loading="lazy" class="" alt="" src="/img/films/hd/pretend.jpg"></div><span class="kind">Film &amp; shows</span><h3>Pretend</h3><p>I made a music video about a man who lives off the grid in a city that counts everyone.</p></a>
 <a href="https://x.com/colonyfun" class="card" data-type="Products" data-metric="Colony"><div><img loading="lazy" class="" alt="" src="/img/screens/colony.webp"></div><span class="kind">Products</span><h3>Colony</h3><p>An onchain survival game on World with a cash prize.</p></a>
 <a href="https://wars.booga.me" class="card" data-type="Writing &amp; maps" data-metric="The War Atlas"><div><img loading="lazy" class="" alt="" src="/img/peek/war-atlas.webp"></div><span class="kind">Writing &amp; maps</span><h3>The War Atlas</h3><p>I mapped 2,711 wars so readers could explore recorded conflict by place.</p></a>
-<a href="https://www.cryptomillionaire.show" class="card" data-type="Film &amp; shows" data-metric="Crypto Millionaire"><div><img loading="lazy" class="" alt="" src="/img/covers/crypto-millionaire.webp"></div><span class="kind">Film &amp; shows</span><h3>Crypto Millionaire</h3><p>I developed a live crypto quiz show and made trailers for the show and the Lumara Film Festival.</p></a>
+<a href="https://www.cryptomillionaire.show" data-preview="crypto-millionaire" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Crypto Millionaire"><div><img loading="lazy" class="" alt="" src="/media/crypto-millionaire.jpg"></div><span class="kind">Film &amp; shows</span><h3>Crypto Millionaire</h3><p>I developed a live crypto quiz show and made trailers for the show and the Lumara Film Festival.</p></a>
+<a href="https://youtu.be/cRQ3-iEyuUA?si=zPOPixYLGJKxzQHa" data-preview="pawn-star" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Pawn Star"><div><img loading="lazy" class="" alt="" src="/media/pawn-star.jpg"></div><span class="kind">Film &amp; shows</span><h3>Pawn Star</h3><p>A chess match staged as a face-off between two characters.</p></a>
 <a href="https://jackiechain.world" data-preview="jackie" aria-haspopup="dialog" class="card" data-type="Writing &amp; maps" data-metric="Jackie Chain Adventure"><div><img loading="lazy" class="vertical" alt="" src="/img/covers/jca.webp"></div><span class="kind">Writing &amp; maps</span><h3>Jackie Chain Adventure</h3><p>I turned crypto into an illustrated comic adventure and made a short film to introduce Jackie.</p></a>
 <a href="https://handshake.monster" class="card" data-type="Products" data-metric="Handshake"><div><img loading="lazy" class="" alt="" src="/img/screens/handshake.webp"></div><span class="kind">Products</span><h3>Handshake</h3><p>A tool for making agreements between people and AI agents.</p></a>
 <a href="https://passport.booga.me" class="card" data-type="Writing &amp; maps" data-metric="Passport Power Map"><div><img loading="lazy" class="" alt="" src="/img/screens/passport.webp"></div><span class="kind">Writing &amp; maps</span><h3>Passport Power Map</h3><p>I made visa rules visible. Pick a passport and the map changes to show where you can travel and what you need.</p></a>
@@ -321,17 +327,22 @@ cinema.onclose=()=>{player.pause();player.removeAttribute('src');player.replaceC
 <dialog id="work-preview" aria-labelledby="preview-title">
  <div class="preview-top"><strong id="preview-title"></strong><button type="button" aria-label="Close preview">×</button></div>
  <video controls playsinline preload="none" hidden></video>
+ <iframe hidden title="Trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
  <div class="reader" hidden>
   <img alt="">
   <div class="reader-nav"><button type="button" aria-label="Previous page">←</button><span role="status"></span><button type="button" aria-label="Next page">→</button></div>
  </div>
  <a class="original"></a>
+ <a class="original show-site" hidden href="https://www.cryptomillionaire.show">Visit the show ↗</a>
 </dialog>
 <script>
 ;(()=>{
  const box=document.getElementById('work-preview'), video=box.querySelector('video'), reader=box.querySelector('.reader')
  const page=reader.querySelector('img'), [back,next]=reader.querySelectorAll('button'), original=box.querySelector('.original')
+ const frame=box.querySelector('iframe')
  const works={
+  'crypto-millionaire':['Crypto Millionaire','Watch on YouTube','https://youtu.be/ZvzTmFXqn48?si=XURGFNvT6v6fuwJV','ZvzTmFXqn48'],
+  'pawn-star':['Pawn Star','Watch on YouTube','https://youtu.be/cRQ3-iEyuUA?si=zPOPixYLGJKxzQHa','cRQ3-iEyuUA'],
   'man-of-crypto':['Man of Crypto','Watch on YouTube','https://www.youtube.com/watch?v=2nvN0Zr7MdQ'],
   chainstalkerz:['ChainstalkerZ','Watch the show on X','https://x.com/i/broadcasts/1vOxwXpmrgoKB'],
   jackie:['Jackie Chain Adventure','Visit Jackie Chain','https://jackiechain.world']
@@ -359,13 +370,18 @@ cinema.onclose=()=>{player.pause();player.removeAttribute('src');player.replaceC
   link.onclick=e=>{
    if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
    e.preventDefault()
-   const key=link.dataset.preview,book=key==='jackie', [title,label,url]=works[key]
+   const key=link.dataset.preview,book=key==='jackie', [title,label,url,youtube]=works[key]
    box.querySelector('strong').textContent=title
+   box.querySelector('.show-site').hidden=key!=='crypto-millionaire'
    original.textContent=label+' ↗'; original.href=url
-   reader.hidden=!book;video.hidden=book
+   reader.hidden=!book;video.hidden=book||!!youtube;frame.hidden=!youtube
    box.classList.toggle('book',book)
    box.showModal()
    if(book)turn(1)
+   else if(youtube){
+    frame.title=title+' · YouTube'
+    frame.src='https://www.youtube-nocookie.com/embed/'+youtube+'?autoplay=1&playsinline=1&rel=0'
+   }
    else{
     video.poster='/media/'+key+'.jpg';video.src='/media/'+key+'.mp4'
     video.play().catch(()=>{})
@@ -374,7 +390,7 @@ cinema.onclose=()=>{player.pause();player.removeAttribute('src');player.replaceC
  }
  box.querySelector('button').onclick=()=>box.close()
  box.onclick=e=>{if(e.target===box)box.close()}
- box.onclose=()=>{video.pause();video.removeAttribute('src');video.load();page.removeAttribute('src')}
+ box.onclose=()=>{frame.removeAttribute('src');video.pause();video.removeAttribute('src');video.load();page.removeAttribute('src')}
 })()
 </script>
 

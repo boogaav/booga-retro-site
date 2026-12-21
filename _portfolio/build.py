@@ -26,11 +26,15 @@ for cat,title,copy,url,img in projects:
     tag = 'a' if url else 'article'
     href = f' href="https://{escape(url)}"' if url else ''
     preview = {'covers/moc':'man-of-crypto','covers/chainstalkerz':'chainstalkerz','covers/jca':'jackie'}.get(img)
+    if img.startswith('media/'):
+        preview = img.split('/')[1]
     if preview:
         href += f' data-preview="{preview}" aria-haspopup="dialog"'
     cover = ''
     if img:
         src = f'img/films/hd/{img.split("/")[-1]}.jpg' if img.startswith('films/') else f'img/{img}.webp'
+        if img.startswith('media/'):
+            src = img+'.jpg'
         assert (root/src).is_file()
         style = 'vertical' if img in ('covers/jca','films/berlin') else ''
         cover = f'<div><img loading="lazy" class="{style}" alt="" src="/{src}"></div>'
