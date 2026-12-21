@@ -1,0 +1,59 @@
+<dialog id="work-preview" aria-labelledby="preview-title">
+ <div class="preview-top"><strong id="preview-title"></strong><button type="button" aria-label="Close preview">×</button></div>
+ <video controls playsinline preload="none" hidden></video>
+ <div class="reader" hidden>
+  <img alt="">
+  <div class="reader-nav"><button type="button" aria-label="Previous page">←</button><span role="status"></span><button type="button" aria-label="Next page">→</button></div>
+ </div>
+ <a class="original"></a>
+</dialog>
+<script>
+;(()=>{
+ const box=document.getElementById('work-preview'), video=box.querySelector('video'), reader=box.querySelector('.reader')
+ const page=reader.querySelector('img'), [back,next]=reader.querySelectorAll('button'), original=box.querySelector('.original')
+ const works={
+  'man-of-crypto':['Man of Crypto','Watch on YouTube','https://www.youtube.com/watch?v=2nvN0Zr7MdQ'],
+  chainstalkerz:['ChainstalkerZ','Watch the show on X','https://x.com/i/broadcasts/1vOxwXpmrgoKB'],
+  jackie:['Jackie Chain Adventure','Visit Jackie Chain','https://jackiechain.world']
+ }
+ let index=1, start
+ function turn(n){
+  index=Math.max(1,Math.min(8,n))
+  page.src='/img/jackie/page-00'+index+'.jpg'
+  page.alt='Jackie Chain Adventure · '+['Cover','Welcome','Episode 1 — The Mother Hacker','Jackie in his apartment','Jackie at his computer','A new message','Jackie reads the message','Jackie calls out'][index-1]
+  back.disabled=index===1;next.disabled=index===8
+  reader.querySelector('[role=status]').textContent='Page '+index+' / 8'
+ }
+ back.onclick=()=>turn(index-1);next.onclick=()=>turn(index+1)
+ reader.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
+ reader.addEventListener('touchend',e=>{
+  if(!start||e.touches.length)return
+  const end=e.changedTouches[0],dx=end.clientX-start.clientX
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-start.clientY))turn(index+(dx<0?1:-1))
+  start=null
+ },{passive:true})
+ box.onkeydown=e=>{
+  if(!reader.hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(index+(e.key==='ArrowRight'?1:-1))}
+ }
+ for(const link of document.querySelectorAll('[data-preview]')){
+  link.onclick=e=>{
+   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+   e.preventDefault()
+   const key=link.dataset.preview,book=key==='jackie', [title,label,url]=works[key]
+   box.querySelector('strong').textContent=title
+   original.textContent=label+' ↗'; original.href=url
+   reader.hidden=!book;video.hidden=book
+   box.classList.toggle('book',book)
+   box.showModal()
+   if(book)turn(1)
+   else{
+    video.poster='/media/'+key+'.jpg';video.src='/media/'+key+'.mp4'
+    video.play().catch(()=>{})
+   }
+  }
+ }
+ box.querySelector('button').onclick=()=>box.close()
+ box.onclick=e=>{if(e.target===box)box.close()}
+ box.onclose=()=>{video.pause();video.removeAttribute('src');video.load();page.removeAttribute('src')}
+})()
+</script>

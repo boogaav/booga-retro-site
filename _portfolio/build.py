@@ -25,6 +25,9 @@ for cat,title,copy,url,img in projects:
     assert cat in categories
     tag = 'a' if url else 'article'
     href = f' href="https://{escape(url)}"' if url else ''
+    preview = {'covers/moc':'man-of-crypto','covers/chainstalkerz':'chainstalkerz','covers/jca':'jackie'}.get(img)
+    if preview:
+        href += f' data-preview="{preview}" aria-haspopup="dialog"'
     cover = ''
     if img:
         src = f'img/films/hd/{img.split("/")[-1]}.jpg' if img.startswith('films/') else f'img/{img}.webp'
@@ -41,4 +44,4 @@ for role,title,copy,url in career:
 for key,value in dict(ROLES='\n'.join(roles),QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),INTRODUCTION=fragment('intro'),HIGHLIGHTS=fragment('selected'),PORTRAIT_SCRIPT=fragment('portrait'),WIDGET=fragment('assistant')).items():
     page = page.replace(key,value)
 from measure import label
-(root/'index.html').write_text(label('Home',page)[0])
+(root/'index.html').write_text(label('Home',page)[0].replace('MEDIA_PREVIEW',fragment('preview')))

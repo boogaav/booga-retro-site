@@ -13,6 +13,8 @@ def label(page, source):
             return html.unescape(found[1]) if found else ''
         title=re.search(r'<(?:h3|strong)>(.*?)</(?:h3|strong)>',content,re.S)
         name=attr('aria-label') or attr('data-demo') or attr('id') or (title[1] if title else content)
+        if attr('data-preview'):
+            name={'jackie':'Jackie Chain Adventure','chainstalkerz':'ChainstalkerZ','man-of-crypto':'Man of Crypto'}[attr('data-preview')]
         if 'data-quote' in attrs:name='Quote · '+['header','hero','footer'][sum(x.startswith('Quote ·') for x in labels)]
         if attr('href').startswith('mailto:'):name='Email'
         if attr('href')=='/build/':name='Build With Booga'

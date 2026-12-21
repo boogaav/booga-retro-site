@@ -140,6 +140,35 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 .offer-links a{font-size:16px;color:#214d3f;text-decoration:underline;text-underline-offset:5px;padding:10px 0}
 .offer-links a:hover{color:#152d25}
 @media(max-width:760px){.offer-links{margin-top:18px;gap:6px 14px}.offer-links a{font-size:14px}.hero .offer-links .cta{padding:13px 16px}}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 24px 181px}
+.works .samples a{margin:0;text-decoration:none;font-size:15px}
+.samples img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.samples .still,.card[data-preview] div{position:relative;display:block}
+.samples .still:after,.card[data-preview]:not([data-preview=jackie]) div:after{content:"";position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:#11221bbb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath fill='white' d='M19 15v16l13-8z'/%3E%3C/svg%3E") center/cover;border:1px solid #fffb}
+.samples a:hover .still:after{background-color:#214d3f}
+.samples b{display:block;margin-top:9px;font-weight:500}
+.samples .comic{display:flex;align-items:center;gap:6%;grid-column:1/-1;background:#e9ede4;padding:20px 6%;border-radius:14px}
+.comic .spread{display:flex;width:52%;max-width:320px;align-items:center;justify-content:center}
+.spread img{width:38%;aspect-ratio:4/5;border-radius:2px;box-shadow:0 3px 10px #182d2533;transform:rotate(-6deg);z-index:2}
+.spread img+img{margin-left:-10%;transform:rotate(2deg);z-index:1}
+.spread img:last-child{transform:rotate(8deg);z-index:0}
+.comic b{font:normal clamp(20px,2.4vw,30px)/1.1 Georgia;letter-spacing:-.04em}
+.comic small{display:block;font-size:14px;margin-top:8px}
+.card[data-preview=jackie] div:after{content:"Read preview";position:absolute;bottom:12px;left:12px;padding:7px 12px;border-radius:22px;background:#faf9f5;font-size:14px}
+#work-preview{border:0;padding:0;border-radius:16px;background:#101d18;color:#fff;width:min(96vw,1060px);max-width:none;max-height:96dvh}
+#work-preview::backdrop{background:#06110ede}
+#work-preview.book{width:min(96vw,calc(72dvh + 28px),810px)}
+#work-preview video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(96dvh - 100px);background:black}
+.preview-top,.reader-nav{display:flex;justify-content:space-between;align-items:center;padding:5px 14px 5px 20px}
+#work-preview button{font-size:26px;color:inherit;width:44px;height:44px;border-radius:50%;background:#ffffff14}
+#work-preview button:disabled{opacity:.3;cursor:default}
+#work-preview button:hover:enabled{background:#ffffff30}
+#work-preview .original{display:block;text-align:center;padding:12px 0;color:#dbe9dd;font:14px Arial;text-decoration:underline}
+.reader img{width:100%;height:min(calc(96dvh - 157px),120vw,1012px);object-fit:contain;display:block}
+.reader-nav{padding:6px 18px}
+body:has(#work-preview[open]){overflow:hidden}
+@media(max-width:760px){.samples{margin-left:0;gap:12px}.samples .comic{padding:18px 4%}.samples b{font-size:14px}.comic b{font-size:21px}.comic small{font-size:12px}}
+@media(max-width:480px){.samples{grid-template-columns:1fr;gap:18px}}
 </style>
 <script defer src="/metrics.js" data-page="Home"></script>
 </head>
@@ -172,8 +201,11 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 <details><summary data-metric="Expand · Colony"><span class=count>100K<span>users on World</span></span><span><strong>Colony</strong><span>I built a survival game with AI coding tools and ran its player community.</span></span></summary><p>The game reached 100,000 users in its first year on World. <a href="https://x.com/colonyfun" data-metric="See the launch archive">See the launch archive ↗</a></p></details>
 <details><summary data-metric="Expand · Proof of Retreat"><span class=count>120<span>founders</span></span><span><strong>Proof of Retreat</strong><span>I co-organize a winter residency in Vietnam. Winter 2027 will be our third consecutive year.</span></span></summary><p>We hosted founders in 2025 and 2026. In Mũi Né, we combined a month-long pop-up village with a longer stay for people building together. <a href="https://proofofretreat.me/" data-metric="Explore the residency">Explore the residency ↗</a></p></details>
 <details><summary data-metric="Expand · Leonardo Render"><span class=count>2019<span>acquisition</span></span><span><strong>Leonardo Render</strong><span>CoreWeave acquired the GPU rendering platform where I worked in business development.</span></span></summary><p>In 2018, I helped find customers and partners for a service that rendered 3D graphics. The acquisition came after my contract ended. <a href="https://broadchain.info/en/articles/2d67uz" data-metric="Company history">Company history ↗</a></p></details>
-<details><summary data-metric="Expand · Man of Crypto &amp; ChainstalkerZ"><span class=count>2<span>media projects</span></span><span><strong>Man of Crypto &amp; ChainstalkerZ</strong><span>I co-created both projects to tell stories about crypto and the people behind it.</span></span></summary><p>Man of Crypto is a video series. ChainstalkerZ explores what people do on public blockchains. <a href="https://www.youtube.com/watch?v=2nvN0Zr7MdQ" data-metric="Watch teaser">Watch teaser ↗</a></p></details>
-<details><summary data-metric="Expand · Jackie Chain Adventure"><span class=count>1<span>comic book</span></span><span><strong>Jackie Chain Adventure</strong><span>I wrote and co-created a comic book about crypto.</span></span></summary><p>We used Jackie’s story to introduce readers to an unfamiliar subject. </p></details>
+<details><summary data-metric="Expand · Man of Crypto &amp; ChainstalkerZ"><span class=count>2<span>media projects</span></span><span><strong>Man of Crypto &amp; ChainstalkerZ</strong><span>I co-created both projects to tell stories about crypto and the people behind it.</span></span></summary><div class="samples">
+<a data-preview="man-of-crypto" aria-haspopup="dialog" href="https://www.youtube.com/watch?v=2nvN0Zr7MdQ" data-metric="Man of Crypto"><span class="still"><img loading="lazy" src="/media/man-of-crypto.jpg" alt=""></span><b>Man of Crypto · Trailer</b></a>
+<a data-preview="chainstalkerz" aria-haspopup="dialog" href="https://x.com/i/broadcasts/1vOxwXpmrgoKB" data-metric="ChainstalkerZ"><span class="still"><img loading="lazy" src="/media/chainstalkerz.jpg" alt=""></span><b>ChainstalkerZ · Season 2 intro</b></a>
+</div></details>
+<details><summary data-metric="Expand · Jackie Chain Adventure"><span class=count>1<span>comic book</span></span><span><strong>Jackie Chain Adventure</strong><span>I wrote and co-created a comic book about crypto.</span></span></summary><div class="samples"><a class="comic" data-preview="jackie" aria-haspopup="dialog" href="https://jackiechain.world" data-metric="Jackie Chain Adventure"><span class="spread"><img loading="lazy" src="/img/jackie/page-001.jpg" alt=""><img loading="lazy" src="/img/jackie/page-004.jpg" alt=""><img loading="lazy" src="/img/jackie/page-007.jpg" alt=""></span><span><b>Read the preview →</b><small>Episode 1 · 8 pages</small></span></a></div></details>
 </div><aside>¹ Estimated combined monthly active users across three products that adopted the standard around 2024. Audiences may overlap. The campaign’s direct reach is unknown.</aside>
 </section>
 <div class="row" id="catalog-heading" hidden><h2><span id="category-name"></span><sup id="total" aria-live="polite"></sup></h2></div>
@@ -183,7 +215,7 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 <a href="https://yellowhands.wtf" class="card" data-type="Products" data-metric="Yellow Hands"><div><img loading="lazy" class="" alt="" src="/img/screens/yellowhands.webp"></div><span class="kind">Products</span><h3>Yellow Hands</h3><p>A Bitcoin exchange on HyperEVM with one market and two choices, up or down.</p></a>
 <a href="https://www.youtube.com/watch?v=YylVp-8jLUA" class="card" data-type="Film &amp; shows" data-metric="Handshake · Trailer"><div><img loading="lazy" class="" alt="" src="/img/films/hd/handshake-film.jpg"></div><span class="kind">Film &amp; shows</span><h3>Handshake · Trailer</h3><p>I made an AI film about a very old question. What does it mean to shake hands when one of you is software?</p></a>
 <a href="https://civ.fm" class="card" data-type="Products" data-metric="CIV FM"><div><img loading="lazy" class="" alt="" src="/img/screens/civfm.webp"></div><span class="kind">Products</span><h3>CIV FM</h3><p>A radio dial for live data from around the world, from air quality to the power grid.</p></a>
-<a href="https://www.youtube.com/@ManofCryptoeth" class="card" data-type="Film &amp; shows" data-metric="Man of Crypto"><div><img loading="lazy" class="" alt="" src="/img/covers/moc.webp"></div><span class="kind">Film &amp; shows</span><h3>Man of Crypto</h3><p>I co-created and hosted a reality series across three cities. It started with a public challenge to Snoop Dogg.</p></a>
+<a href="https://www.youtube.com/@ManofCryptoeth" data-preview="man-of-crypto" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Man of Crypto"><div><img loading="lazy" class="" alt="" src="/img/covers/moc.webp"></div><span class="kind">Film &amp; shows</span><h3>Man of Crypto</h3><p>I co-created and hosted a reality series across three cities. It started with a public challenge to Snoop Dogg.</p></a>
 <a href="https://booga.me/unit/" class="card" data-type="Products" data-metric="Unit"><div><img loading="lazy" class="" alt="" src="/img/screens/unit.webp"></div><span class="kind">Products</span><h3>Unit</h3><p>A savings app prototype that shows what your money can buy over time.</p></a>
 <a href="https://villedge.tech" class="card" data-type="Products" data-metric="Villedge Tech"><div><img loading="lazy" class="" alt="" src="/img/screens/villedge.webp"></div><span class="kind">Products</span><h3>Villedge Tech</h3><p>A map and calendar of pop-up villages for founders and organizers.</p></a>
 <a href="https://vibewithme.now" class="card" data-type="Film &amp; shows" data-metric="Vibe With Me"><div><img loading="lazy" class="" alt="" src="/img/films/hd/vibe.jpg"></div><span class="kind">Film &amp; shows</span><h3>Vibe With Me</h3><p>I host a live coding show where a guest builds their idea on air. I sit in the second seat. I also made the trailer.</p></a>
@@ -192,11 +224,11 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 <a href="https://x.com/colonyfun" class="card" data-type="Products" data-metric="Colony"><div><img loading="lazy" class="" alt="" src="/img/screens/colony.webp"></div><span class="kind">Products</span><h3>Colony</h3><p>An onchain survival game on World with a cash prize.</p></a>
 <a href="https://wars.booga.me" class="card" data-type="Writing &amp; maps" data-metric="The War Atlas"><div><img loading="lazy" class="" alt="" src="/img/peek/war-atlas.webp"></div><span class="kind">Writing &amp; maps</span><h3>The War Atlas</h3><p>I mapped 2,711 wars so readers could explore recorded conflict by place.</p></a>
 <a href="https://www.cryptomillionaire.show" class="card" data-type="Film &amp; shows" data-metric="Crypto Millionaire"><div><img loading="lazy" class="" alt="" src="/img/covers/crypto-millionaire.webp"></div><span class="kind">Film &amp; shows</span><h3>Crypto Millionaire</h3><p>I developed a live crypto quiz show and made trailers for the show and the Lumara Film Festival.</p></a>
-<a href="https://jackiechain.world" class="card" data-type="Writing &amp; maps" data-metric="Jackie Chain Adventure"><div><img loading="lazy" class="vertical" alt="" src="/img/covers/jca.webp"></div><span class="kind">Writing &amp; maps</span><h3>Jackie Chain Adventure</h3><p>I turned crypto into an illustrated comic adventure and made a short film to introduce Jackie.</p></a>
+<a href="https://jackiechain.world" data-preview="jackie" aria-haspopup="dialog" class="card" data-type="Writing &amp; maps" data-metric="Jackie Chain Adventure"><div><img loading="lazy" class="vertical" alt="" src="/img/covers/jca.webp"></div><span class="kind">Writing &amp; maps</span><h3>Jackie Chain Adventure</h3><p>I turned crypto into an illustrated comic adventure and made a short film to introduce Jackie.</p></a>
 <a href="https://handshake.monster" class="card" data-type="Products" data-metric="Handshake"><div><img loading="lazy" class="" alt="" src="/img/screens/handshake.webp"></div><span class="kind">Products</span><h3>Handshake</h3><p>A tool for making agreements between people and AI agents.</p></a>
 <a href="https://passport.booga.me" class="card" data-type="Writing &amp; maps" data-metric="Passport Power Map"><div><img loading="lazy" class="" alt="" src="/img/screens/passport.webp"></div><span class="kind">Writing &amp; maps</span><h3>Passport Power Map</h3><p>I made visa rules visible. Pick a passport and the map changes to show where you can travel and what you need.</p></a>
 <a href="https://gravitylab.booga.me" class="card" data-type="Products" data-metric="Gravity Lab"><div><img loading="lazy" class="" alt="" src="/img/screens/gravity-lab.webp"></div><span class="kind">Products</span><h3>Gravity Lab</h3><p>Launch planets in a browser simulation and share the solar systems you discover.</p></a>
-<a href="https://x.com/i/broadcasts/1vOxwXpmrgoKB" class="card" data-type="Film &amp; shows" data-metric="ChainstalkerZ"><div><img loading="lazy" class="" alt="" src="/img/covers/chainstalkerz.webp"></div><span class="kind">Film &amp; shows</span><h3>ChainstalkerZ</h3><p>I co-created a live show on X where we followed wallets on air and pieced together the stories behind transactions.</p></a>
+<a href="https://x.com/i/broadcasts/1vOxwXpmrgoKB" data-preview="chainstalkerz" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="ChainstalkerZ"><div><img loading="lazy" class="" alt="" src="/img/covers/chainstalkerz.webp"></div><span class="kind">Film &amp; shows</span><h3>ChainstalkerZ</h3><p>I co-created a live show on X where we followed wallets on air and pieced together the stories behind transactions.</p></a>
 <a href="https://stockenize.world" class="card" data-type="Writing &amp; maps" data-metric="Stokenize"><div><img loading="lazy" class="" alt="" src="/img/screens/stokenize.webp"></div><span class="kind">Writing &amp; maps</span><h3>Stokenize</h3><p>I mapped tokenized stocks, gold and property on a globe, connecting digital assets to the countries they come from.</p></a>
 <a href="https://fv.booga.me" class="card" data-type="Writing &amp; maps" data-metric="Flying Villages"><div><img loading="lazy" class="" alt="" src="/img/peek/flying-villages.webp"></div><span class="kind">Writing &amp; maps</span><h3>Flying Villages</h3><p>I wrote a research draft exploring how a community could move from place to place and keep its institutions intact.</p></a>
 <a href="https://readingroom.booga.me" class="card" data-type="Products" data-metric="Reading Room"><div><img loading="lazy" class="" alt="" src="/img/screens/reading-room.webp"></div><span class="kind">Products</span><h3>Reading Room</h3><p>Read any Wikipedia article as a book, one page at a time.</p></a>
@@ -286,6 +318,66 @@ link.onclick=e=>{
 cinema.querySelector('button').onclick=()=>cinema.close()
 cinema.onclose=()=>{player.pause();player.removeAttribute('src');player.replaceChildren();player.load()}
 </script>
+<dialog id="work-preview" aria-labelledby="preview-title">
+ <div class="preview-top"><strong id="preview-title"></strong><button type="button" aria-label="Close preview">×</button></div>
+ <video controls playsinline preload="none" hidden></video>
+ <div class="reader" hidden>
+  <img alt="">
+  <div class="reader-nav"><button type="button" aria-label="Previous page">←</button><span role="status"></span><button type="button" aria-label="Next page">→</button></div>
+ </div>
+ <a class="original"></a>
+</dialog>
+<script>
+;(()=>{
+ const box=document.getElementById('work-preview'), video=box.querySelector('video'), reader=box.querySelector('.reader')
+ const page=reader.querySelector('img'), [back,next]=reader.querySelectorAll('button'), original=box.querySelector('.original')
+ const works={
+  'man-of-crypto':['Man of Crypto','Watch on YouTube','https://www.youtube.com/watch?v=2nvN0Zr7MdQ'],
+  chainstalkerz:['ChainstalkerZ','Watch the show on X','https://x.com/i/broadcasts/1vOxwXpmrgoKB'],
+  jackie:['Jackie Chain Adventure','Visit Jackie Chain','https://jackiechain.world']
+ }
+ let index=1, start
+ function turn(n){
+  index=Math.max(1,Math.min(8,n))
+  page.src='/img/jackie/page-00'+index+'.jpg'
+  page.alt='Jackie Chain Adventure · '+['Cover','Welcome','Episode 1 — The Mother Hacker','Jackie in his apartment','Jackie at his computer','A new message','Jackie reads the message','Jackie calls out'][index-1]
+  back.disabled=index===1;next.disabled=index===8
+  reader.querySelector('[role=status]').textContent='Page '+index+' / 8'
+ }
+ back.onclick=()=>turn(index-1);next.onclick=()=>turn(index+1)
+ reader.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
+ reader.addEventListener('touchend',e=>{
+  if(!start||e.touches.length)return
+  const end=e.changedTouches[0],dx=end.clientX-start.clientX
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-start.clientY))turn(index+(dx<0?1:-1))
+  start=null
+ },{passive:true})
+ box.onkeydown=e=>{
+  if(!reader.hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(index+(e.key==='ArrowRight'?1:-1))}
+ }
+ for(const link of document.querySelectorAll('[data-preview]')){
+  link.onclick=e=>{
+   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
+   e.preventDefault()
+   const key=link.dataset.preview,book=key==='jackie', [title,label,url]=works[key]
+   box.querySelector('strong').textContent=title
+   original.textContent=label+' ↗'; original.href=url
+   reader.hidden=!book;video.hidden=book
+   box.classList.toggle('book',book)
+   box.showModal()
+   if(book)turn(1)
+   else{
+    video.poster='/media/'+key+'.jpg';video.src='/media/'+key+'.mp4'
+    video.play().catch(()=>{})
+   }
+  }
+ }
+ box.querySelector('button').onclick=()=>box.close()
+ box.onclick=e=>{if(e.target===box)box.close()}
+ box.onclose=()=>{video.pause();video.removeAttribute('src');video.load();page.removeAttribute('src')}
+})()
+</script>
+
 <script>function animatePortrait(btn){
 const img=btn.querySelector('img'),c=btn.querySelector('canvas'),gl=c.getContext('webgl',{alpha:true,premultipliedAlpha:false});
 if(!gl)return;
