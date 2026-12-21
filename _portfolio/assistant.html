@@ -78,7 +78,7 @@ const el=id=>document.getElementById(id),d=el('bridge'),face=el('avatar'),mic=el
  d.toggleAttribute('data-active',s.endsWith('…'))
 }
 const base='https://booga-dot-bridge.boogaav.workers.dev/v1/'
-let greeting
+let greeting,quoteEntry=false
 let token='',messages=[],pending=false,direct=false,sound=false,stream,ctx,raf,rec,busy=false,source,timer,poll,epoch=0,voice=0,play=0,started,dragged,activity,chunkStart
 let greetingTimer,waiting=false,transcribing=false
 const portrait=el('head'),info=el('info'),notice=el('notice')
@@ -163,7 +163,19 @@ async function send(text){
  quiet();const stamp=epoch;busy=true;activity=Date.now();input.value=''
  const id=crypto.randomUUID(),body={text:text.trim().slice(0,1000),id,dot:direct}
  messages.push({...body,role:'user'});paint();state(direct?'Sending for review…':'Thinking…')
- try{const data=await api('messages',body);if(stamp!==epoch)return;busy=false;window.boogaEvent?.('Message accepted');if(body.dot)window.boogaEvent?.('Review requested');apply(data);if(!pending)speak(messages.at(-1))}
+ try{
+  const data=await api('messages',body)
+  if(stamp!==epoch)return
+  busy=false
+  apply(data)
+  window.boogaEvent?.('Message accepted')
+  if(body.dot)window.boogaEvent?.('Review requested')
+  const reply=messages.at(-1)
+  if(!body.dot&&!pending&&messages.at(-2)?.id===id&&reply?.role==='assistant'&&reply.source==='Astra'&&reply.text?.trim()){
+   window.boogaEvent?.(quoteEntry?'AI reply · quote':'AI reply · portrait')
+  }
+  if(!pending)speak(reply)
+ }
  catch(e){if(stamp===epoch){busy=false;messages.pop();input.value=text;paint();stopMic();state(e.message)}}
 }
 async function listen(){
@@ -214,6 +226,7 @@ async function listen(){
 document.querySelectorAll('[data-quote]').forEach(btn=>btn.onclick=()=>openChat(false,true))
 async function openChat(audio,quote=false){
  if(d.open)return
+ quoteEntry=quote
  greeting=quote?'What’s the project and when do you need it? Select “Send DM” to share your brief with me for pricing.':'Hey, what brings you here?'
  const stamp=++epoch;toggleInfo(false);state('Connecting…');d.showModal();window.boogaEvent?.('Chat opened');fitChat();waiting=true;messages=[];pending=false;direct=false;dot.setAttribute('aria-pressed','false');paint();input.value=quote?'I’d like a quote for ':'';el('send').disabled=true
  if(audio)listen();else input.focus({preventScroll:true})
