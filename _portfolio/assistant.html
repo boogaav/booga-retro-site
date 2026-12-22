@@ -75,13 +75,26 @@
  @keyframes breathe{50%{transform:translateY(-1.5px) scale(1.012)}}
 }
 @media(max-height:660px){#bridge{--size:102px}#bridge .top{padding:8px;gap:8px}#bridge .chat-options button{min-height:34px}}
+#bridge.taped #head .mouth-tape{display:block}
+#bridge #peel{display:none}
+#bridge.taped #peel{display:flex;font:bold 15px Arial;background:#f9c54f;padding:0 22px;color:#182d25}
+#dm{width:min(400px,92vw);border:1px solid #bccbbf;border-radius:24px;background:#faf9f5;padding:0;color:#182d25}
+#dm::backdrop{background:#102f2666}
+#bridge #dm form{display:grid;gap:12px;padding:22px}
+#dm h2{font:30px Georgia;margin:0}
+#dm p{font:14px/1.4 Arial;margin:0;color:#42564e}
+#dm label{font:15px/1.6 Arial}
+#bridge #dm input,#dm textarea{display:block;width:100%;border-radius:12px;padding:12px;font:16px/1.4 Arial;color:inherit;border:1px solid #bccbbf;resize:vertical}
+#dm footer{display:flex;justify-content:space-between}
+#bridge #dmSubmit{background:#214d3f;color:white;padding:0 18px}
 </style>
 <dialog id="bridge" aria-labelledby="bridgeTitle">
 <div class="top">
 <b id="bridgeTitle">Booga · AI</b>
 <button id="info" aria-label="Chat information" title="Chat information" aria-controls="notice" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button>
 <button id="end" aria-label="End chat" title="End chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
-<button id="head" aria-describedby="handoff" aria-label="Who responds to requests?" aria-controls="handoff" aria-expanded="false"><img alt=""><canvas hidden width="420" height="420"></canvas>REACTION_VIDEO<span class="mouth-tape" aria-hidden="true"></span><span class="handoff" id="handoff">Booga AI collects requests. I personally review and reply to every request you send via “Send DM”. — Booga</span></button>
+<button id="head" aria-describedby="handoff" aria-label="Who responds to requests?" aria-controls="handoff" aria-expanded="false"><img alt=""><canvas hidden width="420" height="420"></canvas>REACTION_VIDEO<span class="mouth-tape" aria-hidden="true"></span><span class="handoff" id="handoff">You’re chatting with my AI. Use Send DM to email me directly. I’ll reply personally.</span></button>
+<button type="button" id="peel">Uncover tape</button>
 <span id="state" role="status" aria-live="polite" aria-atomic="true">Ready</span>
 </div>
 <div id="notice" hidden>
@@ -104,9 +117,19 @@
 <div class="actions">
 <button id="mic" aria-label="Start microphone" title="Start microphone" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/><path class="off" d="M3 3l18 18"/></svg></button>
 <button id="speaker" aria-label="Turn voice on" title="Turn voice on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="M16 10l5 5m0-5-5 5"/></svg></button>
-<button id="dot" aria-pressed="false">Send DM</button>
+<button id="dot" aria-haspopup="dialog">Send DM</button>
 </div>
 <form><input aria-label="Message" maxlength="1000" placeholder="Type a message…" autocomplete="off" required><button id="send">Send</button></form>
+<dialog id="dm" aria-labelledby="dmTitle">
+<form id="dmForm" method="dialog">
+<h2 id="dmTitle">Email Booga</h2>
+<p id="mailHelp">Only this message and your reply address go into the email. Finish sending in your email app.</p>
+<label>Your email<input id="replyTo" type="email" autocomplete="email" required maxlength="254" pattern=".+@.+[.].+" placeholder="you@example.com"></label>
+<label>Message<textarea id="dmText" required maxlength="1000" rows="4" placeholder="What have you got in mind?"></textarea></label>
+<p id="dmResult" role="status"></p>
+<footer><button type="button" id="dmCancel">Cancel</button><button id="dmSubmit">Open email app</button></footer>
+</form>
+</dialog>
 </dialog>
 <script>
 (()=>{
@@ -116,8 +139,8 @@ const el=id=>document.getElementById(id),d=el('bridge'),face=el('avatar'),mic=el
  reaction(s)
 }
 const base='https://booga-dot-bridge.boogaav.workers.dev/v1/'
-let greeting,quoteEntry=false
-let token='',messages=[],pending=false,direct=false,sound=false,stream,ctx,raf,rec,busy=false,source,timer,poll,epoch=0,voice=0,play=0,started,dragged,activity,chunkStart
+let greeting,quoteEntry=false,mailReady=false,mailBusy=false
+let token='',messages=[],pending=false,sound=false,stream,ctx,raf,rec,busy=false,source,timer,poll,epoch=0,voice=0,play=0,started,dragged,activity,chunkStart
 let waiting=false,transcribing=false,askingMic=false,micBlocked=false,offline=false
 const portrait=el('head'),info=el('info'),notice=el('notice')
 portrait.querySelector('img').src=face.querySelector('img').src
@@ -220,7 +243,7 @@ function paint(){
  log.scrollTop=historyOpen||pending?log.scrollHeight:0
  el('send').textContent=offline?'Retry':'Send'
  el('send').disabled=pending||busy||waiting
- input.required=!offline;input.disabled=pending;dot.disabled=pending||busy||waiting||offline
+ input.required=!offline;input.disabled=pending;dot.disabled=busy
  mic.disabled=pending||offline
 }
 function setSound(on){sound=on;audioButton(speaker,on,on?'Turn voice off':'Turn voice on');if(!on)quiet()}
@@ -233,7 +256,12 @@ function stopMic(){
 function idle(){
  state(offline?'Connection lost · retry below':pending?'Awaiting review':askingMic?'Allow microphone access':waiting?'Connecting…':stream?'Listening…':micBlocked?'Mic unavailable · type below':'Ready to type')
 }
-function reset(){epoch++;reaction('');showMemory(false);stopMic();clearTimeout(poll);ctx?.close();ctx=null;busy=false;transcribing=false;waiting=false;setSound(false)}
+function reset(){if(dm.open)dm.close();epoch++;reaction('');showMemory(false);stopMic();clearTimeout(poll);ctx?.close();ctx=null;busy=false;transcribing=false;waiting=false;setSound(false)}
+function uncover(){
+ d.classList.toggle('taped',false)
+ d.classList.toggle('uncovering',true)
+}
+el('peel').onclick=()=>{uncover();listen(true)}
 function wake(){ctx??=new AudioContext();ctx.resume().catch(()=>{})}
 async function speak(m){
  if(!sound||!ctx||!d.open||!m)return
@@ -255,17 +283,16 @@ function apply(data){
 async function send(text){
  if(!text.trim()||busy||pending||waiting)return
  quiet();const stamp=epoch;busy=true;activity=Date.now();input.value=''
- const id=crypto.randomUUID(),body={text:text.trim().slice(0,1000),id,dot:direct}
- messages.push({...body,role:'user'});paint();state(direct?'Sending for review…':'Thinking…')
+ const id=crypto.randomUUID(),body={text:text.trim().slice(0,1000),id}
+ messages.push({...body,role:'user'});paint();state('Thinking…')
  try{
-  const data=await api('messages',body.dot?body:{...body,project:savedNote()||undefined,quote:quoteEntry})
+  const data=await api('messages',{...body,project:savedNote()||undefined,quote:quoteEntry})
   if(stamp!==epoch)return
   busy=false
   apply(data)
   window.boogaEvent?.('Message accepted')
-  if(body.dot)window.boogaEvent?.('Review requested')
   const reply=messages.at(-1)
-  if(!body.dot&&!pending&&messages.at(-2)?.id===id&&reply?.role==='assistant'&&reply.source==='Astra'&&reply.text?.trim()){
+  if(!pending&&messages.at(-2)?.id===id&&reply?.role==='assistant'&&reply.source==='Astra'&&reply.text?.trim()){
    window.boogaEvent?.(quoteEntry?'AI reply · quote':'AI reply · portrait')
   }
   if(!pending&&memory.hidden)speak(reply)
@@ -275,7 +302,7 @@ async function send(text){
 async function listen(greet=false){
  stopMic();const v=voice;activity=Date.now();state('Allow microphone access')
  try{
- wake();setSound(true);micBlocked=false;askingMic=true
+ uncover();wake();setSound(true);micBlocked=false;askingMic=true
  if(greet)speak({intro:true})
  const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})
  if(v!==voice||!d.open||pending){s.getTracks().forEach(t=>t.stop());return}
@@ -325,9 +352,9 @@ async function listen(greet=false){
 document.querySelectorAll('[data-quote]').forEach(btn=>btn.onclick=()=>openChat(false,true))
 async function openChat(audio,quote=false){
  if(d.open)return
- d.classList.toggle('uncovering',audio);quoteEntry=quote;historyOpen=false;showMemory(false)
- greeting=quote?'What’s the project and when do you need it? Select “Send DM” to share your brief with me for pricing.':'Hi, I’m Booga’s AI. He shut my mouth ’cause I talk too much.'
- const stamp=++epoch;toggleInfo(false);state('Connecting…');d.showModal();window.boogaEvent?.('Chat opened');fitChat();offline=micBlocked=false;waiting=true;messages=[];pending=false;direct=false;dot.setAttribute('aria-pressed','false');paint();input.value=quote?'I’d like a quote for ':'';el('send').disabled=true
+ d.classList.toggle('taped',quote);d.classList.toggle('uncovering',audio);quoteEntry=quote;mailReady=false;historyOpen=false;showMemory(false)
+ greeting=quote?'What’s the project and when do you need it? Use Send DM to email me your brief for pricing.':'Hi, I’m Booga’s AI. He shut my mouth ’cause I talk too much.'
+ const stamp=++epoch;toggleInfo(false);state('Connecting…');d.showModal();window.boogaEvent?.('Chat opened');fitChat();offline=micBlocked=false;waiting=true;messages=[];pending=false;paint();input.value=quote?'I’d like a quote for ':'';el('send').disabled=true
  if(audio)listen(true);else input.focus({preventScroll:true})
  await connect(stamp)
 }
@@ -336,8 +363,8 @@ async function connect(stamp){
  try{
  let data=token?await api('messages').catch(e=>{if(token)throw e}):null;
  if(stamp!==epoch)return
- if(!data){const r=await api('start',{});if(stamp!==epoch)return;store(r.key);data={messages:[],connected:r.connected}}
- if(stamp!==epoch)return;waiting=false;dot.hidden=!!data.connected;apply(data)
+ if(!data){const r=await api('start',{});if(stamp!==epoch)return;store(r.key);data={messages:[],mail:r.mail}}
+ if(stamp!==epoch)return;waiting=false;mailReady=data.mail===true;apply(data)
  }catch(e){if(stamp===epoch){
  waiting=false;offline=true;stopMic();paint()
  state(e.message.startsWith('Daily limit')?e.message:'Connection lost · retry below')
@@ -356,8 +383,42 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open)d.c
 window.addEventListener('online',()=>{if(d.open&&offline&&!waiting)connect(epoch)})
 window.addEventListener('pagehide',()=>{if(d.open){reset();d.close()}})
 mic.onclick=()=>{if(busy&&!transcribing)return;if(stream||askingMic){if(transcribing){transcribing=busy=false;paint()}stopMic();idle()}else if(!pending&&!busy)listen()}
-speaker.onclick=()=>{if(!sound)wake();setSound(!sound);if(!busy&&!waiting)idle()}
-dot.onclick=()=>{direct=!direct;dot.setAttribute('aria-pressed',direct);state(direct?'Next message goes to my inbox':'Ask the AI assistant')}
+speaker.onclick=()=>{if(!sound){uncover();wake()}setSound(!sound);if(!busy&&!waiting)idle()}
+const dm=el('dm'),address=el('replyTo'),letter=el('dmText'),result=el('dmResult')
+dot.onclick=()=>{
+ stopMic();quiet();idle()
+ letter.value=input.value==='I’d like a quote for '?'':input.value
+ result.textContent=''
+ el('dmSubmit').textContent=mailReady?'Send email':'Open email app'
+ el('mailHelp').textContent=mailReady?'Only this message and your reply address will be emailed to Booga.':'Only this message and your reply address go into the email. Finish sending in your email app.'
+ dm.showModal();address.focus()
+}
+el('dmCancel').onclick=()=>dm.close()
+dm.onclose=()=>{address.value='';letter.value=''}
+el('dmForm').onsubmit=async e=>{
+ e.preventDefault()
+ const email=address.value.trim(),message=letter.value.trim()
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!address.checkValidity()){result.textContent='Enter your reply email.';address.focus();return}
+ if(!message){result.textContent='Write a message first.';letter.focus();return}
+ if(mailBusy)return
+ if(mailReady){
+  mailBusy=true;el('dmSubmit').disabled=true
+  const stamp=epoch
+  result.textContent='Sending…'
+  try{
+   const r=await api('dm',{email,text:message,quote:quoteEntry})
+   if(stamp!==epoch||!dm.open)return
+   if(!r.accepted)throw Error()
+   dm.close();state('Email sent to Booga');input.value=''
+   window.boogaEvent?.('Review requested')
+  }catch{if(stamp===epoch)result.textContent='Unable to confirm delivery. You can email boogaav@gmail.com.'}
+  finally{mailBusy=false;el('dmSubmit').disabled=false}
+  return
+ }
+ const body=encodeURIComponent('Reply to: '+email+'\r\n\r\n'+message)
+ result.textContent='If your mail app didn’t open, email boogaav@gmail.com.'
+ location.href='mailto:boogaav@gmail.com?subject=Booga.me%20'+(quoteEntry?'quote':'message')+'&body='+body
+}
 form.onsubmit=e=>{
  e.preventDefault();if(busy||waiting)return
  if(offline){state('Connecting…');connect(epoch);return}

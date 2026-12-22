@@ -26,7 +26,13 @@ const api=async(url,opts)=>{
 const storage=new Map([['booga-bridge','expired']])
 const context={document:{createElement:get,getElementById:get,querySelectorAll:()=>[],addEventListener:noop},window:{addEventListener:noop},AudioContext,innerHeight:800,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},animatePortrait:noop,requestAnimationFrame:noop,cancelAnimationFrame:noop,clearInterval,clearTimeout,Blob,AbortSignal,atob,fetch:api,navigator:{mediaDevices:{getUserMedia:()=>new Promise(()=>{})}}}
 runInNewContext(script.replace(/\}\)\(\)\s*$/, 'window.openChat=openChat;window.reset=reset})()'),context)
+const modes={}
+get('bridge').classList={toggle:(k,v)=>modes[k]=v}
 await context.window.openChat(false,true)
+assert.equal(modes.taped,true)
+assert.equal(modes.uncovering,false)
+assert.doesNotMatch(html.split('<section class="hero">')[1].split('</section>')[0],/data-quote/)
+assert.match(html,/class="cta" href="\/build\/"/)
 assert.equal(get('send').textContent,'Retry')
 assert.equal(get('send').disabled,false)
 get('input').value='My draft'
@@ -63,3 +69,19 @@ get('memoryButton').onclick()
 assert.ok(!storage.has(key))
 assert.equal(get('projectNote').value,'')
 console.log('Memory defaults off, restores on request, forgets and expires')
+
+context.location={href:''}
+const submitDM=()=>get('dmForm').onsubmit({preventDefault:noop})
+get('replyTo').checkValidity=()=>true
+get('dmText').value='My film & budget?'
+for(const bad of ['','bad','test@bad','a@b.net\nBcc: test@example.com']){
+ get('replyTo').value=bad
+ submitDM()
+ assert.equal(context.location.href,'')
+}
+get('replyTo').value='a+b@example.com'
+submitDM()
+const draft=new URL(context.location.href)
+assert.equal(draft.pathname,'boogaav@gmail.com')
+assert.equal(draft.searchParams.get('body'),'Reply to: a+b@example.com\r\n\r\nMy film & budget?')
+console.log('Quote tape, CTA and email draft validation passed')
