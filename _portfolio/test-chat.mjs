@@ -8,11 +8,11 @@ const noop=()=>{}, els={}
 function get(id){
  return els[id]??={style:{removeProperty:noop,setProperty:noop},classList:{toggle:noop},setAttribute:noop,addEventListener:noop,append:noop,replaceChildren:noop,removeAttribute:noop,focus:noop,querySelector:get,cloneNode:()=>({}),showModal(){this.open=true},toggleAttribute:noop}
 }
-let attempts=0,plays=0
+let attempts=0,plays=0,current
 class AudioContext{
  async resume(){}
  async decodeAudioData(buf){assert.ok(buf.byteLength>1000);return buf}
- createBufferSource(){return {connect:noop,stop:noop,start(){plays++}}}
+ createBufferSource(){return {connect:noop,stop:noop,start(){plays++;current=this}}}
  createAnalyser(){return {connect:noop,getByteFrequencyData:noop,frequencyBinCount:20}}
  close(){}
 }
@@ -85,3 +85,32 @@ const draft=new URL(context.location.href)
 assert.equal(draft.pathname,'boogaav@gmail.com')
 assert.equal(draft.searchParams.get('body'),'Reply to: a+b@example.com\r\n\r\nMy film & budget?')
 console.log('Quote tape, CTA and email draft validation passed')
+
+let next
+context.setTimeout=(fn,ms)=>next={fn,ms}
+context.clearTimeout=id=>{if(id===next)next=null}
+async function reopen(){
+ context.window.reset();get('bridge').open=false
+ context.navigator.mediaDevices={getUserMedia:async()=>{throw Error('Permission denied')}}
+ await get('uncover').onclick()
+}
+const flush=()=>new Promise(resolve=>setImmediate(resolve))
+await reopen()
+const before=plays
+for(const pause of [3000,4000,5500]){
+ current.onended()
+ assert.equal(next.ms,pause)
+ const fire=next.fn;next=null;fire();await flush()
+ assert.equal(get('state').textContent,'Speaking…')
+}
+current.onended()
+assert.equal(plays,before+3)
+assert.equal(next,null)
+assert.match(get('state').textContent,/Mic unavailable/)
+for(const stop of [()=>get('input').oninput(),()=>get('speaker').onclick(),()=>context.window.reset()]){
+ await reopen();current.onended()
+ const resume=next.fn,count=plays
+ stop();assert.equal(next,null)
+ resume();await flush();assert.equal(plays,count)
+}
+console.log('No mic, timed follow-ups, finite playback, typing, mute and close passed')
