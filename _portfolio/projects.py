@@ -17,7 +17,7 @@ projects = [
 ('Products & Tools', 'Yellow Hands', 'A Bitcoin exchange on HyperEVM with one market and two choices, up or down.', 'yellowhands.wtf', 'screens/yellowhands'),
 ('Products & Tools', 'CIV FM', 'A radio dial for live data from around the world, from air quality to the power grid.', 'civ.fm', 'screens/civfm'),
 ('Products & Tools', 'Unit', 'A savings app prototype that shows what your money can buy over time.', 'booga.me/unit/', 'screens/unit'),
-('Products & Tools', 'Villedge Tech', 'A map and calendar of pop-up villages for founders and organizers.', 'villedge.tech', 'screens/villedge'),
+('Products & Tools', 'Zuzone', 'Explore pop-up cities and permanent hubs on a globe and add upcoming stays to your calendar.', 'zuzone.org/', 'screens/zuzone'),
 ('Products & Tools', 'Third Wheel', 'An AI companion for couples that joins their shared Telegram chat.', 'thirdwheel.tech', 'screens/third-wheel'),
 ('Products & Tools', 'Colony', 'An onchain survival game on World with a cash prize.', 'x.com/colonyfun', 'screens/colony'),
 ('Writing & maps', 'The War Atlas', 'I mapped 2,711 wars so readers could explore recorded conflict by place.', 'wars.booga.me', 'peek/war-atlas'),
