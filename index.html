@@ -32,6 +32,9 @@ figure a,figure img,figure a:after{position:absolute;inset:0;width:100%;height:1
 figure a:after{content:'';background:linear-gradient(#0005,transparent 27%,transparent 59%,#000c)}
 figure a:focus-visible{outline-offset:-4px}
 .label,.kind{font:12px/1.4 Arial;letter-spacing:.11em;text-transform:uppercase}
+.all-films{position:absolute;right:5%;top:calc(6% - 8px);z-index:2;background:#111a;border:1px solid #fff8;border-radius:24px;padding:8px 12px;font:14px Arial}
+.all-films:hover,.all-films:focus-visible{background:white;color:#162821}
+@media(max-width:390px){figure .label{font-size:10px;letter-spacing:.05em}.all-films{font-size:12px}}
 .label{position:absolute;top:6%;left:5%;z-index:1;pointer-events:none}
 .caption{position:absolute;left:5%;bottom:6%;z-index:1;font:clamp(25px,2.45vw,36px)/1.2 Georgia;letter-spacing:-.035em}
 .caption small{display:block;font:14px/1.6 Arial;letter-spacing:0;color:#fffC}
@@ -170,6 +173,15 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 body:has(#work-preview[open]){overflow:hidden}
 @media(max-width:760px){.samples{margin-left:0;gap:12px}.samples .comic{padding:18px 4%}.samples b{font-size:14px}.comic b{font-size:21px}.comic small{font-size:12px}}
 @media(max-width:480px){.samples{grid-template-columns:1fr;gap:18px}}
+.reel{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}
+.reel .still{overflow:hidden;border-radius:12px;background:#101816}
+.reel img{transition:transform .2s}
+.reel a:hover img{transform:scale(1.04)}
+.reel [data-preview=berlin] img{object-position:center 34%}
+.card[data-preview] h3:after{content:none}
+@media(max-width:980px){.reel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.caption{max-width:calc(90% - 92px)}.caption small{line-height:1.25;font-size:12px}.reel{gap:16px 10px}.reel .still:after{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.reel img{transition:none}}
 </style>
 <script defer src="/metrics.js" data-page="Home"></script>
 </head>
@@ -185,8 +197,9 @@ body:has(#work-preview[open]){overflow:hidden}
 <div class="offer-links"><button class="cta" data-quote aria-haspopup="dialog" data-metric="Quote · hero">Get a quote</button><a href="/build/" data-metric="Build With Booga">Build With Booga ↗</a></div>
 </div>
 <figure aria-label="Featured films" aria-roledescription="carousel">
-<span class="label">Featured film &nbsp; <span id="position">01 / 06</span></span>
-<a id="film" href="https://screening.civ.fm/films/pretend.mp4" data-metric="film"><img alt="" src="/img/films/hd/pretend.jpg"><span class="caption" aria-live="polite">Pretend<small>Music video · Screeming Room</small></span></a>
+<span class="label">Featured film &nbsp; <span id="position">01 / 10</span></span>
+<a id="film" aria-haspopup="dialog" href="https://youtu.be/cRQ3-iEyuUA" data-metric="film"><img alt="" src="/media/pawn-star.jpg"><span class="caption" aria-live="polite">Pawn Star<small>Promo</small></span></a>
+<button class="all-films" type="button" aria-controls="videos" data-metric="All videos ↓">All videos ↓</button>
 <div class="bar"><button aria-label="Previous film" data-metric="Previous film">←</button><button aria-label="Next film" data-metric="Next film">→</button></div>
 </figure>
 </section>
@@ -202,47 +215,52 @@ body:has(#work-preview[open]){overflow:hidden}
 <details><summary data-metric="Expand · Colony"><span class=count>100K<span>users on World</span></span><span><strong>Colony</strong><span>I built a survival game with AI coding tools and ran its player community.</span></span></summary><p>The game reached 100,000 users in its first year on World. <a href="https://x.com/colonyfun" data-metric="See the launch archive">See the launch archive ↗</a></p></details>
 <details><summary data-metric="Expand · Proof of Retreat"><span class=count>120<span>founders</span></span><span><strong>Proof of Retreat</strong><span>I co-organize a winter residency in Vietnam. Winter 2027 will be our third consecutive year.</span></span></summary><p>We hosted founders in 2025 and 2026. In Mũi Né, we combined a month-long pop-up village with a longer stay for people building together. <a href="https://proofofretreat.me/" data-metric="Explore the residency">Explore the residency ↗</a></p></details>
 <details><summary data-metric="Expand · Leonardo Render"><span class=count>2019<span>acquisition</span></span><span><strong>Leonardo Render</strong><span>CoreWeave acquired the GPU rendering platform where I worked in business development.</span></span></summary><p>In 2018, I helped find customers and partners for a service that rendered 3D graphics. The acquisition came after my contract ended. <a href="https://broadchain.info/en/articles/2d67uz" data-metric="Company history">Company history ↗</a></p></details>
-<details><summary data-metric="Expand · Man of Crypto &amp; ChainstalkerZ"><span class=count>2<span>media projects</span></span><span><strong>Man of Crypto &amp; ChainstalkerZ</strong><span>I co-created both projects to tell stories about crypto and the people behind it.</span></span></summary><div class="samples">
-<a data-preview="man-of-crypto" aria-haspopup="dialog" href="https://www.youtube.com/watch?v=2nvN0Zr7MdQ" data-metric="Man of Crypto"><span class="still"><img loading="lazy" src="/media/man-of-crypto.jpg" alt=""></span><b>Man of Crypto · Trailer</b></a>
-<a data-preview="chainstalkerz" aria-haspopup="dialog" href="https://x.com/i/broadcasts/1vOxwXpmrgoKB" data-metric="ChainstalkerZ"><span class="still"><img loading="lazy" src="/media/chainstalkerz.jpg" alt=""></span><b>ChainstalkerZ · Season 2 intro</b></a>
-</div></details>
-<details><summary data-metric="Expand · Crypto Millionaire &amp; Pawn Star"><span class=count>2<span>trailers</span></span><span><strong>Crypto Millionaire &amp; Pawn Star</strong><span>A live crypto quiz show and a cinematic take on chess.</span></span></summary><div class="samples">
-<a data-preview="crypto-millionaire" aria-haspopup="dialog" href="https://youtu.be/ZvzTmFXqn48?si=XURGFNvT6v6fuwJV" data-metric="Crypto Millionaire"><span class="still"><img loading="lazy" src="/media/crypto-millionaire.jpg" alt=""></span><b>Crypto Millionaire · Trailer</b></a>
-<a data-preview="pawn-star" aria-haspopup="dialog" href="https://youtu.be/cRQ3-iEyuUA?si=zPOPixYLGJKxzQHa" data-metric="Pawn Star"><span class="still"><img loading="lazy" src="/media/pawn-star.jpg" alt=""></span><b>Pawn Star · Promo</b></a>
+<details id="videos"><summary data-metric="Expand · Films &amp; trailers"><span class=count>10<span>videos</span></span><span><strong>Films &amp; trailers</strong><span>Show promos, game trailers and music videos from Screeming Room.</span></span></summary><div class="samples reel">
+<a data-preview="pawn-star" data-caption="Promo" aria-haspopup="dialog" href="https://youtu.be/cRQ3-iEyuUA?si=zPOPixYLGJKxzQHa" data-metric="Pawn Star"><span class="still"><img loading="lazy" src="/media/pawn-star.jpg" alt=""></span><b>Pawn Star</b></a>
+<a data-preview="crypto-millionaire" data-caption="Trailer" aria-haspopup="dialog" href="https://www.cryptomillionaire.show" data-metric="Crypto Millionaire"><span class="still"><img loading="lazy" src="/media/crypto-millionaire.jpg" alt=""></span><b>Crypto Millionaire</b></a>
+<a data-preview="colony-film" data-caption="Game trailer" aria-haspopup="dialog" href="https://www.youtube.com/watch?v=DV15DUv47JY" data-metric="Colony · Battle for Survival"><span class="still"><img loading="lazy" src="/img/films/hd/colony-film.jpg" alt=""></span><b>Colony</b></a>
+<a data-preview="pretend" data-caption="Music video · Screeming Room" aria-haspopup="dialog" href="https://screening.civ.fm/films/pretend.mp4" data-metric="Pretend"><span class="still"><img loading="lazy" src="/img/films/hd/pretend.jpg" alt=""></span><b>Pretend</b></a>
+<a data-preview="chainstalkerz" data-caption="Season 2 intro" aria-haspopup="dialog" href="https://x.com/i/broadcasts/1vOxwXpmrgoKB" data-metric="ChainstalkerZ"><span class="still"><img loading="lazy" src="/media/chainstalkerz.jpg" alt=""></span><b>ChainstalkerZ</b></a>
+<a data-preview="berlin" data-caption="Music video · Screeming Room" aria-haspopup="dialog" href="https://screening.civ.fm/films/berlin_v.mp4" data-metric="Berlin Calling"><span class="still"><img loading="lazy" src="/img/films/hd/berlin.jpg" alt=""></span><b>Berlin Calling</b></a>
+<a data-preview="champion" data-caption="Music video · Screeming Room" aria-haspopup="dialog" href="https://screening.civ.fm/films/champion.mp4" data-metric="Champion"><span class="still"><img loading="lazy" src="/img/films/hd/champion.jpg" alt=""></span><b>Champion</b></a>
+<a data-preview="dnipro5" data-caption="Music video · Screeming Room" aria-haspopup="dialog" href="https://screening.civ.fm/films/dnipro5.mp4" data-metric="Дніпро Кобзаря"><span class="still"><img loading="lazy" src="/img/films/hd/dnipro5.jpg" alt=""></span><b>Дніпро Кобзаря</b></a>
+<a data-preview="vibe" data-caption="Show trailer" aria-haspopup="dialog" href="https://vibewithme.now" data-metric="Vibe With Me"><span class="still"><img loading="lazy" src="/img/films/hd/vibe.jpg" alt=""></span><b>Vibe With Me</b></a>
+<a data-preview="man-of-crypto" data-caption="Trailer" aria-haspopup="dialog" href="https://www.youtube.com/@ManofCryptoeth" data-metric="Man of Crypto"><span class="still"><img loading="lazy" src="/img/covers/moc.webp" alt=""></span><b>Man of Crypto</b></a>
 </div></details>
 <details><summary data-metric="Expand · Jackie Chain Adventure"><span class=count>1<span>comic book</span></span><span><strong>Jackie Chain Adventure</strong><span>I wrote and co-created a comic book about crypto.</span></span></summary><div class="samples"><a class="comic" data-preview="jackie" aria-haspopup="dialog" href="https://jackiechain.world" data-metric="Jackie Chain Adventure"><span class="spread"><img loading="lazy" src="/img/jackie/page-001.jpg" alt=""><img loading="lazy" src="/img/jackie/page-004.jpg" alt=""><img loading="lazy" src="/img/jackie/page-007.jpg" alt=""></span><span><b>Read the preview →</b><small>Episode 1 · 8 pages</small></span></a></div></details>
 </div><aside>¹ Estimated combined monthly active users across three products that adopted the standard around 2024. Audiences may overlap. The campaign’s direct reach is unknown.</aside>
 </section>
 <div class="row" id="catalog-heading" hidden><h2><span id="category-name"></span><sup id="total" aria-live="polite"></sup></h2></div>
 <div class="grid" hidden><a href="https://oursong.world" class="card" data-type="Products" data-metric="OurSong"><div><img loading="lazy" class="" alt="" src="/img/screens/oursong.webp"></div><span class="kind">Products</span><h3>OurSong</h3><p>Turn a shared memory and someone’s favorite style of music into a song just for them.</p></a>
-<a href="https://www.youtube.com/watch?v=DV15DUv47JY" class="card" data-type="Film &amp; shows" data-metric="Colony · Battle for Survival"><div><img loading="lazy" class="" alt="" src="/img/films/hd/colony-film.jpg"></div><span class="kind">Film &amp; shows</span><h3>Colony · Battle for Survival</h3><p>I made the launch trailer for my onchain survival game. The challenge was to show what was at stake before explaining a single rule.</p></a>
+<a href="https://youtu.be/cRQ3-iEyuUA?si=zPOPixYLGJKxzQHa" data-preview="pawn-star" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Pawn Star"><div><img loading="lazy" class="" alt="" src="/media/pawn-star.jpg"></div><span class="kind">Film &amp; shows</span><h3>Pawn Star</h3><p>A chess match staged as a face-off between two characters.</p></a>
+<a href="https://www.cryptomillionaire.show" data-preview="crypto-millionaire" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Crypto Millionaire"><div><img loading="lazy" class="" alt="" src="/media/crypto-millionaire.jpg"></div><span class="kind">Film &amp; shows</span><h3>Crypto Millionaire</h3><p>I developed a live crypto quiz show and made trailers for the show and the Lumara Film Festival.</p></a>
+<a href="https://www.youtube.com/watch?v=DV15DUv47JY" data-preview="colony-film" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Colony · Battle for Survival"><div><img loading="lazy" class="" alt="" src="/img/films/hd/colony-film.jpg"></div><span class="kind">Film &amp; shows</span><h3>Colony · Battle for Survival</h3><p>I made the launch trailer for my onchain survival game. The challenge was to show what was at stake before explaining a single rule.</p></a>
+<a href="https://www.youtube.com/watch?v=mQ6zHQYMAxc" data-preview="pretend" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Pretend"><div><img loading="lazy" class="" alt="" src="/img/films/hd/pretend.jpg"></div><span class="kind">Film &amp; shows</span><h3>Pretend</h3><p>I made a music video about a man who lives off the grid in a city that counts everyone.</p></a>
+<a href="https://x.com/i/broadcasts/1vOxwXpmrgoKB" data-preview="chainstalkerz" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="ChainstalkerZ"><div><img loading="lazy" class="" alt="" src="/img/covers/chainstalkerz.webp"></div><span class="kind">Film &amp; shows</span><h3>ChainstalkerZ</h3><p>I co-created a live show on X where we followed wallets on air and pieced together the stories behind transactions.</p></a>
+<a href="https://www.instagram.com/p/DYR79B0BzSU/" data-preview="berlin" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Berlin Calling"><div><img loading="lazy" class="vertical" alt="" src="/img/films/hd/berlin.jpg"></div><span class="kind">Film &amp; shows</span><h3>Berlin Calling</h3><p>I made a vertical music video for Berlin Calling, released on Instagram.</p></a>
+<a href="https://screening.civ.fm/films/champion.mp4" data-preview="champion" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Champion"><div><img loading="lazy" class="" alt="" src="/img/films/hd/champion.jpg"></div><span class="kind">Film &amp; shows</span><h3>Champion</h3><p>He asks AI to tell him he’s a champion. When he hits the paywall, he crowns himself.</p></a>
+<a href="https://screening.civ.fm/films/dnipro5.mp4" data-preview="dnipro5" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Дніпро Кобзаря"><div><img loading="lazy" class="" alt="" src="/img/films/hd/dnipro5.jpg"></div><span class="kind">Film &amp; shows</span><h3>Дніпро Кобзаря</h3><p>A travelling musician crosses the Ukrainian steppe and takes a ferry across the Dnipro to Kyiv.</p></a>
+<a href="https://vibewithme.now" data-preview="vibe" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Vibe With Me"><div><img loading="lazy" class="" alt="" src="/img/films/hd/vibe.jpg"></div><span class="kind">Film &amp; shows</span><h3>Vibe With Me</h3><p>I host a live coding show where a guest builds their idea on air. I sit in the second seat. I also made the trailer.</p></a>
+<a href="https://www.youtube.com/@ManofCryptoeth" data-preview="man-of-crypto" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Man of Crypto"><div><img loading="lazy" class="" alt="" src="/img/covers/moc.webp"></div><span class="kind">Film &amp; shows</span><h3>Man of Crypto</h3><p>I co-created and hosted a reality series across three cities. It started with a public challenge to Snoop Dogg.</p></a>
+<a href="https://www.youtube.com/watch?v=YylVp-8jLUA" data-preview="handshake-film" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Handshake · Trailer"><div><img loading="lazy" class="" alt="" src="/img/films/hd/handshake-film.jpg"></div><span class="kind">Film &amp; shows</span><h3>Handshake · Trailer</h3><p>I made an AI film about a very old question. What does it mean to shake hands when one of you is software?</p></a>
 <a href="https://knocknock.world" class="card" data-type="Products" data-metric="KnocKnock"><div><img loading="lazy" class="" alt="" src="/img/screens/knocknock.webp"></div><span class="kind">Products</span><h3>KnocKnock</h3><p>Your AI dating agent meets other agents and suggests a shortlist of people to meet.</p></a>
 <a href="https://yellowhands.wtf" class="card" data-type="Products" data-metric="Yellow Hands"><div><img loading="lazy" class="" alt="" src="/img/screens/yellowhands.webp"></div><span class="kind">Products</span><h3>Yellow Hands</h3><p>A Bitcoin exchange on HyperEVM with one market and two choices, up or down.</p></a>
-<a href="https://www.youtube.com/watch?v=YylVp-8jLUA" class="card" data-type="Film &amp; shows" data-metric="Handshake · Trailer"><div><img loading="lazy" class="" alt="" src="/img/films/hd/handshake-film.jpg"></div><span class="kind">Film &amp; shows</span><h3>Handshake · Trailer</h3><p>I made an AI film about a very old question. What does it mean to shake hands when one of you is software?</p></a>
 <a href="https://civ.fm" class="card" data-type="Products" data-metric="CIV FM"><div><img loading="lazy" class="" alt="" src="/img/screens/civfm.webp"></div><span class="kind">Products</span><h3>CIV FM</h3><p>A radio dial for live data from around the world, from air quality to the power grid.</p></a>
-<a href="https://www.youtube.com/@ManofCryptoeth" data-preview="man-of-crypto" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Man of Crypto"><div><img loading="lazy" class="" alt="" src="/img/covers/moc.webp"></div><span class="kind">Film &amp; shows</span><h3>Man of Crypto</h3><p>I co-created and hosted a reality series across three cities. It started with a public challenge to Snoop Dogg.</p></a>
 <a href="https://booga.me/unit/" class="card" data-type="Products" data-metric="Unit"><div><img loading="lazy" class="" alt="" src="/img/screens/unit.webp"></div><span class="kind">Products</span><h3>Unit</h3><p>A savings app prototype that shows what your money can buy over time.</p></a>
 <a href="https://villedge.tech" class="card" data-type="Products" data-metric="Villedge Tech"><div><img loading="lazy" class="" alt="" src="/img/screens/villedge.webp"></div><span class="kind">Products</span><h3>Villedge Tech</h3><p>A map and calendar of pop-up villages for founders and organizers.</p></a>
-<a href="https://vibewithme.now" class="card" data-type="Film &amp; shows" data-metric="Vibe With Me"><div><img loading="lazy" class="" alt="" src="/img/films/hd/vibe.jpg"></div><span class="kind">Film &amp; shows</span><h3>Vibe With Me</h3><p>I host a live coding show where a guest builds their idea on air. I sit in the second seat. I also made the trailer.</p></a>
 <a href="https://thirdwheel.tech" class="card" data-type="Products" data-metric="Third Wheel"><div><img loading="lazy" class="" alt="" src="/img/screens/third-wheel.webp"></div><span class="kind">Products</span><h3>Third Wheel</h3><p>An AI companion for couples that joins their shared Telegram chat.</p></a>
-<a href="https://www.youtube.com/watch?v=mQ6zHQYMAxc" class="card" data-type="Film &amp; shows" data-metric="Pretend"><div><img loading="lazy" class="" alt="" src="/img/films/hd/pretend.jpg"></div><span class="kind">Film &amp; shows</span><h3>Pretend</h3><p>I made a music video about a man who lives off the grid in a city that counts everyone.</p></a>
 <a href="https://x.com/colonyfun" class="card" data-type="Products" data-metric="Colony"><div><img loading="lazy" class="" alt="" src="/img/screens/colony.webp"></div><span class="kind">Products</span><h3>Colony</h3><p>An onchain survival game on World with a cash prize.</p></a>
 <a href="https://wars.booga.me" class="card" data-type="Writing &amp; maps" data-metric="The War Atlas"><div><img loading="lazy" class="" alt="" src="/img/peek/war-atlas.webp"></div><span class="kind">Writing &amp; maps</span><h3>The War Atlas</h3><p>I mapped 2,711 wars so readers could explore recorded conflict by place.</p></a>
-<a href="https://www.cryptomillionaire.show" data-preview="crypto-millionaire" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Crypto Millionaire"><div><img loading="lazy" class="" alt="" src="/media/crypto-millionaire.jpg"></div><span class="kind">Film &amp; shows</span><h3>Crypto Millionaire</h3><p>I developed a live crypto quiz show and made trailers for the show and the Lumara Film Festival.</p></a>
-<a href="https://youtu.be/cRQ3-iEyuUA?si=zPOPixYLGJKxzQHa" data-preview="pawn-star" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Pawn Star"><div><img loading="lazy" class="" alt="" src="/media/pawn-star.jpg"></div><span class="kind">Film &amp; shows</span><h3>Pawn Star</h3><p>A chess match staged as a face-off between two characters.</p></a>
 <a href="https://jackiechain.world" data-preview="jackie" aria-haspopup="dialog" class="card" data-type="Writing &amp; maps" data-metric="Jackie Chain Adventure"><div><img loading="lazy" class="vertical" alt="" src="/img/covers/jca.webp"></div><span class="kind">Writing &amp; maps</span><h3>Jackie Chain Adventure</h3><p>I turned crypto into an illustrated comic adventure and made a short film to introduce Jackie.</p></a>
 <a href="https://handshake.monster" class="card" data-type="Products" data-metric="Handshake"><div><img loading="lazy" class="" alt="" src="/img/screens/handshake.webp"></div><span class="kind">Products</span><h3>Handshake</h3><p>A tool for making agreements between people and AI agents.</p></a>
 <a href="https://passport.booga.me" class="card" data-type="Writing &amp; maps" data-metric="Passport Power Map"><div><img loading="lazy" class="" alt="" src="/img/screens/passport.webp"></div><span class="kind">Writing &amp; maps</span><h3>Passport Power Map</h3><p>I made visa rules visible. Pick a passport and the map changes to show where you can travel and what you need.</p></a>
 <a href="https://gravitylab.booga.me" class="card" data-type="Products" data-metric="Gravity Lab"><div><img loading="lazy" class="" alt="" src="/img/screens/gravity-lab.webp"></div><span class="kind">Products</span><h3>Gravity Lab</h3><p>Launch planets in a browser simulation and share the solar systems you discover.</p></a>
-<a href="https://x.com/i/broadcasts/1vOxwXpmrgoKB" data-preview="chainstalkerz" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="ChainstalkerZ"><div><img loading="lazy" class="" alt="" src="/img/covers/chainstalkerz.webp"></div><span class="kind">Film &amp; shows</span><h3>ChainstalkerZ</h3><p>I co-created a live show on X where we followed wallets on air and pieced together the stories behind transactions.</p></a>
 <a href="https://stockenize.world" class="card" data-type="Writing &amp; maps" data-metric="Stokenize"><div><img loading="lazy" class="" alt="" src="/img/screens/stokenize.webp"></div><span class="kind">Writing &amp; maps</span><h3>Stokenize</h3><p>I mapped tokenized stocks, gold and property on a globe, connecting digital assets to the countries they come from.</p></a>
 <a href="https://fv.booga.me" class="card" data-type="Writing &amp; maps" data-metric="Flying Villages"><div><img loading="lazy" class="" alt="" src="/img/peek/flying-villages.webp"></div><span class="kind">Writing &amp; maps</span><h3>Flying Villages</h3><p>I wrote a research draft exploring how a community could move from place to place and keep its institutions intact.</p></a>
 <a href="https://readingroom.booga.me" class="card" data-type="Products" data-metric="Reading Room"><div><img loading="lazy" class="" alt="" src="/img/screens/reading-room.webp"></div><span class="kind">Products</span><h3>Reading Room</h3><p>Read any Wikipedia article as a book, one page at a time.</p></a>
 <a href="https://glu.booga.me" class="card" data-type="Products" data-metric="GLU"><div><img loading="lazy" class="" alt="" src="/img/screens/glu.webp"></div><span class="kind">Products</span><h3>GLU</h3><p>Mix currencies, gold, Bitcoin and everyday costs into a personal index and compare it with the dollar.</p></a>
-<a href="https://www.instagram.com/p/DYR79B0BzSU/" class="card" data-type="Film &amp; shows" data-metric="Berlin Calling"><div><img loading="lazy" class="vertical" alt="" src="/img/films/hd/berlin.jpg"></div><span class="kind">Film &amp; shows</span><h3>Berlin Calling</h3><p>I made a vertical music video for Berlin Calling, released on Instagram.</p></a>
 <a href="https://boogaav.github.io/road-to-renaissance/" class="card" data-type="Writing &amp; maps" data-metric="Road to Renaissance"><div><img loading="lazy" class="" alt="" src="/img/peek/renaissance.webp"></div><span class="kind">Writing &amp; maps</span><h3>Road to Renaissance</h3><p>A book in progress. I publish the manuscript online as I write.</p></a>
-<a href="https://comewithme.booga.me" class="card" data-type="Writing &amp; maps" data-metric="Come With Me"><div><img loading="lazy" class="" alt="" src="/img/screens/comewithme.webp"></div><span class="kind">Writing &amp; maps</span><h3>Come With Me</h3><p>Turn a public Google Maps list into a map you can filter.</p></a>
-<a href="https://screening.civ.fm" class="card" data-type="Film &amp; shows" data-metric="Screeming Room"><div><img loading="lazy" class="" alt="" src="/img/films/hd/screeming-room.jpg"></div><span class="kind">Film &amp; shows</span><h3>Screeming Room</h3><p>I collected four music videos in a single online screening room.</p></a></div><div class="list" hidden><a href="https://open.spotify.com/artist/6fvDdlMvNQDuH67Ov1bsxN" class="entry" data-type="Film &amp; shows" data-metric="BOOGA · Music"><span class="kind">Film &amp; shows</span><h3>BOOGA · Music</h3><p>I release my music as BOOGA. Listen to the catalog on Spotify.</p></a>
+<a href="https://comewithme.booga.me" class="card" data-type="Writing &amp; maps" data-metric="Come With Me"><div><img loading="lazy" class="" alt="" src="/img/screens/comewithme.webp"></div><span class="kind">Writing &amp; maps</span><h3>Come With Me</h3><p>Turn a public Google Maps list into a map you can filter.</p></a></div><div class="list" hidden><a href="https://open.spotify.com/artist/6fvDdlMvNQDuH67Ov1bsxN" class="entry" data-type="Film &amp; shows" data-metric="BOOGA · Music"><span class="kind">Film &amp; shows</span><h3>BOOGA · Music</h3><p>I release my music as BOOGA. Listen to the catalog on Spotify.</p></a>
 <article class="entry" data-type="Film &amp; shows"><span class="kind">Film &amp; shows</span><h3>Influencer Chess Club</h3><p>I run a chess club in Vietnam.</p></article></div>
 <section id="career" hidden><h2>Career &amp; qualifications</h2>
 <p>MSc in Physics · YC Startup School · Binance X Fellow</p>
@@ -283,35 +301,35 @@ for(const btn of filters)btn.onclick=()=>{
   group.hidden=!group.querySelector('[data-type]:not([hidden])')
  }
 }
-const films=[
- ['Pretend','pretend','pretend'],
- ['Colony','colony-film',null,'DV15DUv47JY'],
- ['Berlin Calling','berlin','berlin_v'],
- ['Vibe With Me','vibe',null,'0ogf-bWqLO4'],
- ['Champion','champion','champion'],
- ['Дніпро Кобзаря','dnipro5','dnipro5']
-]
+const films=document.querySelectorAll('.reel a')
 let current=0
 const link=document.querySelector('#film'),cinema=document.querySelector('#cinema'),player=cinema.querySelector('video')
 function showFilm(step){
  current=(current+step+films.length)%films.length
- const [name,img,file,id]=films[current]
- link.href=file?'https://screening.civ.fm/films/'+file+'.mp4':'https://www.youtube.com/watch?v='+id
- link.querySelector('img').src='/img/films/hd/'+img+'.jpg'
- link.querySelector('.caption').firstChild.data=name+(file?'':' ↗')
- link.querySelector('small').textContent=file?'Music video · Screeming Room':'AI trailer · YouTube'
+ const item=films[current],name=item.querySelector('b').textContent
+ link.dataset.preview=item.dataset.preview
+ link.href=item.href
+ link.querySelector('img').src=item.querySelector('img').src
+ link.querySelector('.caption').firstChild.data=name
+ link.querySelector('small').textContent=item.dataset.caption
  link.setAttribute('aria-label','Watch '+name)
  document.querySelector('#position').textContent=[current+1,films.length].map(n=>String(n).padStart(2,'0')).join(' / ')
 }
 showFilm(0)
 document.querySelectorAll('.bar button').forEach((b,i)=>b.onclick=()=>showFilm(i?1:-1))
-link.onclick=e=>{
- const [name,img,file]=films[current]
- if(!file||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
- e.preventDefault()
+function openFilms(){
+ const gallery=document.getElementById('videos')
+ if(document.querySelector('#selected').hidden)document.querySelector('.selected-filter').click()
+ gallery.open=true
+ gallery.querySelector('summary').focus({preventScroll:true})
+ gallery.scrollIntoView({block:'start'})
+}
+document.querySelector('.all-films').onclick=openFilms
+if(location.hash==='#videos')openFilms()
+function playRoomFilm(name,file,poster){
  cinema.querySelector('strong').textContent=name
- player.poster=link.querySelector('img').src
- player.src=link.href
+ player.poster=poster
+ player.src='https://screening.civ.fm/films/'+file+'.mp4'
  const subs=document.createElement('track')
  subs.kind='subtitles'
  subs.srclang='en'
@@ -340,7 +358,11 @@ cinema.onclose=()=>{player.pause();player.removeAttribute('src');player.replaceC
  const box=document.getElementById('work-preview'), video=box.querySelector('video'), reader=box.querySelector('.reader')
  const page=reader.querySelector('img'), [back,next]=reader.querySelectorAll('button'), original=box.querySelector('.original')
  const frame=box.querySelector('iframe')
+ const room={pretend:['Pretend','pretend'],berlin:['Berlin Calling','berlin_v'],champion:['Champion','champion'],dnipro5:['Дніпро Кобзаря','dnipro5']}
  const works={
+  'colony-film':['Colony','Watch on YouTube','https://youtu.be/DV15DUv47JY','DV15DUv47JY'],
+  'handshake-film':['Handshake','Watch on YouTube','https://youtu.be/YylVp-8jLUA','YylVp-8jLUA'],
+  vibe:['Vibe With Me','Visit Vibe With Me','https://vibewithme.now','0ogf-bWqLO4'],
   'crypto-millionaire':['Crypto Millionaire','Watch on YouTube','https://youtu.be/ZvzTmFXqn48?si=XURGFNvT6v6fuwJV','ZvzTmFXqn48'],
   'pawn-star':['Pawn Star','Watch on YouTube','https://youtu.be/cRQ3-iEyuUA?si=zPOPixYLGJKxzQHa','cRQ3-iEyuUA'],
   'man-of-crypto':['Man of Crypto','Watch on YouTube','https://www.youtube.com/watch?v=2nvN0Zr7MdQ'],
@@ -370,7 +392,9 @@ cinema.onclose=()=>{player.pause();player.removeAttribute('src');player.replaceC
   link.onclick=e=>{
    if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return
    e.preventDefault()
-   const key=link.dataset.preview,book=key==='jackie', [title,label,url,youtube]=works[key]
+   const key=link.dataset.preview
+   if(room[key])return playRoomFilm(...room[key],link.querySelector('img').src)
+   const book=key==='jackie', [title,label,url,youtube]=works[key]
    box.querySelector('strong').textContent=title
    box.querySelector('.show-site').hidden=key!=='crypto-millionaire'
    original.textContent=label+' ↗'; original.href=url

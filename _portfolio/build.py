@@ -8,7 +8,11 @@ def fragment(name):
     return (root/'_portfolio'/f'{name}.html').read_text()
 
 page = fragment('page')
-cards, entries = [], []
+cards, entries, tiles = [], [], []
+room = {'pretend':'pretend','berlin':'berlin_v','champion':'champion','dnipro5':'dnipro5'}
+captions = {'pawn-star':'Promo','crypto-millionaire':'Trailer','colony-film':'Game trailer',
+            'chainstalkerz':'Season 2 intro','vibe':'Show trailer','man-of-crypto':'Trailer'}
+
 categories = ['Selected works','Products','Career & qualifications','Film & shows','Writing & maps']
 def filter_button(category):
     pressed = str(category == 'Selected works').lower()
@@ -26,7 +30,7 @@ for cat,title,copy,url,img in projects:
     tag = 'a' if url else 'article'
     href = f' href="https://{escape(url)}"' if url else ''
     preview = {'covers/moc':'man-of-crypto','covers/chainstalkerz':'chainstalkerz','covers/jca':'jackie'}.get(img)
-    if img.startswith('media/'):
+    if img.startswith(('media/','films/')):
         preview = img.split('/')[1]
     if preview:
         href += f' data-preview="{preview}" aria-haspopup="dialog"'
@@ -38,6 +42,13 @@ for cat,title,copy,url,img in projects:
         assert (root/src).is_file()
         style = 'vertical' if img in ('covers/jca','films/berlin') else ''
         cover = f'<div><img loading="lazy" class="{style}" alt="" src="/{src}"></div>'
+    if cat=='Film & shows' and preview and preview!='handshake-film':
+        short = title.split(' · ')[0]
+        caption = 'Music video · Screeming Room' if preview in room else captions[preview]
+        target = 'https://screening.civ.fm/films/'+room[preview]+'.mp4' if preview in room else 'https://'+url
+        if preview=='chainstalkerz':
+            src='media/chainstalkerz.jpg'
+        tiles.append(f'<a data-preview="{preview}" data-caption="{caption}" aria-haspopup="dialog" href="{escape(target)}"><span class="still"><img loading="lazy" src="/{src}" alt=""></span><b>{escape(short)}</b></a>')
     markup = f'<{tag}{href} class="{"card" if img else "entry"}" data-type="{escape(cat)}">{cover}<span class="kind">{escape(cat)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>'
     (cards if img else entries).append(markup)
 roles = []
@@ -47,5 +58,6 @@ for role,title,copy,url in career:
     roles.append(f'<{tag}{href} class="entry"><span class="kind">{escape(role)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>')
 for key,value in dict(ROLES='\n'.join(roles),QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),INTRODUCTION=fragment('intro'),HIGHLIGHTS=fragment('selected'),PORTRAIT_SCRIPT=fragment('portrait'),WIDGET=fragment('assistant')).items():
     page = page.replace(key,value)
+page = page.replace('FILM_TILES','\n'.join(tiles)).replace('FILM_COUNT',str(len(tiles)))
 from measure import label
 (root/'index.html').write_text(label('Home',page)[0].replace('MEDIA_PREVIEW',fragment('preview')))

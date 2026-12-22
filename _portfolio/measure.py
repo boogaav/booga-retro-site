@@ -14,7 +14,7 @@ def label(page, source):
         title=re.search(r'<(?:h3|strong)>(.*?)</(?:h3|strong)>',content,re.S)
         name=attr('aria-label') or attr('data-demo') or attr('id') or (title[1] if title else content)
         if attr('data-preview'):
-            name={'crypto-millionaire':'Crypto Millionaire','pawn-star':'Pawn Star','jackie':'Jackie Chain Adventure','chainstalkerz':'ChainstalkerZ','man-of-crypto':'Man of Crypto'}[attr('data-preview')]
+            name={'colony-film':'Colony · Battle for Survival','handshake-film':'Handshake · Trailer','vibe':'Vibe With Me','pretend':'Pretend','berlin':'Berlin Calling','champion':'Champion','dnipro5':'Дніпро Кобзаря','crypto-millionaire':'Crypto Millionaire','pawn-star':'Pawn Star','jackie':'Jackie Chain Adventure','chainstalkerz':'ChainstalkerZ','man-of-crypto':'Man of Crypto'}[attr('data-preview')]
         if 'data-quote' in attrs:name='Quote · '+['header','hero','footer'][sum(x.startswith('Quote ·') for x in labels)]
         if attr('href').startswith('mailto:'):name='Email'
         if attr('href')=='/build/':name='Build With Booga'

@@ -32,6 +32,9 @@ figure a,figure img,figure a:after{position:absolute;inset:0;width:100%;height:1
 figure a:after{content:'';background:linear-gradient(#0005,transparent 27%,transparent 59%,#000c)}
 figure a:focus-visible{outline-offset:-4px}
 .label,.kind{font:12px/1.4 Arial;letter-spacing:.11em;text-transform:uppercase}
+.all-films{position:absolute;right:5%;top:calc(6% - 8px);z-index:2;background:#111a;border:1px solid #fff8;border-radius:24px;padding:8px 12px;font:14px Arial}
+.all-films:hover,.all-films:focus-visible{background:white;color:#162821}
+@media(max-width:390px){figure .label{font-size:10px;letter-spacing:.05em}.all-films{font-size:12px}}
 .label{position:absolute;top:6%;left:5%;z-index:1;pointer-events:none}
 .caption{position:absolute;left:5%;bottom:6%;z-index:1;font:clamp(25px,2.45vw,36px)/1.2 Georgia;letter-spacing:-.035em}
 .caption small{display:block;font:14px/1.6 Arial;letter-spacing:0;color:#fffC}
@@ -170,6 +173,15 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 body:has(#work-preview[open]){overflow:hidden}
 @media(max-width:760px){.samples{margin-left:0;gap:12px}.samples .comic{padding:18px 4%}.samples b{font-size:14px}.comic b{font-size:21px}.comic small{font-size:12px}}
 @media(max-width:480px){.samples{grid-template-columns:1fr;gap:18px}}
+.reel{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px}
+.reel .still{overflow:hidden;border-radius:12px;background:#101816}
+.reel img{transition:transform .2s}
+.reel a:hover img{transform:scale(1.04)}
+.reel [data-preview=berlin] img{object-position:center 34%}
+.card[data-preview] h3:after{content:none}
+@media(max-width:980px){.reel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.caption{max-width:calc(90% - 92px)}.caption small{line-height:1.25;font-size:12px}.reel{gap:16px 10px}.reel .still:after{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.reel img{transition:none}}
 </style>
 </head>
 <body>
@@ -184,8 +196,9 @@ body:has(#work-preview[open]){overflow:hidden}
 <div class="offer-links">QUOTE<a href="/build/">Build With Booga ↗</a></div>
 </div>
 <figure aria-label="Featured films" aria-roledescription="carousel">
-<span class="label">Featured film &nbsp; <span id="position">01 / 06</span></span>
-<a id="film" href="https://screening.civ.fm/films/pretend.mp4"><img alt="" src="/img/films/hd/pretend.jpg"><span class="caption" aria-live="polite">Pretend<small>Music video · Screeming Room</small></span></a>
+<span class="label">Featured film &nbsp; <span id="position">01 / FILM_COUNT</span></span>
+<a id="film" aria-haspopup="dialog" href="https://youtu.be/cRQ3-iEyuUA"><img alt="" src="/media/pawn-star.jpg"><span class="caption" aria-live="polite">Pawn Star<small>Promo</small></span></a>
+<button class="all-films" type="button" aria-controls="videos">All videos ↓</button>
 <div class="bar"><button aria-label="Previous film">←</button><button aria-label="Next film">→</button></div>
 </figure>
 </section>
@@ -230,35 +243,35 @@ for(const btn of filters)btn.onclick=()=>{
   group.hidden=!group.querySelector('[data-type]:not([hidden])')
  }
 }
-const films=[
- ['Pretend','pretend','pretend'],
- ['Colony','colony-film',null,'DV15DUv47JY'],
- ['Berlin Calling','berlin','berlin_v'],
- ['Vibe With Me','vibe',null,'0ogf-bWqLO4'],
- ['Champion','champion','champion'],
- ['Дніпро Кобзаря','dnipro5','dnipro5']
-]
+const films=document.querySelectorAll('.reel a')
 let current=0
 const link=document.querySelector('#film'),cinema=document.querySelector('#cinema'),player=cinema.querySelector('video')
 function showFilm(step){
  current=(current+step+films.length)%films.length
- const [name,img,file,id]=films[current]
- link.href=file?'https://screening.civ.fm/films/'+file+'.mp4':'https://www.youtube.com/watch?v='+id
- link.querySelector('img').src='/img/films/hd/'+img+'.jpg'
- link.querySelector('.caption').firstChild.data=name+(file?'':' ↗')
- link.querySelector('small').textContent=file?'Music video · Screeming Room':'AI trailer · YouTube'
+ const item=films[current],name=item.querySelector('b').textContent
+ link.dataset.preview=item.dataset.preview
+ link.href=item.href
+ link.querySelector('img').src=item.querySelector('img').src
+ link.querySelector('.caption').firstChild.data=name
+ link.querySelector('small').textContent=item.dataset.caption
  link.setAttribute('aria-label','Watch '+name)
  document.querySelector('#position').textContent=[current+1,films.length].map(n=>String(n).padStart(2,'0')).join(' / ')
 }
 showFilm(0)
 document.querySelectorAll('.bar button').forEach((b,i)=>b.onclick=()=>showFilm(i?1:-1))
-link.onclick=e=>{
- const [name,img,file]=films[current]
- if(!file||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
- e.preventDefault()
+function openFilms(){
+ const gallery=document.getElementById('videos')
+ if(document.querySelector('#selected').hidden)document.querySelector('.selected-filter').click()
+ gallery.open=true
+ gallery.querySelector('summary').focus({preventScroll:true})
+ gallery.scrollIntoView({block:'start'})
+}
+document.querySelector('.all-films').onclick=openFilms
+if(location.hash==='#videos')openFilms()
+function playRoomFilm(name,file,poster){
  cinema.querySelector('strong').textContent=name
- player.poster=link.querySelector('img').src
- player.src=link.href
+ player.poster=poster
+ player.src='https://screening.civ.fm/films/'+file+'.mp4'
  const subs=document.createElement('track')
  subs.kind='subtitles'
  subs.srclang='en'
