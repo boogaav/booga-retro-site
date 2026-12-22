@@ -24,11 +24,9 @@ projects = [
 ('Writing & maps', 'Jackie Chain Adventure', 'Six illustrated episodes about Jackie’s adventures in crypto.', 'jackiechain.world', 'covers/jca'),
 ('Products & Tools', 'Handshake', 'A tool for making agreements between people and AI agents.', 'handshake.monster', 'screens/handshake'),
 ('Writing & maps', 'Passport Power Map', 'I made visa rules visible. Pick a passport and the map changes to show where you can travel and what you need.', 'passport.booga.me', 'screens/passport'),
-('Products & Tools', 'Gravity Lab', 'Launch planets in a browser simulation and share the solar systems you discover.', 'gravitylab.booga.me', 'screens/gravity-lab'),
 ('Products & Tools', 'Stockenize', 'Explore tokenized stocks, gold and property on a globe by country of origin.', 'stockenize.world', 'screens/stokenize'),
 ('Writing & maps', 'Flying Villages', 'Can a community move from place to place and keep its institutions intact?', 'fv.booga.me', 'peek/flying-villages'),
 ('Products & Tools', 'Reading Room', 'Read any Wikipedia article as a book, one page at a time.', 'readingroom.booga.me', 'screens/reading-room'),
-('Products & Tools', 'GLU', 'Mix currencies, gold, Bitcoin and everyday costs into a personal index and compare it with the dollar.', 'glu.booga.me', 'screens/glu'),
 ('Writing & maps', 'Road to Renaissance', 'I publish the manuscript online as I write.', 'boogaav.github.io/road-to-renaissance/', 'peek/renaissance'),
 ('Writing & maps', 'Come With Me', 'Turn a public Google Maps list into a map you can filter.', 'comewithme.booga.me', 'screens/comewithme'),
 ]
