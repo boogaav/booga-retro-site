@@ -3,7 +3,7 @@ import {runInNewContext} from 'node:vm'
 import assert from 'node:assert/strict'
 import {randomUUID} from 'node:crypto'
 const page=readFileSync(new URL('../index.html',import.meta.url),'utf8')
-const fn=page.slice(page.indexOf('async function send(text)'),page.indexOf('async function listen()'))
+const fn=page.slice(page.indexOf('async function send(text)'),page.indexOf('async function listen('))
 for(const [quoteEntry,direct,pending,source,expected] of [
  [true,false,false,'Astra','AI reply · quote'],
  [false,false,false,'Astra','AI reply · portrait'],
