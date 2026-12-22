@@ -51,7 +51,7 @@ for cat,title,copy,url,img in projects:
         assert (root/src).is_file()
         style = 'vertical' if img in ('covers/jca','films/berlin') else ''
         cover = f'<div><img loading="lazy" class="{style}" alt="" src="/{src}"></div>'
-    if cat=='Film & shows' and preview and preview!='handshake-film':
+    if cat=='Film & shows' and preview:
         short = title.split(' · ')[0]
         caption = 'Music video · Screeming Room' if preview in room else captions[preview]
         target = 'https://screening.civ.fm/films/'+room[preview]+'.mp4' if preview in room else 'https://'+url
