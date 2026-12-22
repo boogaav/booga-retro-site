@@ -192,6 +192,7 @@ body:has(#work-preview[open]){overflow:hidden}
 @media(max-width:980px){.reel{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.caption{max-width:calc(90% - 92px)}.caption small{line-height:1.25;font-size:12px}.reel{gap:16px 10px}.reel .still:after{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){.reel img{transition:none}}
+BOOK_CSS
 </style>
 </head>
 <body>
@@ -221,6 +222,7 @@ body:has(#work-preview[open]){overflow:hidden}
 <div class="filters" role="group" aria-label="Filter work">FILTERS</div>
 <section id="selected" aria-label="Selected works">HIGHLIGHTS</section>
 <div class="row" id="catalog-heading" hidden><h2><span id="category-name"></span><sup id="total" aria-live="polite"></sup></h2></div>
+<div id="writing" hidden><div class="shelf">BOOKS</div><div class="row"><h2>Maps</h2></div></div>
 <div class="grid" hidden>CARDS</div><div class="list" hidden>ENTRIES</div>
 <section id="career" hidden><h2>Career &amp; qualifications</h2>
 <p>MSc in Physics · YC Startup School · Binance X Fellow</p>
@@ -247,11 +249,17 @@ for(const btn of filters)btn.onclick=()=>{
   if(!item.hidden)count++
  }
  document.querySelector('#catalog-heading').hidden=!count
- document.querySelector('#category-name').textContent=category
- document.querySelector('#total').textContent=count
+ const writing=category==='Writing & maps'
+ document.querySelector('#writing').hidden=!writing
+ document.querySelector('#category-name').textContent=writing?'Writing':category
+ document.querySelector('#total').textContent=writing?document.querySelectorAll('.volume').length:count
  for(const group of document.querySelectorAll('#work .grid,#work .list')){
   group.hidden=!group.querySelector('[data-type]:not([hidden])')
  }
+}
+if(location.hash==='#writing'){
+ Array.from(filters).find(b=>b.textContent==='Writing & maps').onclick()
+ document.querySelector('#work').scrollIntoView()
 }
 const films=document.querySelectorAll('.reel a')
 let current=0

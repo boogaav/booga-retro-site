@@ -8,19 +8,24 @@ def fragment(name):
     return (root/'_portfolio'/f'{name}.html').read_text()
 
 page = fragment('page')
-cards, entries, tiles = [], [], []
+cards, entries, tiles, books = [], [], [], []
+bindings = {
+    'covers/jca': ('jca', 'Comic book', 'Read preview →', '<img loading="lazy" src="/img/covers/jca.webp" alt="">'),
+    'peek/flying-villages': ('villages', 'Research draft', 'Read draft ↗', '<img loading="lazy" src="/img/covers/flying-villages.webp" alt=""><em>Flying<br>Villages</em><small>Booga</small>'),
+    'peek/renaissance': ('renaissance', 'Book in progress', 'Read manuscript ↗', '<em>Road to<i>Renaissance</i></em><small>Booga</small>')
+}
 room = {'pretend':'pretend','berlin':'berlin_v','champion':'champion','dnipro5':'dnipro5'}
 captions = {'pawn-star':'Promo','crypto-millionaire':'Trailer','colony-film':'Game trailer',
             'chainstalkerz':'Season 2 intro','vibe':'Show trailer','man-of-crypto':'Trailer'}
 
-categories = ['Selected works','Products','Career & qualifications','Film & shows','Writing & maps']
+categories = ['Selected works','Products & Tools','Career & qualifications','Film & shows','Writing & maps']
 def filter_button(category):
     pressed = str(category == 'Selected works').lower()
-    hint = ' aria-describedby="product-hint"' if category == 'Products' else ''
+    hint = ' aria-describedby="product-hint"' if category == 'Products & Tools' else ''
     if category == 'Selected works':
         hint = ' class="selected-filter"'
     button = f'<button aria-pressed="{pressed}"{hint}>{escape(category)}</button>'
-    if category == 'Products':
+    if category == 'Products & Tools':
         return f'<span class="product-filter">{button}<span role="tooltip" id="product-hint">Products I’ve created from zero to one</span></span>'
     return button
 
@@ -34,6 +39,10 @@ for cat,title,copy,url,img in projects:
         preview = img.split('/')[1]
     if preview:
         href += f' data-preview="{preview}" aria-haspopup="dialog"'
+    if img in bindings:
+        binding,kind,action,art = bindings[img]
+        books.append(f'<a{href} class="volume"><span class="binding {binding}" aria-hidden="true">{art}</span><div><span class="kind">{kind}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p><span class="read-book">{action}</span></div></a>')
+        continue
     cover = ''
     if img:
         src = f'img/films/hd/{img.split("/")[-1]}.jpg' if img.startswith('films/') else f'img/{img}.webp'
@@ -49,14 +58,15 @@ for cat,title,copy,url,img in projects:
         if preview=='chainstalkerz':
             src='media/chainstalkerz.jpg'
         tiles.append(f'<a data-preview="{preview}" data-caption="{caption}" aria-haspopup="dialog" href="{escape(target)}"><span class="still"><img loading="lazy" src="/{src}" alt=""></span><b>{escape(short)}</b></a>')
-    markup = f'<{tag}{href} class="{"card" if img else "entry"}" data-type="{escape(cat)}">{cover}<span class="kind">{escape(cat)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>'
+    markup = f'<{tag}{href} class="{"card" if img else "entry"}" data-type="{escape(cat)}">{cover}<span class="kind">{escape("Map" if cat=="Writing & maps" else cat)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>'
     (cards if img else entries).append(markup)
 roles = []
 for role,title,copy,url in career:
     tag = 'a' if url else 'article'
     href = f' href="https://{escape(url)}"' if url else ''
     roles.append(f'<{tag}{href} class="entry"><span class="kind">{escape(role)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>')
-for key,value in dict(ROLES='\n'.join(roles),QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),INTRODUCTION=fragment('intro'),HIGHLIGHTS=fragment('selected'),PORTRAIT_SCRIPT=fragment('portrait'),WIDGET=fragment('assistant')).items():
+fragment_css = (root/'_portfolio/books.css').read_text()
+for key,value in dict(BOOK_CSS=fragment_css,BOOKS=''.join(books),ROLES='\n'.join(roles),QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),INTRODUCTION=fragment('intro'),HIGHLIGHTS=fragment('selected'),PORTRAIT_SCRIPT=fragment('portrait'),WIDGET=fragment('assistant')).items():
     page = page.replace(key,value)
 page = page.replace('FILM_TILES','\n'.join(tiles)).replace('FILM_COUNT',str(len(tiles)))
 downloads = '<div class="book-downloads">' + ''.join(
