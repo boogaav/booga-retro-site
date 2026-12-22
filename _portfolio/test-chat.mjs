@@ -23,7 +23,8 @@ const api=async(url,opts)=>{
  }
  return opts.headers.Authorization==='Bearer expired'?new Response('',{status:401}):Response.json({messages:[{role:'assistant',text:'Earlier answer'}]})
 }
-const context={document:{createElement:get,getElementById:get,querySelectorAll:()=>[],addEventListener:noop},window:{addEventListener:noop},AudioContext,innerHeight:800,localStorage:{getItem:()=>'expired',setItem:noop},animatePortrait:noop,requestAnimationFrame:noop,cancelAnimationFrame:noop,clearInterval,clearTimeout,Blob,AbortSignal,atob,fetch:api,navigator:{mediaDevices:{getUserMedia:()=>new Promise(()=>{})}}}
+const storage=new Map([['booga-bridge','expired']])
+const context={document:{createElement:get,getElementById:get,querySelectorAll:()=>[],addEventListener:noop},window:{addEventListener:noop},AudioContext,innerHeight:800,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},animatePortrait:noop,requestAnimationFrame:noop,cancelAnimationFrame:noop,clearInterval,clearTimeout,Blob,AbortSignal,atob,fetch:api,navigator:{mediaDevices:{getUserMedia:()=>new Promise(()=>{})}}}
 runInNewContext(script.replace(/\}\)\(\)\s*$/, 'window.openChat=openChat;window.reset=reset})()'),context)
 await context.window.openChat(false,true)
 assert.equal(get('send').textContent,'Retry')
@@ -40,3 +41,19 @@ assert.equal(plays,1)
 assert.equal(get('state').textContent,'Speaking…')
 assert.equal(get('send').disabled,false)
 console.log('Both Batch 3 links, expired session, connection retry, draft retention and returning visitor greeting passed')
+
+const key='booga-project-note'
+assert.ok(!storage.has(key))
+get('memoryButton').onclick()
+get('projectNote').value='Short film'
+get('remember').onclick()
+assert.equal(JSON.parse(storage.get(key)).text,'Short film')
+get('memoryButton').onclick()
+assert.equal(get('projectNote').value,'Short film')
+get('erase').onclick()
+assert.ok(!storage.has(key))
+storage.set(key,JSON.stringify({text:'Expired',until:Date.now()-1}))
+get('memoryButton').onclick()
+assert.ok(!storage.has(key))
+assert.equal(get('projectNote').value,'')
+console.log('Memory defaults off, restores on request, forgets and expires')

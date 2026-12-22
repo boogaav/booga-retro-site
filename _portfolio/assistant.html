@@ -49,13 +49,39 @@
 @media(max-height:600px){#bridge{--size:90px}#bridge .top{padding:10px;gap:10px}#bridge .actions{padding:6px}#bridge form{padding-bottom:8px}}
 @media(max-height:450px){#bridge #head{display:none}#bridge .top{gap:5px;padding:7px}}
 @media(prefers-reduced-motion:reduce){#bridge[data-active] #state:before{animation:none}#bridge #head{transition:none;box-shadow:0 0 0 5px #e3e9de}}
+#bridge{--size:clamp(142px,25dvh,194px)}
+#bridge .top{gap:12px;padding:14px 12px}
+#bridge #log{background:transparent;padding:12px 22px}
+#bridge #log.captions{display:flex;flex-direction:column;border:0;scrollbar-width:thin}
+#bridge #log.captions p{font:normal clamp(18px,2.5dvh,22px)/1.32 Georgia,serif;letter-spacing:-.018em;text-align:center;color:#18382f;margin:auto 0;max-width:100%;background:none;padding:0}
+#bridge #log.captions p.user{font:16px/1.4 Arial;color:#53695c;width:auto}
+#bridge .chat-options{display:flex;align-items:center;justify-content:center;gap:14px;border-bottom:1px solid #dfe5dd}
+#bridge .chat-options button{font:14px Arial;min-height:38px;padding:0 9px}
+#bridge .chat-options button[aria-pressed=true]{background:#e1ede4}
+#bridge #memory{position:absolute;inset:auto 12px 12px;background:#fffefa;z-index:6;border:1px solid #cbd7cb;border-radius:18px;padding:18px;box-shadow:0 8px 42px #19382830;max-height:90%;overflow:auto;font:14px/1.4 Arial}
+#memory label{font:22px Georgia}
+#memory p{margin:8px 0 12px}
+#memory textarea{display:block;width:100%;min-height:80px;resize:vertical;border:1px solid #b9cbbc;border-radius:12px;padding:10px;font:16px/1.4 Arial;background:white;color:inherit}
+#memory div{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:8px}
+#bridge #memory button{font-size:14px;padding:0 12px}
+#bridge #remember{background:#214d3f;color:white}
+#bridge #erase{margin-right:auto;text-decoration:underline}
+#head video{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .28s}
+#head video.visible{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ #bridge[open] #head{animation:arrive .32s ease-out}
+ #bridge[open] #head img,#bridge[open] #head canvas{animation:breathe 6s ease-in-out infinite}
+ @keyframes arrive{from{transform:scale(.94);opacity:.55}}
+ @keyframes breathe{50%{transform:translateY(-1.5px) scale(1.012)}}
+}
+@media(max-height:660px){#bridge{--size:102px}#bridge .top{padding:8px;gap:8px}#bridge .chat-options button{min-height:34px}}
 </style>
 <dialog id="bridge" aria-labelledby="bridgeTitle">
 <div class="top">
 <b id="bridgeTitle">Booga · AI</b>
 <button id="info" aria-label="Chat information" title="Chat information" aria-controls="notice" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button>
 <button id="end" aria-label="End chat" title="End chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
-<button id="head" aria-describedby="handoff" aria-label="Who responds to requests?" aria-controls="handoff" aria-expanded="false"><img alt=""><canvas hidden width="420" height="420"></canvas><span class="handoff" id="handoff">Booga AI collects requests. I personally review and reply to every request you send via “Send DM”. — Booga</span></button>
+<button id="head" aria-describedby="handoff" aria-label="Who responds to requests?" aria-controls="handoff" aria-expanded="false"><img alt=""><canvas hidden width="420" height="420"></canvas>REACTION_VIDEO<span class="handoff" id="handoff">Booga AI collects requests. I personally review and reply to every request you send via “Send DM”. — Booga</span></button>
 <span id="state" role="status" aria-live="polite" aria-atomic="true">Ready</span>
 </div>
 <div id="notice" hidden>
@@ -64,6 +90,17 @@
 <a href="mailto:boogaav@gmail.com">Email me</a> · <button id="forget">Forget on this device</button>
 </div>
 <div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Conversation"></div>
+<div class="chat-options">
+<button id="history" type="button" aria-controls="log" aria-pressed="false">Transcript</button>
+<button id="memoryButton" type="button" aria-controls="memory" aria-expanded="false">Remember a project</button>
+</div>
+<div id="memory" hidden>
+<label for="projectNote">What should I remember?</label>
+<p>Save a project note in this browser for 30 days. It goes to the AI with each question until you forget it. Leave out personal or sensitive details.</p>
+<textarea id="projectNote" maxlength="160" placeholder="I’m making a music video and have a rough cut."></textarea>
+<small id="memoryStatus" role="status"></small>
+<div><button id="erase" type="button">Forget</button><button id="cancelMemory" type="button">Cancel</button><button id="remember" type="button">Save</button></div>
+</div>
 <div class="actions">
 <button id="mic" aria-label="Start microphone" title="Start microphone" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/><path class="off" d="M3 3l18 18"/></svg></button>
 <button id="speaker" aria-label="Turn voice on" title="Turn voice on" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="M16 10l5 5m0-5-5 5"/></svg></button>
@@ -76,6 +113,7 @@
 const el=id=>document.getElementById(id),d=el('bridge'),face=el('avatar'),mic=el('mic'),speaker=el('speaker'),dot=el('dot'),log=el('log'),form=d.querySelector('form'),input=form.querySelector('input'),state=s=>{
  el('state').textContent=s
  d.toggleAttribute('data-active',s.endsWith('…'))
+ reaction(s)
 }
 const base='https://booga-dot-bridge.boogaav.workers.dev/v1/'
 let greeting,quoteEntry=false
@@ -88,7 +126,52 @@ const note=el('handoff').textContent
 const tip=el('handoff').cloneNode(true)
 tip.id='portrait-tip';face.append(tip);face.setAttribute('aria-describedby',tip.id);face.removeAttribute('title')
 el('handoffInfo').textContent=note
+const clip=el('reaction')
+function reaction(status){
+ if(!clip||!clip.play)return
+ const show=(status==='Listening…'||status==='Thinking…')&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+ clip.onplaying=()=>clip.classList.toggle('visible',show)
+ if(!show){clip.pause();clip.classList.remove('visible');return}
+ if(clip.paused){clip.currentTime=0;clip.play().catch(()=>clip.classList.remove('visible'))}
+}
+let historyOpen=false
+const memoKey='booga-project-note',memory=el('memory'),memoryButton=el('memoryButton'),noteField=el('projectNote')
+function savedNote(){
+ try{
+  const entry=JSON.parse(localStorage.getItem(memoKey)||'null')
+  if(typeof entry?.text==='string'&&entry.until>Date.now())return entry.text.slice(0,160)
+  if(entry)localStorage.removeItem(memoKey)
+ }catch{}
+ return ''
+}
+function updateMemory(){
+ const saved=savedNote()
+ memoryButton.textContent=saved?'Project saved · Edit':'Remember a project'
+ el('erase').hidden=!saved
+}
+function showMemory(show){
+ memory.hidden=!show;memoryButton.setAttribute('aria-expanded',show)
+ if(show){
+  if(transcribing){busy=transcribing=false;paint()}
+  if(stream||askingMic)stopMic()
+  quiet();if(!busy)idle();toggleInfo(false)
+  noteField.value=savedNote();el('memoryStatus').textContent=''
+  noteField.focus()
+ }else{noteField.value='';updateMemory()}
+}
+memoryButton.onclick=()=>showMemory(memory.hidden)
+el('cancelMemory').onclick=()=>showMemory(false)
+el('remember').onclick=()=>{
+ const text=noteField.value.trim().slice(0,160)
+ if(!text){el('memoryStatus').textContent='Add a project note first.';return}
+ try{localStorage.setItem(memoKey,JSON.stringify({text,until:Date.now()+30*86400000}))}
+ catch{el('memoryStatus').textContent='This browser cannot save your note.';return}
+ showMemory(false)
+}
+el('erase').onclick=()=>{try{localStorage.removeItem(memoKey)}catch{}showMemory(false)}
+el('history').onclick=()=>{historyOpen=!historyOpen;paint()}
 function toggleInfo(show){
+ if(show)showMemory(false)
  notice.hidden=!show;info.setAttribute('aria-expanded',show)
  portrait.setAttribute('aria-expanded','false')
 }
@@ -98,6 +181,7 @@ d.addEventListener('click',e=>{
  if(!info.contains(e.target)&&!notice.contains(e.target)&&!portrait.contains(e.target))toggleInfo(false)
 })
 d.addEventListener('cancel',e=>{
+ if(!memory.hidden){e.preventDefault();showMemory(false);memoryButton.focus();return}
  if(!notice.hidden||portrait.getAttribute('aria-expanded')==='true'){e.preventDefault();toggleInfo(false);info.focus()}
 })
 function fitChat(){
@@ -105,7 +189,7 @@ function fitChat(){
  const height=window.visualViewport?.height||innerHeight
  d.classList.toggle('compact-chat',height<480)
  d.style.maxHeight=Math.floor(height*.96)+'px'
- log.scrollTop=log.scrollHeight
+ if(historyOpen||pending)log.scrollTop=log.scrollHeight
 }
 window.visualViewport?.addEventListener('resize',fitChat)
 function audioButton(button,on,label){
@@ -124,12 +208,16 @@ async function api(route,body){
 }
 function paint(){
  log.replaceChildren()
- for(const m of [{text:greeting},...messages]){
- if(m.source){const tag=document.createElement('small');tag.textContent=m.source;log.append(tag)}
+ el('history').setAttribute('aria-pressed',historyOpen)
+ el('history').textContent=historyOpen?'Back to captions':'Transcript'
+ log.classList.toggle('captions',!historyOpen)
+ const lines=historyOpen?[{text:greeting},...messages]:[messages.at(-1)||{text:greeting}]
+ for(const m of lines){
+ if(m.source&&m.source!=='Astra'){const tag=document.createElement('small');tag.textContent=m.source;log.append(tag)}
  const p=document.createElement('p');p.textContent=m.text;p.className=m.role||'';log.append(p)
  }
  if(pending){const p=document.createElement('p');p.textContent='Saved for my review. Come back here on this device for a reply.';log.append(p)}
- log.scrollTop=log.scrollHeight
+ log.scrollTop=historyOpen||pending?log.scrollHeight:0
  el('send').textContent=offline?'Retry':'Send'
  el('send').disabled=pending||busy||waiting
  input.required=!offline;input.disabled=pending;dot.disabled=pending||busy||waiting||offline
@@ -145,7 +233,7 @@ function stopMic(){
 function idle(){
  state(offline?'Connection lost · retry below':pending?'Awaiting review':askingMic?'Allow microphone access':waiting?'Connecting…':stream?'Listening…':micBlocked?'Mic unavailable · type below':'Ready to type')
 }
-function reset(){epoch++;stopMic();clearTimeout(poll);ctx?.close();ctx=null;busy=false;transcribing=false;waiting=false;setSound(false)}
+function reset(){epoch++;reaction('');showMemory(false);stopMic();clearTimeout(poll);ctx?.close();ctx=null;busy=false;transcribing=false;waiting=false;setSound(false)}
 function wake(){ctx??=new AudioContext();ctx.resume().catch(()=>{})}
 async function speak(m){
  if(!sound||!ctx||!d.open||!m)return
@@ -170,7 +258,7 @@ async function send(text){
  const id=crypto.randomUUID(),body={text:text.trim().slice(0,1000),id,dot:direct}
  messages.push({...body,role:'user'});paint();state(direct?'Sending for review…':'Thinking…')
  try{
-  const data=await api('messages',body)
+  const data=await api('messages',body.dot?body:{...body,project:savedNote()||undefined,quote:quoteEntry})
   if(stamp!==epoch)return
   busy=false
   apply(data)
@@ -180,7 +268,7 @@ async function send(text){
   if(!body.dot&&!pending&&messages.at(-2)?.id===id&&reply?.role==='assistant'&&reply.source==='Astra'&&reply.text?.trim()){
    window.boogaEvent?.(quoteEntry?'AI reply · quote':'AI reply · portrait')
   }
-  if(!pending)speak(reply)
+  if(!pending&&memory.hidden)speak(reply)
  }
  catch(e){if(stamp===epoch){busy=false;messages.pop();input.value=text;offline=!token;paint();stopMic();state(e.message)}}
 }
@@ -201,7 +289,7 @@ async function listen(greet=false){
  rec.onstop=async()=>{
  if(v!==voice)return
  const clip=new Blob(parts,{type:parts[0]?.type||rec.mimeType});rec=null
- if(!recording||busy||pending||!clip.size){recording=false;return}
+ if(!recording||busy||pending||!memory.hidden||!clip.size){recording=false;return}
  recording=false;busy=true;transcribing=true;paint();state('Transcribing…')
  try{const {text}=await api('audio',clip);if(v!==voice)return;busy=false;transcribing=false;paint()
  if(waiting){input.value=text||'';stopMic();state('Review and send')}else if(text?.trim())send(text);else idle()
@@ -237,7 +325,7 @@ async function listen(greet=false){
 document.querySelectorAll('[data-quote]').forEach(btn=>btn.onclick=()=>openChat(false,true))
 async function openChat(audio,quote=false){
  if(d.open)return
- quoteEntry=quote
+ quoteEntry=quote;historyOpen=false;showMemory(false)
  greeting=quote?'What’s the project and when do you need it? Select “Send DM” to share your brief with me for pricing.':'Hey, what brings you here?'
  const stamp=++epoch;toggleInfo(false);state('Connecting…');d.showModal();window.boogaEvent?.('Chat opened');fitChat();offline=micBlocked=false;waiting=true;messages=[];pending=false;direct=false;dot.setAttribute('aria-pressed','false');paint();input.value=quote?'I’d like a quote for ':'';el('send').disabled=true
  if(audio)listen(true);else input.focus({preventScroll:true})
@@ -260,7 +348,7 @@ face.addEventListener('pointermove',e=>{if(started&&Math.hypot(e.clientX-started
 face.addEventListener('pointerup',()=>started=null)
 face.addEventListener('pointercancel',()=>{started=null;dragged=true})
 face.addEventListener('click',e=>{if(!dragged||!e.detail)openChat(true)})
-el('forget').onclick=()=>{store('');d.close()}
+el('forget').onclick=()=>{store('');try{localStorage.removeItem(memoKey)}catch{}d.close()}
 el('end').onclick=()=>d.close()
 d.onclose=reset
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&d.open)d.close()})
@@ -272,6 +360,7 @@ dot.onclick=()=>{direct=!direct;dot.setAttribute('aria-pressed',direct);state(di
 form.onsubmit=e=>{
  e.preventDefault();if(busy||waiting)return
  if(offline){state('Connecting…');connect(epoch);return}
+ if(!memory.hidden)return
  if(stream||askingMic)stopMic()
  send(input.value)
 }

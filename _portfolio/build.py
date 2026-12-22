@@ -73,6 +73,8 @@ for role,title,copy,url in career:
 fragment_css = (root/'_portfolio/books.css').read_text()
 for key,value in dict(BOOK_CSS=fragment_css,BOOKS=''.join(books),ROLES='\n'.join(roles),QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),INTRODUCTION=fragment('intro'),HIGHLIGHTS=fragment('selected'),PORTRAIT_SCRIPT=fragment('portrait'),WIDGET=fragment('assistant')).items():
     page = page.replace(key,value)
+reaction = '<video id="reaction" muted playsinline preload="none" aria-hidden="true" src="/media/booga-reaction.mp4"></video>' if (root/'media/booga-reaction.mp4').is_file() else ''
+page = page.replace('REACTION_VIDEO', reaction)
 page = page.replace('RETREAT_BATCHES',fragment('batches'))
 page = page.replace('FILM_TILES','\n'.join(tiles)).replace('FILM_COUNT',str(len(tiles)))
 downloads = '<div class="book-downloads">' + ''.join(
