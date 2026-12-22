@@ -12,7 +12,7 @@ projects = [
 ('Film & shows', 'Man of Crypto', 'I co-created and hosted a reality series across three cities. It started with a public challenge to Snoop Dogg.', 'www.youtube.com/watch?v=2nvN0Zr7MdQ', 'covers/moc'),
 ('Film & shows', 'ChainstalkerZ', 'I co-created a live show on X where we followed wallets on air and pieced together the stories behind transactions.', 'x.com/i/broadcasts/1vOxwXpmrgoKB', 'covers/chainstalkerz'),
 ('Film & shows', 'BOOGA · Music', 'I release my music as BOOGA. Listen to the catalog on Spotify.', 'open.spotify.com/artist/6fvDdlMvNQDuH67Ov1bsxN', ''),
-('Film & shows', 'Influencer Chess Club', 'I run a chess club in Vietnam.', '', ''),
+('Film & shows', 'Chess Club', 'I run a chess club in Vietnam.', 'www.instagram.com/pawnstar.vn/', ''),
 ('Products & Tools', 'KnocKnock', 'Your AI dating agent meets other agents and suggests a shortlist of people to meet.', 'knocknock.world', 'screens/knocknock'),
 ('Products & Tools', 'Yellow Hands', 'A Bitcoin exchange on HyperEVM with one market and two choices, up or down.', 'yellowhands.wtf', 'screens/yellowhands'),
 ('Products & Tools', 'CIV FM', 'A radio dial for live data from around the world, from air quality to the power grid.', 'civ.fm', 'screens/civfm'),
