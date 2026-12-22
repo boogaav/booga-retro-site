@@ -64,10 +64,12 @@ roles = []
 for role,title,copy,url in career:
     tag = 'a' if url else 'article'
     href = f' href="https://{escape(url)}"' if url else ''
-    roles.append(f'<{tag}{href} class="entry"><span class="kind">{escape(role)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>')
+    batches = 'RETREAT_BATCHES' if url == 'proofofretreat.me' else ''
+    roles.append(f'<{tag}{href} class="entry"><span class="kind">{escape(role)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p>{batches}</{tag}>')
 fragment_css = (root/'_portfolio/books.css').read_text()
 for key,value in dict(BOOK_CSS=fragment_css,BOOKS=''.join(books),ROLES='\n'.join(roles),QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),INTRODUCTION=fragment('intro'),HIGHLIGHTS=fragment('selected'),PORTRAIT_SCRIPT=fragment('portrait'),WIDGET=fragment('assistant')).items():
     page = page.replace(key,value)
+page = page.replace('RETREAT_BATCHES',fragment('batches'))
 page = page.replace('FILM_TILES','\n'.join(tiles)).replace('FILM_COUNT',str(len(tiles)))
 downloads = '<div class="book-downloads">' + ''.join(
     f'<a download href="https://github.com/boogaav/booga-retro-site/releases/download/jackie-chain-adventure-v1/Jackie-Chain-Adventure.{ext}" data-metric="Download {ext.upper()}">Download {ext.upper()}</a>'

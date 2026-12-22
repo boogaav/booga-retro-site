@@ -214,6 +214,20 @@ body:has(#work-preview[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){.volume:is(:hover,:focus-visible) .binding{transform:translateY(-6px) rotate(-1deg)}}
 @media(max-width:820px){.shelf{grid-template-columns:1fr;gap:32px}.volume{display:grid;grid-template-columns:34% 1fr;gap:6%;text-align:left;align-items:center}.binding{height:auto;width:86%;max-width:180px;margin:0 auto 12px}.binding.jca{width:100%;max-width:210px}#work .volume p{margin:0;font-size:14px}.volume .kind{font-size:10px}.volume h3{margin:4px 0 8px}.read-book{margin-top:8px}}
 
+.batches{display:grid;grid-template-columns:1fr 1.22fr 1fr;gap:12px;list-style:none;margin:0 0 22px 181px;padding:0}
+.entry .batches{grid-column:2/-1;margin:20px 0 0}
+.batches li{display:flex;align-items:center;gap:12px;background:#e9eddf;border:1px solid #d6dcc9;border-radius:15px;padding:14px}
+.batches img{background:#37461c;padding:7px;width:48px;height:48px;border-radius:50%;flex:none}
+.batches small{display:block;font:600 10px/1.4 Arial;letter-spacing:.1em;text-transform:uppercase;color:#536143}
+.batches b{display:block;font:normal clamp(17px,1.55vw,22px)/1.25 Georgia;letter-spacing:-.035em;margin-top:3px}
+.batches time{white-space:nowrap}
+.batches .upcoming{background:#37461c;border-color:#37461c;color:#fffef6}
+.upcoming small{color:#ffe047}
+.upcoming img{box-shadow:0 0 0 1px #ffe04777}
+@media(max-width:1100px){.entry .batches{grid-column:1/-1}.batches li{padding:12px;gap:9px}.batches img{width:40px;height:40px}}
+@media(max-width:980px){.batches{margin-left:0}}
+@media(max-width:740px){.batches{grid-template-columns:1fr;gap:8px}.batches li{gap:14px;padding:10px 14px}.batches b{font-size:19px}}
+
 </style>
 <script defer src="/metrics.js" data-page="Home"></script>
 </head>
@@ -245,7 +259,12 @@ body:has(#work-preview[open]){overflow:hidden}
 <section id="selected" aria-label="Selected works"><div class=works><details><summary data-metric="Expand · Unblock Crypto"><span class=count>30M+<span>MAU¹</span></span><span><strong>Unblock Crypto</strong><span>Bringing leading wallet and app teams together to make it easier for people to connect with the wallet they already use.</span></span></summary><p><b>19 projects involved:</b> MetaMask, Coinbase Wallet, Zora, Uniswap, Daylight, Safe, Brave Wallet, CoW Swap, Zapper, Rainbow, Zerion, Privy, Yearn, Bebop, Origin, WalletConnect, Frontier, TokenPocket, and XDEFI. <a href="https://zerion.io/blog/unblock-crypto-connect-all-dapps-to-all-wallets/?utm_source=chatgpt.com" data-metric="Campaign">Zerion’s launch announcement ↗</a></p></details>
 <details><summary data-metric="Expand · Zerion"><span class=count>4,500+<span>protocols tracked</span></span><span><strong>Zerion</strong><span>I managed partnerships that let people buy, swap and move money between networks.</span></span></summary><p>The number describes what Zerion tracks today. My work included revenue-generating integrations with payment providers, trading services and cross-chain bridges. <a href="https://zerion.io/api/defi/" data-metric="Protocol coverage">Protocol coverage ↗</a></p></details>
 <details><summary data-metric="Expand · Colony"><span class=count>100K<span>users on World</span></span><span><strong>Colony</strong><span>I built a survival game with AI coding tools and ran its player community.</span></span></summary><p>The game reached 100,000 users in its first year on World. <a href="https://x.com/colonyfun" data-metric="See the launch archive">See the launch archive ↗</a></p></details>
-<details><summary data-metric="Expand · Proof of Retreat"><span class=count>120<span>founders</span></span><span><strong>Proof of Retreat</strong><span>I co-organize a winter residency in Vietnam. Winter 2027 will be our third consecutive year.</span></span></summary><p>We hosted founders in 2025 and 2026. In Mũi Né, we combined a month-long pop-up village with a longer stay for people building together. <a href="https://proofofretreat.me/" data-metric="Explore the residency">Explore the residency ↗</a></p></details>
+<details id="proof-of-retreat"><summary data-metric="Expand · Proof of Retreat"><span class=count>120<span>founders</span></span><span><strong>Proof of Retreat</strong><span>I co-organize a winter residency for founders in Vietnam.</span></span></summary><ol class="batches" aria-label="Proof of Retreat batches">
+<li><img src="/img/proof-of-retreat.svg" width="38" height="40" alt=""><div><small>Batch 01</small><b><time datetime="2024-01">Jan</time>–<time datetime="2024-03">Mar 2024</time></b></div></li>
+<li><img src="/img/proof-of-retreat.svg" width="38" height="40" alt=""><div><small>Batch 02</small><b><time datetime="2025-11">Nov 2025</time> – <time datetime="2026-02">Feb 2026</time></b></div></li>
+<li class="upcoming"><img src="/img/proof-of-retreat.svg" width="38" height="40" alt=""><div><small>Batch 03 · Upcoming</small><b><time datetime="2027-02">Feb 2027</time></b></div></li>
+</ol>
+<p>In Mũi Né, we combined a month-long pop-up village with a longer stay for people building together. Our next batch meets in Saigon. <a href="https://proofofretreat.me/" data-metric="Explore the residency">Explore the residency ↗</a></p></details>
 <details><summary data-metric="Expand · Leonardo Render"><span class=count>2019<span>acquisition</span></span><span><strong>Leonardo Render</strong><span>CoreWeave acquired the GPU rendering platform where I worked in business development.</span></span></summary><p>In 2018, I helped find customers and partners for a service that rendered 3D graphics. The acquisition came after my contract ended. <a href="https://broadchain.info/en/articles/2d67uz" data-metric="Company history">Company history ↗</a></p></details>
 <details id="videos"><summary data-metric="Expand · Films &amp; trailers"><span class=count>10<span>videos</span></span><span><strong>Films &amp; trailers</strong><span>Show promos, game trailers and music videos from Screeming Room.</span></span></summary><div class="samples reel">
 <a data-preview="pawn-star" data-caption="Promo" aria-haspopup="dialog" href="https://youtu.be/cRQ3-iEyuUA?si=zPOPixYLGJKxzQHa" data-metric="Pawn Star"><span class="still"><img loading="lazy" src="/media/pawn-star.jpg" alt=""></span><b>Pawn Star</b></a>
@@ -293,7 +312,12 @@ body:has(#work-preview[open]){overflow:hidden}
 <article class="entry" data-type="Film &amp; shows"><span class="kind">Film &amp; shows</span><h3>Influencer Chess Club</h3><p>I run a chess club in Vietnam.</p></article></div>
 <section id="career" hidden><h2>Career &amp; qualifications</h2>
 <p>MSc in Physics · YC Startup School · Binance X Fellow</p>
-<a href="https://proofofretreat.me" class="entry" data-metric="Proof of Retreat"><span class="kind">Founder · 2024–present</span><h3>Proof of Retreat</h3><p>I co-organize a residency for founders in Vietnam. I select the participants and plan the weeks they spend living and building together.</p></a>
+<a href="https://proofofretreat.me" class="entry" data-metric="Proof of Retreat"><span class="kind">Founder · 2024–present</span><h3>Proof of Retreat</h3><p>I co-organize a residency for founders in Vietnam. I select the participants and plan the weeks they spend living and building together.</p><ol class="batches" aria-label="Proof of Retreat batches">
+<li><img src="/img/proof-of-retreat.svg" width="38" height="40" alt=""><div><small>Batch 01</small><b><time datetime="2024-01">Jan</time>–<time datetime="2024-03">Mar 2024</time></b></div></li>
+<li><img src="/img/proof-of-retreat.svg" width="38" height="40" alt=""><div><small>Batch 02</small><b><time datetime="2025-11">Nov 2025</time> – <time datetime="2026-02">Feb 2026</time></b></div></li>
+<li class="upcoming"><img src="/img/proof-of-retreat.svg" width="38" height="40" alt=""><div><small>Batch 03 · Upcoming</small><b><time datetime="2027-02">Feb 2027</time></b></div></li>
+</ol>
+</a>
 <a href="https://world.org" class="entry" data-metric="World"><span class="kind">APAC Ecosystem Lead · 2026</span><h3>World</h3><p>I mapped potential partners and developer communities for World’s expansion in Japan and Korea.</p></a>
 <a href="https://zerion.io/api/defi/" class="entry" data-metric="Zerion"><span class="kind">Head of Ecosystem &amp; Business Development · 2021–2025</span><h3>Zerion</h3><p>I led ecosystem and business development for four years, growing our network to nearly 450 partners with around 100 active integrations. I worked with teams from the first call through technical launch.</p></a>
 <a href="https://zerion.io/blog/unblock-crypto-connect-all-dapps-to-all-wallets/" class="entry" data-metric="Unblock Crypto"><span class="kind">Campaign lead · 2024</span><h3>Unblock Crypto</h3><p>I brought wallet and app teams together to adopt EIP-6963 so people with several wallets could choose the right one.</p></a>
@@ -361,7 +385,7 @@ function openFilms(){
 }
 document.querySelector('.all-films').onclick=openFilms
 if(location.hash==='#videos')openFilms()
-if(location.hash==='#jackie-chain')document.getElementById('jackie-chain').open=true
+if(['#jackie-chain','#proof-of-retreat'].includes(location.hash))document.querySelector(location.hash).open=true
 function playRoomFilm(name,file,poster){
  cinema.querySelector('strong').textContent=name
  player.poster=poster
