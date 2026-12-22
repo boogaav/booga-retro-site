@@ -19,7 +19,7 @@ nav,footer{justify-content:space-between;border-bottom:1px solid var(--line);hei
 nav a,footer a,.pill{text-decoration:none}
 nav a:hover,footer a:hover{text-decoration:underline}
 .logo{text-transform:uppercase;font:bold 30px Georgia;letter-spacing:-1.6px}
-main{display:grid;grid-template-columns:1fr minmax(385px,43%);gap:7%;padding:clamp(42px,5vw,76px) 0;align-items:start}
+main{display:grid;grid-template-columns:1fr minmax(385px,43%);gap:7%;padding:clamp(42px,5vw,76px) 0;align-items:center}
 .person img{width:54px;height:54px;object-fit:cover;border-radius:50%;background:#e4ebda}
 .person{font-size:15px}
 .person span{display:block;color:var(--muted)}
@@ -28,15 +28,26 @@ h1,h2,h3{font:normal 40px/1.04 Georgia;letter-spacing:-.05em;text-wrap:balance}
 h1{font-size:clamp(68px,7.5vw,106px);line-height:.95;letter-spacing:-.065em;margin:28px 0}
 em{color:#477459}
 .lead{font:normal clamp(24px,2.3vw,32px)/1.2 Georgia;letter-spacing:-.035em;margin-bottom:15px;text-wrap:pretty}
-aside p{color:var(--muted);text-wrap:pretty}
+
 .examples{display:flex;align-items:center;margin:30px 0 34px;padding:0 3%}
 .examples img{display:block;width:48%;border:6px solid white;box-shadow:0 3px 10px #162e211f;transform:rotate(-5deg);border-radius:6px;aspect-ratio:1.7;object-fit:cover}
 .examples img+img{transform:rotate(5deg);margin-left:-7%}
 .examples span,.label{display:inline-block;white-space:nowrap;padding:5px 12px;font:italic 18px Georgia;letter-spacing:-.03em;background:#ffea99;transform:rotate(-4deg);box-shadow:0 2px 3px #39311a15;border-radius:4px}
 .examples span{margin-left:-17%;align-self:flex-end}
-aside{border:1px solid var(--line);background:#fffefa;border-radius:22px;padding:clamp(24px,3vw,38px);box-shadow:0 8px 25px #162e2107}
-aside h2{margin:18px 0 12px;font-size:clamp(34px,3vw,44px)}
-aside p{font-size:15px}
+button{cursor:pointer;color:inherit;font:inherit}
+.actions{display:flex;align-items:center;gap:10px;margin-top:24px}
+.actions .pill{margin:0;width:auto;min-width:158px;justify-content:space-between}
+.mic{display:grid;place-items:center;width:48px;height:48px;border:1px solid #bdc9be;background:#e7ecdf;border-radius:50%}
+.mic:hover{background:#ffea99}
+.mic[aria-pressed=true]{color:white;background:#9e392c}
+dialog{width:min(440px,92vw);border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--paper);color:inherit}
+dialog::backdrop{background:#142e2666;backdrop-filter:blur(5px)}
+dialog header{display:flex;justify-content:space-between;align-items:center}
+dialog header button{width:44px;height:44px;background:none;border:none;font-size:28px}
+dialog p{font:14px/1.45 Arial;color:var(--muted)}
+dialog .actions{margin:12px 0}
+#record{border:1px solid var(--line);border-radius:24px;padding:10px 15px;background:#e7ecdf;font-size:15px}
+#record[aria-pressed=true]{background:#9e392c;color:white}
 label{display:block;margin:18px 0 6px;font-size:15px;font-weight:600}
 label span{color:var(--muted);font-weight:400}
 input,textarea{width:100%;padding:12px 14px;background:white;color:var(--ink);font:16px/1.4 Arial;border:1px solid #bdc9be;border-radius:10px;display:block}
@@ -53,10 +64,10 @@ h3{font-size:26px;margin:0 0 10px}
 .steps .paper{filter:drop-shadow(0 4px 4px #182d251c)}
 .steps h3{text-align:center;margin:16px 0 0}
 footer{border-top:1px solid var(--line);border-bottom:0;height:75px}
-.jump{display:none}
+
 [hidden]{display:none!important}
 @media(max-width:850px){
-body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-size:clamp(56px,14vw,82px);margin:22px 0}.lead{font-size:25px}.examples{margin:30px 0 38px}.examples span{font-size:15px;margin-left:-21%}.steps{display:block}.steps article+article{margin-top:25px}h2{font-size:34px}.jump{display:flex;width:fit-content}aside{scroll-margin:16px;padding:22px}section{padding:30px 0}footer{font-size:13px}}
+body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-size:clamp(56px,14vw,82px);margin:22px 0}.lead{font-size:25px}.examples{margin:30px 0 38px}.examples span{font-size:15px;margin-left:-21%}.steps{display:block}.steps article+article{margin-top:25px}h2{font-size:34px}section{padding:30px 0}footer{font-size:13px}}
 </style>
 <script defer src="/metrics.js" data-page="Build"></script>
 </head>
@@ -67,26 +78,26 @@ body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-s
 <div class="person"><img src="/portrait.webp" alt=""><div>Hi, I’m Booga.<span>I’ll be your creative director.</span></div></div>
 <h1>Build With<br><em>Booga</em></h1>
 <p class="lead">You’ve been staring at your project for weeks. Let me see it for the first time.</p>
-<a href="#apply" class="jump pill" data-metric="Apply to join ↓">Apply to join ↓</a>
-<div class="examples"><img alt="OurSong app" src="/img/screens/oursong.webp"><img alt="Still from my Handshake trailer" src="/img/films/hd/handshake-film.jpg"><span>Apps &amp; films</span></div>
+<div class="actions" id="apply">
+<button class="pill" id="write" aria-haspopup="dialog">DM me <span aria-hidden="true">↗</span></button>
+<button class="mic" id="voice" aria-label="Record a message for transcription" aria-haspopup="dialog" title="Record a message for transcription"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/></svg></button>
 </div>
-<aside id="apply" aria-labelledby="form-title">
-<span class="label">Founding members</span>
-<h2 id="form-title">Show me your project.</h2>
-<form id="application" method="post">
-<label for="email">Your email</label>
-<input type="email" id="email" autocomplete="email" required maxlength="160" placeholder="you@example.com">
-<label for="project">What are you making?</label>
-<input id="project" required maxlength="135" pattern=".*\S.*" placeholder="An app, a short film, a first idea…">
-<label for="link">Project link <span>· optional</span></label>
-<input type="url" id="link" maxlength="210" pattern="https?://.+" placeholder="https://" inputmode="url">
-<label for="ask">Where would you like my input?</label>
-<textarea id="ask" required maxlength="360" rows="3" placeholder="For example, people try the demo but never come back."></textarea>
-<button class="pill" id="submit" disabled data-metric="submit">Send application →</button>
-</form>
-<p id="status" role="status" tabindex="-1"></p>
-</aside>
+</div>
+<div class="examples"><img alt="OurSong app" src="/img/screens/oursong.webp"><img alt="Still from my Handshake trailer" src="/img/films/hd/handshake-film.jpg"><span>Apps &amp; films</span></div>
 </main>
+<dialog id="composer" aria-labelledby="title">
+<header><h2 id="title">DM me</h2><button id="closeDM" aria-label="Close">×</button></header>
+<form method="dialog" id="draft">
+<label for="message">Your message</label>
+<textarea id="message" maxlength="1000" required rows="4" placeholder="Tell me what you’re working on…"></textarea>
+<div class="actions"><button id="record" type="button" aria-pressed="false">Record</button><p>OpenAI transcribes up to 30 seconds. Edit the text before sending.</p></div>
+<p id="status" role="status"></p>
+<label for="email">Your reply email</label>
+<input id="email" type="email" required autocomplete="email" maxlength="254" pattern=".+@.+[.].+" placeholder="you@example.com">
+<button class="pill" id="send" data-metric="Email">Open email app ↗</button>
+<p>Finish sending in your email app. Only your text and reply email go into the draft.</p>
+</form>
+</dialog>
 <section>
 <h2>How we’ll work together</h2>
 <div class="steps">
@@ -143,43 +154,93 @@ body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-s
 </section>
 <footer><a href="/" data-metric="← Back to Booga">← Back to Booga</a><a href="mailto:boogaav@gmail.com" data-metric="Email">boogaav@gmail.com</a></footer>
 <script>
-const form=document.getElementById('application'),send=document.getElementById('submit'),statusBox=document.getElementById('status')
-const field=id=>document.getElementById(id).value.trim()
+const el=id=>document.getElementById(id)
+const box=el('composer'),message=el('message'),record=el('record'),statusBox=el('status'),send=el('send')
 const endpoint='https://booga-dot-bridge.boogaav.workers.dev/v1/'
-async function post(path,body,key){
- const headers={'Content-Type':'application/json'}
- if(key)headers.Authorization='Bearer '+key
- const res=await fetch(endpoint+path,{method:'POST',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(18000)})
- if(!res.ok)throw Error('Inbox unavailable')
- return res.json()
+let stream,rec,timer,version=0,request
+function release(){
+ clearInterval(timer)
+ stream?.getTracks().forEach(t=>t.stop())
+ stream=null;rec=null
+ record.setAttribute('aria-pressed','false')
+ record.textContent='Record'
 }
-send.disabled=false
-let id,token,submitted=false
-form.onsubmit=async e=>{
- e.preventDefault()
- if(send.disabled||submitted)return
- if(!field('ask')||!field('project')){statusBox.textContent='Please add your project and a question for me.';return}
- const text=['Build With Booga · Founding application','Email: '+field('email'),'Project: '+field('project'),field('link'),'Feedback: '+field('ask')].filter(Boolean).join('\n')
- send.disabled=true
- globalThis.boogaEvent?.('Application submitted')
- statusBox.textContent='Sending your application…'
+function ready(){
+ release()
+ send.disabled=record.disabled=message.readOnly=false
+}
+function cancel(){
+ version++
+ request?.abort()
+ if(rec){rec.onstop=null;if(rec.state==='recording')rec.stop()}
+ ready();statusBox.textContent=''
+}
+function openDM(voice){
+ box.showModal()
+ if(voice)start()
+ else message.focus()
+}
+el('write').onclick=()=>openDM(false)
+el('voice').onclick=()=>openDM(true)
+el('closeDM').onclick=()=>box.close()
+box.onclose=cancel
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()})
+window.addEventListener('pagehide',cancel)
+async function transcribe(audio,id){
+ release()
+ record.disabled=true
+ statusBox.textContent='Transcribing…'
+ request=new AbortController()
+ const controller=request,timeout=setTimeout(()=>controller.abort(),40000)
  try{
-  id??=crypto.randomUUID()
-  if(!token)token=(await post('start',{})).key
-  if(!token)throw Error()
-  const data=await post('messages',{text,id,dot:true},token)
-  if(!data.messages?.some(m=>m.id===id&&m.text===text))throw Error()
-  globalThis.boogaEvent?.('Application received')
- submitted=true
-  form.reset()
-  form.hidden=true
-  statusBox.textContent='Application received. I’ll follow up by email.'
- }catch{
-  globalThis.boogaEvent?.('Delivery unconfirmed')
-  statusBox.textContent='I couldn’t confirm delivery. Your answers are still here. Try again or email me below.'
-  send.disabled=false
- }
- statusBox.focus()
+  if(!audio.size||audio.size>1500000)throw Error()
+  const call=async(path,body,headers={})=>{
+   const r=await fetch(endpoint+path,{method:'POST',headers,body,signal:controller.signal})
+   if(!r.ok)throw Error()
+   return r.json()
+  }
+  const {key}=await call('start','{}',{'Content-Type':'application/json'})
+  if(id!==version)return
+  if(!key)throw Error()
+  const {text}=await call('audio',audio,{Authorization:'Bearer '+key})
+  if(id!==version)return
+  if(!text?.trim())throw Error()
+  const full=[message.value.trim(),text.trim()].filter(Boolean).join(' ')
+  message.value=full
+  statusBox.textContent=full.length>1000?'Shorten your message to 1,000 characters.':'Review the text before sending.'
+ }catch{if(id===version)statusBox.textContent='Couldn’t transcribe that. Try recording again or type instead.'}
+ finally{clearTimeout(timeout);if(id===version)ready()}
+}
+async function start(){
+ const id=++version
+ record.disabled=send.disabled=message.readOnly=true
+ statusBox.textContent='Allow microphone access to record.'
+ try{
+  if(!window.MediaRecorder)throw Error()
+  const audio=await navigator.mediaDevices.getUserMedia({audio:true})
+  if(id!==version||!box.open){audio.getTracks().forEach(t=>t.stop());return}
+  stream=audio
+  rec=new MediaRecorder(stream,{audioBitsPerSecond:48000})
+  const parts=[],type=rec.mimeType
+  rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+  rec.onstop=()=>{if(id===version)transcribe(new Blob(parts,{type:parts[0]?.type||type}),id)}
+  rec.onerror=()=>{if(id===version){cancel();statusBox.textContent='Recording failed. Type instead.'}}
+  rec.start()
+  record.disabled=false;record.textContent='Stop';record.setAttribute('aria-pressed','true')
+  let left=30
+  statusBox.textContent='Recording · 30s left'
+  timer=setInterval(()=>{if(--left===0)stopRecording();else statusBox.textContent='Recording · '+left+'s left'},1000)
+ }catch{if(id===version){ready();statusBox.textContent='Microphone unavailable. You can type instead.'}}
+}
+function stopRecording(){clearInterval(timer);record.disabled=true;if(rec?.state==='recording')rec.stop()}
+record.onclick=()=>rec?stopRecording():start()
+el('draft').onsubmit=e=>{
+ e.preventDefault()
+ const email=el('email').value.trim(),text=message.value.trim()
+ if(send.disabled||!el('draft').reportValidity())return
+ if(!text||text.length>1000){statusBox.textContent='Write a message of up to 1,000 characters.';message.focus();return}
+ statusBox.textContent='If your email app didn’t open, email boogaav@gmail.com.'
+ location.href='mailto:boogaav@gmail.com?subject=Build%20With%20Booga&body='+encodeURIComponent('Reply to: '+email+'\r\n\r\n'+text)
 }
 </script>
 </body></html>
