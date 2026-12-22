@@ -59,5 +59,9 @@ for role,title,copy,url in career:
 for key,value in dict(ROLES='\n'.join(roles),QUOTE='<button class="cta" data-quote aria-haspopup="dialog">Get a quote</button>',FILTERS=filters,CARDS='\n'.join(cards),ENTRIES='\n'.join(entries),INTRODUCTION=fragment('intro'),HIGHLIGHTS=fragment('selected'),PORTRAIT_SCRIPT=fragment('portrait'),WIDGET=fragment('assistant')).items():
     page = page.replace(key,value)
 page = page.replace('FILM_TILES','\n'.join(tiles)).replace('FILM_COUNT',str(len(tiles)))
+downloads = '<div class="book-downloads">' + ''.join(
+    f'<a download href="https://github.com/boogaav/booga-retro-site/releases/download/jackie-chain-adventure-v1/Jackie-Chain-Adventure.{ext}" data-metric="Download {ext.upper()}">Download {ext.upper()}</a>'
+    for ext in ('epub','pdf')) + '</div>'
+page = page.replace('BOOK_DOWNLOADS', downloads)
 from measure import label
-(root/'index.html').write_text(label('Home',page)[0].replace('MEDIA_PREVIEW',fragment('preview')))
+(root/'index.html').write_text(label('Home',page)[0].replace('MEDIA_PREVIEW',fragment('preview').replace('BOOK_DOWNLOADS', downloads)))

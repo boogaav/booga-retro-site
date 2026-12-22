@@ -168,7 +168,17 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 #work-preview button:disabled{opacity:.3;cursor:default}
 #work-preview button:hover:enabled{background:#ffffff30}
 #work-preview .original{display:block;text-align:center;padding:12px 0;color:#dbe9dd;font:14px Arial;text-decoration:underline}
-.reader img{width:100%;height:min(calc(96dvh - 157px),120vw,1012px);object-fit:contain;display:block}
+.samples.book-panel{grid-template-columns:minmax(0,1fr) auto;background:#e9ede4;border-radius:14px;align-items:center;gap:0;padding-right:20px}
+.book-panel .comic{grid-column:1}
+.book-panel .comic:hover b{text-decoration:underline}
+.book-downloads{display:flex;flex-direction:column;gap:8px}
+.book-downloads a,.works .book-downloads a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:#214d3f;color:white;border-radius:30px;font:15px Arial;text-decoration:none;white-space:nowrap}
+.reader .book-downloads{flex-direction:row;justify-content:center;padding:0 8px}
+.reader .book-downloads a{background:#e9ede4;color:#214d3f}
+.book-downloads a:hover,.works .book-downloads a:hover{background:#3d705e;color:white}
+@media(max-width:940px){.samples.book-panel{grid-template-columns:1fr;padding:0 0 16px}.book-panel .book-downloads{flex-direction:row;justify-content:center}}
+@media(max-width:420px){.book-downloads a,.works .book-downloads a{font-size:13px;padding:0 10px}}
+.reader img{width:100%;height:min(calc(96dvh - 201px),120vw,1012px);object-fit:contain;display:block}
 .reader-nav{padding:6px 18px}
 body:has(#work-preview[open]){overflow:hidden}
 @media(max-width:760px){.samples{margin-left:0;gap:12px}.samples .comic{padding:18px 4%}.samples b{font-size:14px}.comic b{font-size:21px}.comic small{font-size:12px}}
@@ -268,6 +278,7 @@ function openFilms(){
 }
 document.querySelector('.all-films').onclick=openFilms
 if(location.hash==='#videos')openFilms()
+if(location.hash==='#jackie-chain')document.getElementById('jackie-chain').open=true
 function playRoomFilm(name,file,poster){
  cinema.querySelector('strong').textContent=name
  player.poster=poster

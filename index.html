@@ -168,7 +168,17 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 #work-preview button:disabled{opacity:.3;cursor:default}
 #work-preview button:hover:enabled{background:#ffffff30}
 #work-preview .original{display:block;text-align:center;padding:12px 0;color:#dbe9dd;font:14px Arial;text-decoration:underline}
-.reader img{width:100%;height:min(calc(96dvh - 157px),120vw,1012px);object-fit:contain;display:block}
+.samples.book-panel{grid-template-columns:minmax(0,1fr) auto;background:#e9ede4;border-radius:14px;align-items:center;gap:0;padding-right:20px}
+.book-panel .comic{grid-column:1}
+.book-panel .comic:hover b{text-decoration:underline}
+.book-downloads{display:flex;flex-direction:column;gap:8px}
+.book-downloads a,.works .book-downloads a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:#214d3f;color:white;border-radius:30px;font:15px Arial;text-decoration:none;white-space:nowrap}
+.reader .book-downloads{flex-direction:row;justify-content:center;padding:0 8px}
+.reader .book-downloads a{background:#e9ede4;color:#214d3f}
+.book-downloads a:hover,.works .book-downloads a:hover{background:#3d705e;color:white}
+@media(max-width:940px){.samples.book-panel{grid-template-columns:1fr;padding:0 0 16px}.book-panel .book-downloads{flex-direction:row;justify-content:center}}
+@media(max-width:420px){.book-downloads a,.works .book-downloads a{font-size:13px;padding:0 10px}}
+.reader img{width:100%;height:min(calc(96dvh - 201px),120vw,1012px);object-fit:contain;display:block}
 .reader-nav{padding:6px 18px}
 body:has(#work-preview[open]){overflow:hidden}
 @media(max-width:760px){.samples{margin-left:0;gap:12px}.samples .comic{padding:18px 4%}.samples b{font-size:14px}.comic b{font-size:21px}.comic small{font-size:12px}}
@@ -227,7 +237,7 @@ body:has(#work-preview[open]){overflow:hidden}
 <a data-preview="vibe" data-caption="Show trailer" aria-haspopup="dialog" href="https://vibewithme.now" data-metric="Vibe With Me"><span class="still"><img loading="lazy" src="/img/films/hd/vibe.jpg" alt=""></span><b>Vibe With Me</b></a>
 <a data-preview="man-of-crypto" data-caption="Trailer" aria-haspopup="dialog" href="https://www.youtube.com/@ManofCryptoeth" data-metric="Man of Crypto"><span class="still"><img loading="lazy" src="/img/covers/moc.webp" alt=""></span><b>Man of Crypto</b></a>
 </div></details>
-<details><summary data-metric="Expand · Jackie Chain Adventure"><span class=count>1<span>comic book</span></span><span><strong>Jackie Chain Adventure</strong><span>I wrote and co-created a comic book about crypto.</span></span></summary><div class="samples"><a class="comic" data-preview="jackie" aria-haspopup="dialog" href="https://jackiechain.world" data-metric="Jackie Chain Adventure"><span class="spread"><img loading="lazy" src="/img/jackie/page-001.jpg" alt=""><img loading="lazy" src="/img/jackie/page-004.jpg" alt=""><img loading="lazy" src="/img/jackie/page-007.jpg" alt=""></span><span><b>Read the preview →</b><small>Episode 1 · 8 pages</small></span></a></div></details>
+<details id="jackie-chain"><summary data-metric="Expand · Jackie Chain Adventure"><span class=count>1<span>comic book</span></span><span><strong>Jackie Chain Adventure</strong><span>I wrote and co-created a comic book about crypto.</span></span></summary><div class="samples book-panel"><a class="comic" data-preview="jackie" aria-haspopup="dialog" href="https://jackiechain.world" data-metric="Jackie Chain Adventure"><span class="spread"><img loading="lazy" src="/img/jackie/page-001.jpg" alt=""><img loading="lazy" src="/img/jackie/page-004.jpg" alt=""><img loading="lazy" src="/img/jackie/page-007.jpg" alt=""></span><span><b>Read the preview →</b><small>Episode 1 · 8 pages</small></span></a><div class="book-downloads"><a download href="https://github.com/boogaav/booga-retro-site/releases/download/jackie-chain-adventure-v1/Jackie-Chain-Adventure.epub" data-metric="Download EPUB">Download EPUB</a><a download href="https://github.com/boogaav/booga-retro-site/releases/download/jackie-chain-adventure-v1/Jackie-Chain-Adventure.pdf" data-metric="Download PDF">Download PDF</a></div></div></details>
 </div><aside>¹ Estimated combined monthly active users across three products that adopted the standard around 2024. Audiences may overlap. The campaign’s direct reach is unknown.</aside>
 </section>
 <div class="row" id="catalog-heading" hidden><h2><span id="category-name"></span><sup id="total" aria-live="polite"></sup></h2></div>
@@ -326,6 +336,7 @@ function openFilms(){
 }
 document.querySelector('.all-films').onclick=openFilms
 if(location.hash==='#videos')openFilms()
+if(location.hash==='#jackie-chain')document.getElementById('jackie-chain').open=true
 function playRoomFilm(name,file,poster){
  cinema.querySelector('strong').textContent=name
  player.poster=poster
@@ -349,6 +360,7 @@ cinema.onclose=()=>{player.pause();player.removeAttribute('src');player.replaceC
  <div class="reader" hidden>
   <img alt="">
   <div class="reader-nav"><button type="button" aria-label="Previous page">←</button><span role="status"></span><button type="button" aria-label="Next page">→</button></div>
+  <div class="book-downloads"><a download href="https://github.com/boogaav/booga-retro-site/releases/download/jackie-chain-adventure-v1/Jackie-Chain-Adventure.epub" data-metric="Download EPUB">Download EPUB</a><a download href="https://github.com/boogaav/booga-retro-site/releases/download/jackie-chain-adventure-v1/Jackie-Chain-Adventure.pdf" data-metric="Download PDF">Download PDF</a></div>
  </div>
  <a class="original"></a>
  <a class="original show-site" hidden href="https://www.cryptomillionaire.show">Visit the show ↗</a>
