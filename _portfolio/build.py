@@ -75,5 +75,14 @@ downloads = '<div class="book-downloads">' + ''.join(
     f'<a download href="https://github.com/boogaav/booga-retro-site/releases/download/jackie-chain-adventure-v1/Jackie-Chain-Adventure.{ext}" data-metric="Download {ext.upper()}">Download {ext.upper()}</a>'
     for ext in ('epub','pdf')) + '</div>'
 page = page.replace('BOOK_DOWNLOADS', downloads)
+partners = ['MetaMask','Coinbase Wallet','Zora','Uniswap','Daylight','Safe','Brave Wallet',
+            'CoW Swap','Zapper','Rainbow','Zerion','Privy','Yearn','Bebop','Origin',
+            'WalletConnect','Frontier','TokenPocket','XDEFI']
+logos = []
+for name in partners:
+    src = 'img/unblock/' + name.lower().replace(' ', '-') + '.webp'
+    assert (root/src).is_file()
+    logos.append(f'<li><img src="/{src}" width="44" height="44" loading="lazy" tabindex="0" alt="{escape(name)}"><span aria-hidden="true">{escape(name)}</span></li>')
+page = page.replace('UNBLOCK_LOGOS',''.join(logos))
 from measure import label
 (root/'index.html').write_text(label('Home',page)[0].replace('MEDIA_PREVIEW',fragment('preview').replace('BOOK_DOWNLOADS', downloads)))
