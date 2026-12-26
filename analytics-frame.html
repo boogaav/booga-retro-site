@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Site analytics</title>
+<script>
+;(()=>{
+ const id='G-EZL4VY44PL'
+ if(parent===window||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||navigator.webdriver)return
+ const allowed=new Set(['page_view','chat_open','message_accepted','review_request','video_start','video_complete','form_start','build_open','work_open','navigation_click'])
+ const paths=new Set(['/','/build/','/unit/','/yellowhands/'])
+ const key='booga.metrics.v1'
+ const consent=()=>{
+   try{
+     const s=JSON.parse(localStorage.getItem(key))
+     return s?.google===true&&s.id&&s.until>Date.now()
+   }catch{return false}
+ }
+ let initialized=false
+ function tag(){window.dataLayer.push(arguments)}
+ addEventListener('message',e=>{
+   if(e.origin!==location.origin||e.source!==parent||!consent())return
+   const {name,path,ref}=e.data||{}
+   if(!allowed.has(name)||!paths.has(path))return
+   const context={page_location:location.origin+path,page_title:'Booga '+path,page_referrer:/^[a-z0-9.-]{1,60}$/.test(ref||'')?'https://'+ref+'/':''}
+   if(!initialized){
+     initialized=true
+     window.dataLayer=[]
+     tag('consent','default',{ad_storage:'denied',ad_personalization:'denied',ad_user_data:'denied',analytics_storage:'granted'})
+     tag('js',new Date())
+     tag('config',id,{...context,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:2592000,cookie_update:false})
+     const script=document.createElement('script')
+     script.async=true
+     script.src='https://www.googletagmanager.com/gtag/js?id='+id
+     document.head.append(script)
+   }
+   tag('event',name,{...context,send_to:id})
+ })
+})()
+</script>
+</html>

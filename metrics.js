@@ -2,7 +2,40 @@
 ;(()=>{
  const page=document.currentScript.dataset.page,key='booga.metrics.v1',life=30*86400000
  if(window.top!==window||!crypto.randomUUID||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return
- let visitor,setting,started=false
+ let visitor,setting,started=false,frame,ready=false,pending=[]
+ const paths={'Home':'/','Build':'/build/','Unit':'/unit/','Yellow Hands':'/yellowhands/'}
+ const labels={'View':'page_view','Chat opened':'chat_open','Message accepted':'message_accepted','Review requested':'review_request','Film played':'video_start','Film finished':'video_complete','Application started':'form_start','Build With Booga':'build_open','View my work':'work_open'}
+ function stopGA(){
+  frame?.remove();frame=null;ready=false;pending=[]
+ }
+ function sendGA(action,click){
+  if(!setting.google||!(location.origin==='https://booga.me'||location.origin==='https://www.booga.me')||!Object.hasOwn(paths,page))return
+  const name=Object.hasOwn(labels,action)?labels[action]:click?'navigation_click':null
+  if(!name)return
+  if(!frame){
+   frame=document.createElement('iframe')
+   frame.hidden=true;frame.title='Analytics';frame.referrerPolicy='no-referrer'
+   frame.src='/analytics-frame.html'
+   frame.onload=()=>{
+    if(!frame)return
+    ready=true
+    for(const event of pending)frame.contentWindow.postMessage(event,location.origin)
+    pending=[]
+   }
+   document.body.append(frame)
+  }
+  let ref=''
+  try{
+   const source=new URL(document.referrer)
+   if(source.protocol==='https:'&&['www.google.com','www.bing.com','x.com','t.co','t.me','chatgpt.com','www.linkedin.com','www.youtube.com','www.instagram.com','civ.fm'].includes(source.hostname))ref=source.hostname
+  }catch{}
+  const event={name,path:paths[page],ref}
+  if(ready)frame.contentWindow.postMessage(event,location.origin)
+  else if(pending.length<32)pending.push(event)
+ }
+ addEventListener('storage',e=>{if(e.key===key||!e.key)stopGA()})
+ if(location.hash==='#hq-internal')try{localStorage.setItem(key,JSON.stringify({until:Date.now()+life,id:null}))}catch{return}
+ if(navigator.webdriver)return
  try{setting=JSON.parse(localStorage.getItem(key));if(setting?.until<Date.now())setting=null}catch{return}
  const panel=document.createElement('aside')
  panel.setAttribute('aria-label','Analytics preferences')
@@ -15,29 +48,31 @@
   panel.append(b)
  }
  function choose(yes){
-  setting={until:Date.now()+life,id:yes?visitor||crypto.randomUUID():null}
+  setting={google:yes,until:Date.now()+life,id:yes?visitor||crypto.randomUUID():null}
   try{localStorage.setItem(key,JSON.stringify(setting))}catch{return}
+  if(!yes)stopGA()
   sync()
  }
  function prompt(){
   panel.style.position='fixed';panel.style.inset='auto 0 0';panel.style.zIndex='2147483600'
-  panel.textContent='Allow anonymous analytics? I use a random browser ID for 30 days to see visits, clicks and where people stop. No form or chat content. '
+  panel.textContent='Allow site metrics and Google Analytics? They use cookies and a random browser ID for 30 days to count visits and actions. No form or chat content is sent. '
   button('Decline',()=>choose(false));button('Allow',()=>choose(true))
  }
  function emit(action,click=false){
   if(!visitor)return
   try{
    if(JSON.parse(localStorage.getItem(key))?.id!==visitor||setting.until<Date.now())return
+   sendGA(action,click)
    fetch('https://booga-dot-bridge.boogaav.workers.dev/v1/metrics',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,
     body:JSON.stringify({visitor,page,action,click})}).catch(()=>{})
   }catch{}
  }
  function sync(){
   visitor=setting?.id
-  if(!setting)return prompt()
+  if(!setting || (visitor && !setting.google))return prompt()
   panel.style.position='relative';panel.style.inset='auto';panel.style.zIndex='auto';panel.replaceChildren()
   button('Analytics · '+(visitor?'on':'off'),prompt)
-  if(visitor&&!started){started=true;start()}
+  if(visitor&&!started){started=true;start()}else if(visitor)emit("View")
  }
  function start(){
   window.boogaEvent=action=>emit(action)
