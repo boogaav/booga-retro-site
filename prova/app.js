@@ -42,7 +42,15 @@ const dlg = $('#room'),
   file = $('#file')
 const button = (action, content, cls = 'primary') =>
   '<button class="' + cls + '" data-do="' + action + '">' + content + '</button>'
-const upload = () => button('upload', icon('upload') + 'Upload photo')
+// Instagram may omit the referrer. A bio or Story link can also opt into this
+// layout explicitly. Neither a referrer nor a campaign tag grants any access.
+const embeddedInstagram = /\bInstagram\b/i.test(navigator.userAgent)
+const instagramVisit =
+  embeddedInstagram ||
+  /^https:\/\/(?:[a-z0-9-]+\.)*instagram\.com\//i.test(document.referrer) ||
+  /^(ig|instagram)$/i.test(new URLSearchParams(location.search).get('utm_source') || '')
+const upload = () =>
+  button('upload', instagramVisit ? icon('gallery') + 'Choose photo' : icon('upload') + 'Upload photo')
 const models = () => button('models', 'Use a model' + icon('arrow'), 'textlink')
 const home = location.pathname.startsWith('/prova/') ? '/prova/' : '/'
 const host = home === '/prova/' ? 'https://prova-milano.fly.dev' : location.origin
@@ -58,6 +66,13 @@ const people = [
   { id: 'sofia', name: 'Sofia', demo: 'p23' },
   { id: 'luca', name: 'Luca', demo: 'b27' },
 ]
+const startActions = () =>
+  upload() + (instagramVisit ? button('sample', 'See example' + icon('arrow'), 'textlink') : models())
+if (instagramVisit) {
+  $('.campaign .lead').textContent = 'Try on a look with your photo. No sign-up needed.'
+  $('#actions').innerHTML = startActions()
+  $('[data-do="sample"]').disabled = true
+}
 const pageSize = 24
 let looks = [],
   photo = null,
@@ -140,7 +155,9 @@ function collection() {
   filters = view.filters
   const activeFilters = Object.values(filters)
   if (location.pathname === home && !savedOnly) {
-    const query = new URLSearchParams(filters).toString()
+    const search = new URLSearchParams(filters)
+    if (instagramVisit) search.set('utm_source', 'instagram')
+    const query = search.toString()
     history.replaceState(null, '', query ? home + '?' + query : home)
   }
   $('#title').textContent = savedOnly ? 'Saved looks' : 'Runway looks'
@@ -196,6 +213,7 @@ let dispose,
   transfer = 0
 function releasePanel() {
   transfer++
+  $('#toast').hidden = true
   dispose?.()
   dispose = null
 }
@@ -206,7 +224,11 @@ function show(body, wide = false, back = '') {
   dlg.className = wide ? 'wide' : ''
   if (!dlg.open) dlg.showModal()
   dlg.scrollTop = 0
-  $('.close').focus({ preventScroll: true })
+  const title = inside.querySelector('#dialogTitle')
+  if (title) {
+    title.tabIndex = -1
+    title.focus({ preventScroll: true })
+  } else $('.close').focus({ preventScroll: true })
 }
 function standard(title, body, back = '') {
   show(`<div class="standard"><h2 id="dialogTitle">${title}</h2>${body}</div>`, false, back)
@@ -246,7 +268,7 @@ function clearPhoto() {
 function syncPhoto() {
   $('#actions').innerHTML = photo
     ? button('browse', 'Choose a look' + icon('arrow')) + button('photo', 'Change photo', 'textlink')
-    : upload() + models()
+    : startActions()
   $('#mine').innerHTML =
     (photo ? '<img src="' + photo.url + '" alt="">' : icon('person')) + '<span>My photo</span>'
   $('#photoBar').hidden = !photo
@@ -257,7 +279,7 @@ function syncPhoto() {
 }
 const phone = () => matchMedia('(max-width:720px), (pointer:coarse)').matches
 function choosePhoto() {
-  if (!phone()) return file.click()
+  if (!phone() && !instagramVisit) return file.click()
   standard(
     'Add your photo',
     `<p>Face the camera in good light. A full-length shot works best.</p>
@@ -266,9 +288,19 @@ function choosePhoto() {
      ${button('camera', icon('camera') + 'Take a photo', 'secondary')}
    </div>
    <p class="fine">Up to 25 MB. Your photo stays on this device until you request a fitting.</p>
-   <div id="loadTip" role="status"></div>`,
+   <div id="loadTip" role="status"></div>
+   ${instagramVisit ? `<div class="handoff"><b>Photo picker won’t open?</b><p>Copy this link and open it in Safari or Chrome. Your photo stays in this tab.</p>${button('handoff', icon('link') + 'Copy ' + (current ? 'outfit' : 'Prova') + ' link', 'under')}</div>` : ''}`,
     current ? 'detail' : '',
   )
+  // Keep this inside the initial user gesture. If the host blocks it, the
+  // camera, library and browser handoff stay visible behind the picker.
+  if (instagramVisit) {
+    try {
+      file.click()
+    } catch {
+      $('#loadTip').textContent = 'Try the camera or open this link in your browser.'
+    }
+  }
 }
 function usePhoto(blob) {
   clearPhoto()
@@ -346,22 +378,63 @@ function myPhoto() {
 }
 const season = (l) =>
   `<p class="kicker">${l.gender} &nbsp; / &nbsp; ${shortSeason(l)} &nbsp; / &nbsp; Look ${l.number}</p>`
+async function sendLook() {
+  const look = current
+  const url = lookLink(look)
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'Prova · ' + look.brand,
+        text: 'Your turn. Try this ' + look.brand + ' look on your photo.',
+        url,
+      })
+      return
+    } catch (error) {
+      if (error.name === 'AbortError' || current !== look) return
+    }
+  }
+  return copyLook()
+}
+
+function quickLook(l) {
+  const demo = people.find((p) => p.demo === l.id)
+  show(
+    `<div class="split invitation">
+    <div class="visual"><img src="${photoURL(l)}" alt="${l.title}" fetchpriority="high"><span class="wordmark">PROVA<i>.</i></span></div>
+    <div class="panel">
+      ${season(l)}
+      <div class="flex"><h2 id="dialogTitle" class="grow">${l.brand}</h2>${heart(l)}</div>
+      <p class="invite-copy">Your turn. See yourself in this look.</p>
+      ${button('upload', icon('gallery') + 'Try with my photo')}
+      <p class="fine guest-note">${accountId ? '' : 'No sign-up needed. '}A full-length photo works best.</p>
+      <div class="file-actions">
+        ${demo ? button('sample', 'See example' + icon('arrow'), '') : button('models', 'Use a model' + icon('arrow'), '')}
+        ${button('sendLook', icon('share') + 'Send this look', '')}
+      </div>
+      <div class="garment"><p>${l.title}</p><p>${l.country} · ${l.collection}${l.line ? ' · ' + l.line : ''}</p>${seeLook(l)}</div>
+    </div></div>`,
+    true,
+  )
+}
+
 function detail(error = '') {
   const l = current
+  const focused = instagramVisit || (phone() && location.pathname.startsWith(home + 'look/'))
+  if (!photo && focused) return quickLook(l)
   show(
-    `<div class="split">
+    `<div class="split${focused ? ' ready-look' : ''}">
     <div class="visual"><img src="${photoURL(l)}" alt="${l.title}"></div>
     <div class="panel">
      ${season(l)}<div class="flex"><h2 id="dialogTitle" class="grow">${l.brand}</h2>${heart(l)}</div>
-     <p>${l.title}</p><p class="origin">${l.country} · ${l.collection}${l.line ? ' · ' + l.line : ''}</p>${seeLook(l)}
-     <hr>
+     ${focused ? '' : `<p>${l.title}</p><p class="origin">${l.country} · ${l.collection}${l.line ? ' · ' + l.line : ''}</p>${seeLook(l)}<hr>`}
      ${
        photo
          ? `<div class="flex chosen"><img src="${photo.url}" alt=""><div class="grow"><b>${photo.name || 'Your photo'}</b><p>Ready to try on</p></div>${button('photo', 'Change', 'under')}</div>
       ${error ? '<p class="error" role="alert"></p>' : ''}
       ${button('fit', 'Try on this look' + icon('arrow'))}
-      <p class="fine">For adults only. By continuing, you agree to send this photo to Kie.ai for AI processing. It keeps results for 14 days. ${button('privacy', 'Photo privacy', 'under')}</p>`
-         : `<h3>Try this look</h3><p>Use a clear photo of yourself, facing the camera. A full-length shot works best.</p>${upload()}${models()}`
+      <p class="fine">Adults only. Trying this look sends your photo to Kie.ai for AI processing. It keeps results for 14 days. ${button('privacy', 'Photo privacy', 'under')}</p>
+      ${focused ? `<div class="garment"><p>${l.title}</p><p>${l.country} · ${l.collection}${l.line ? ' · ' + l.line : ''}</p>${seeLook(l)}</div>` : ''}`
+         : `<h3>Try this look</h3><p>Use a clear photo of yourself, facing the camera. A full-length shot works best.</p>${upload()}<div class="file-actions">${models()}${button('sendLook', icon('share') + 'Send this look', '')}</div>`
      }
     </div></div>`,
     true,
@@ -393,25 +466,47 @@ function result() {
   )
 }
 
-async function copyLook(caption = false) {
-  const text = (caption ? invitation(current, !!photo.id) + ' ' : '') + lookLink(current)
+async function copyLook(caption = false, handoff = false) {
+  const story = !!$('.social.story')
+  const url = current ? lookLink(current) : 'https://booga.me/prova/'
+  const text =
+    (caption ? invitation(current, !!photo?.id) + ' ' : '') +
+    url +
+    (story && !handoff ? '?utm_source=instagram' : '')
+  const turn = transfer
   try {
     await navigator.clipboard.writeText(text)
-    notice(caption ? 'Caption and look link copied.' : 'Look link copied. No photos included.')
+    if (turn !== transfer) return
+    if (handoff) {
+      $('#loadTip').textContent = 'Link copied. Paste it into Safari or Chrome.'
+      return
+    }
+    notice(
+      caption
+        ? 'Caption and look link copied.'
+        : story
+          ? 'Link copied. Paste it into a Story link sticker.'
+          : 'Look link copied. No photos included.',
+    )
   } catch {
-    if (!dlg.open) return
+    if (!dlg.open || turn !== transfer) return
     let copy = $('#manualCopy')
     if (!copy) {
       copy = document.createElement('textarea')
       copy.id = 'manualCopy'
       copy.readOnly = true
       copy.setAttribute('aria-label', 'Select and copy')
-      inside.querySelector('.panel').append(copy)
+      const label = document.createElement('label')
+      label.className = 'manual-label'
+      label.htmlFor = 'manualCopy'
+      label.textContent = 'Select and copy this text'
+      inside.querySelector('.panel, .standard').append(label, copy)
     }
     copy.value = text
     copy.focus()
     copy.select()
-    notice('Copy the selected text.')
+    copy.setSelectionRange(0, text.length)
+    copy.scrollIntoView({ block: 'nearest' })
   }
 }
 
@@ -424,8 +519,9 @@ function shareScreen(platform) {
     before = photo.url
   const saveText = story ? 'Save story image' : 'Save post image'
   show(
-    `<div class="split social">
-    <div class="social-preview"><div class="spin"></div><img id="export" hidden alt="Preview for ${name}"></div>
+    `<div class="split social${story ? ' story' : ''}">
+    <div class="social-preview"><div class="spin"></div><img id="export" hidden alt="Preview for ${name}">
+       ${story ? '<button id="expandStory" hidden>Full size</button>' : ''}</div>
     <div class="panel">
      <p class="kicker">${story ? 'Instagram story · 9:16' : 'X post · 4:5'}</p>
      <h2 id="dialogTitle">Share on ${name}</h2>
@@ -433,10 +529,10 @@ function shareScreen(platform) {
      <div class="sendbox" aria-live="polite"></div>
      <p id="shareHint" class="fine" role="status">Preparing image…</p>
      <div class="extras">
-       ${button('copyLink', icon('link') + 'Copy look link', '')}
+       ${button('copyLink', icon('link') + (story ? 'Copy sticker link' : 'Copy look link'), '')}
        ${button('caption', icon('copy') + 'Copy caption', '')}
      </div>
-     <p class="fine link-note">Friends can try this outfit from the link or QR code. Neither includes your photo.</p>
+     <p class="fine link-note">${story ? 'Paste the link into your Story’s Link sticker. Friends open this exact outfit without your photo.' : 'Friends can try this outfit from the link or QR code. Neither includes your photo.'}</p>
     </div></div>`,
     true,
     'result',
@@ -446,6 +542,25 @@ function shareScreen(platform) {
     hint = $('#shareHint'),
     check = $('#original'),
     spinner = $('.social-preview .spin')
+  const expand = $('#expandStory')
+  let large
+  if (expand)
+    expand.onclick = () => {
+      if (preview.hidden) return
+      large = document.createElement('dialog')
+      large.className = 'full-story'
+      large.setAttribute('aria-label', 'Full-size Story image')
+      const image = new Image()
+      image.src = preview.src
+      image.alt = 'Story image. Touch and hold to save if supported.'
+      const done = document.createElement('button')
+      done.textContent = 'Done'
+      done.onclick = () => large.close()
+      large.append(image, done)
+      document.body.append(large)
+      large.addEventListener('close', (event) => event.target.remove(), { once: true })
+      large.showModal()
+    }
   let imageUrl,
     rev = 0
   const release = () => {
@@ -453,6 +568,7 @@ function shareScreen(platform) {
     imageUrl = null
   }
   dispose = () => {
+    large?.close()
     rev++
     release()
   }
@@ -470,7 +586,7 @@ function shareScreen(platform) {
     hint.textContent =
       (payload ? 'Choose ' + name + ' in the share menu. ' : '') +
       (story
-        ? 'Add the image to your Story. Use Copy look link to add a Link sticker.'
+        ? 'If saving is blocked, tap Full size and hold the image or take a screenshot.'
         : 'For an X draft, save the image first and attach it to the prefilled post.')
     if (!payload) return
     const send = $('#send')
@@ -494,6 +610,7 @@ function shareScreen(platform) {
     box.replaceChildren()
     spinner.hidden = false
     preview.hidden = true
+    if (expand) expand.hidden = true
     preview.removeAttribute('src')
     hint.textContent = 'Preparing image…'
     try {
@@ -515,7 +632,10 @@ function shareScreen(platform) {
       hint.textContent =
         'The formatted image couldn’t load. You can save the finished try-on and share it in ' + name + '.'
     } finally {
-      if (turn === rev) spinner.hidden = true
+      if (turn === rev) {
+        spinner.hidden = true
+        if (expand) expand.hidden = false
+      }
     }
   }
   check.onchange = redraw
@@ -649,6 +769,12 @@ function credits() {
 }
 const actions = {
   upload: choosePhoto,
+  sample: () => {
+    const model = current ? people.find((p) => p.demo === current.id) : people[0]
+    if (model && looks.length) selectModel(model.id)
+  },
+  sendLook,
+  handoff: () => copyLook(false, true),
   library: () => file.click(),
   camera: () => $('#camera').click(),
   confirmPhoto: () => usePhoto(pendingPhoto),
@@ -761,12 +887,21 @@ try {
   looks = await (await fetch(home + 'looks.json')).json()
   for (const id of guestSaved) if (!find(id)) guestSaved.delete(id)
   syncSaved()
-  collection()
+  const example = $('#actions [data-do="sample"]')
+  if (example) example.disabled = false
   const shared = looks.find((l) => location.pathname.replace(/\/$/, '') === home + 'look/' + l.id)
   if (shared) {
+    // Don't fetch a screen of gallery thumbnails behind an incoming look.
+    dlg.addEventListener(
+      'close',
+      () => {
+        if (!grid.querySelector('.card')) collection()
+      },
+      { once: true },
+    )
     current = shared
     detail()
-  }
+  } else collection()
 } catch {
   grid.innerHTML = '<p>Couldn’t load the runway. <a class="under" href="' + home + '">Reload</a></p>'
 }

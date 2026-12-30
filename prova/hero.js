@@ -28,5 +28,11 @@ if ('IntersectionObserver' in window) {
     stage.classList.toggle('offscreen', !entry.isIntersecting)
   }).observe(document.querySelector('.campaign'))
 }
-reduced.addEventListener('change', prepare)
-prepare()
+function startHero() {
+  reduced.addEventListener('change', prepare)
+  prepare()
+}
+if (location.pathname.includes('/look/')) {
+  // Give the linked outfit priority on cellular connections.
+  document.querySelector('#room').addEventListener('close', startHero, { once: true })
+} else startHero()

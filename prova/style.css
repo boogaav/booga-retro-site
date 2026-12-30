@@ -2069,5 +2069,211 @@ hr {
   margin-top: 6px;
 }
 
+/* Shared looks put the photo action and the outfit ahead of the catalog. */
+.invitation .wordmark {
+  position: absolute;
+  top: 17px;
+  left: 16px;
+  padding: 7px 11px;
+  background: #ffffffed;
+  border-radius: 4px;
+  color: #171411;
+  font: 400 19px/1 var(--serif);
+  letter-spacing: -0.07em;
+}
+.wordmark i {
+  color: var(--red);
+  font-style: normal;
+}
+.invitation h2 {
+  overflow-wrap: anywhere;
+}
+.invitation .panel .invite-copy {
+  margin: 6px 0 0;
+  color: var(--ink);
+}
+.invitation .panel .primary {
+  margin-top: 14px;
+}
+.invitation .panel .guest-note {
+  margin: 8px auto 0;
+  text-align: center;
+}
+.invitation .file-actions {
+  margin-top: 8px;
+  border-block: 1px solid var(--line);
+  min-height: 52px;
+}
+.invitation .file-actions button {
+  font-size: 14px;
+}
+:is(.ready-look, .invitation) .garment {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+:is(.ready-look, .invitation) .garment p {
+  margin: 0;
+}
+.handoff {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 14px;
+}
+.handoff p {
+  color: var(--muted);
+  margin: 5px 0;
+}
+.handoff button {
+  font-size: 14px;
+  min-height: 44px;
+}
+#expandStory {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  font-size: 13px;
+  background: white;
+  border-radius: 24px;
+  min-height: 40px;
+  padding: 0 14px;
+  box-shadow: 0 1px 8px #21191118;
+}
+#expandStory[hidden] {
+  display: none;
+}
+dialog.full-story {
+  margin: auto;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  width: min(100vw, calc((100dvh - 62px) * 0.5625));
+  max-height: 100dvh;
+}
+dialog.full-story::backdrop {
+  background: #141210fa;
+}
+.full-story img {
+  width: 100%;
+  max-height: calc(100dvh - 62px);
+  object-fit: contain;
+  -webkit-touch-callout: default;
+}
+.full-story button {
+  width: 100%;
+  height: 52px;
+  color: white;
+}
+@media (max-width: 720px) {
+  .split.invitation:not(.final, .social) .visual {
+    height: clamp(182px, calc(100dvh - 385px), 51dvh);
+  }
+  .invitation .panel {
+    padding-top: 14px;
+  }
+  .invitation .panel .kicker {
+    margin-bottom: 4px;
+  }
+  .invitation .panel .invite-copy {
+    margin-top: 2px;
+  }
+  .invitation .panel .primary {
+    margin-top: 10px;
+    height: 50px;
+  }
+  .invitation .file-actions {
+    min-height: 47px;
+  }
+  :is(.ready-look, .invitation) .garment {
+    margin-top: 10px;
+    line-height: 1.4;
+  }
+  .story .social-preview {
+    height: clamp(190px, 38dvh, 480px);
+  }
+  .story .panel .link-note {
+    margin-top: 0;
+  }
+}
+@media (max-width: 360px) {
+  .invitation .file-actions button {
+    font-size: 13px;
+  }
+  .invitation .panel .guest-note {
+    font-size: 11px;
+  }
+}
+
+.manual-label {
+  font-size: 14px;
+  color: var(--muted);
+  display: block;
+  margin: 14px 0 0;
+}
+#manualCopy {
+  margin-top: 6px;
+  min-height: 70px;
+}
+.ready-look .chosen {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 14px;
+}
+.ready-look .garment {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  width: 100%;
+}
+@media (max-width: 720px) {
+  .split.ready-look:not(.final, .social) .visual {
+    height: clamp(142px, calc(100dvh - 374px), 44dvh);
+  }
+  .ready-look .panel {
+    padding-top: 14px;
+  }
+  .ready-look .kicker {
+    margin-bottom: 4px;
+  }
+  .ready-look .chosen {
+    margin-top: 8px;
+    padding-top: 10px;
+  }
+  .ready-look .chosen img {
+    width: 44px;
+    height: 55px;
+  }
+  .ready-look .panel .primary {
+    margin-top: 12px;
+  }
+  .ready-look .panel .fine {
+    margin-top: 10px;
+  }
+  .ready-look .panel .fine button {
+    min-height: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  #room:has(.invitation, .ready-look) {
+    margin: env(safe-area-inset-top) auto auto;
+    border-radius: 0;
+    max-height: calc(100dvh - env(safe-area-inset-top));
+  }
+  .split.invitation:not(.final, .social) .visual {
+    height: clamp(182px, calc(100dvh - 340px), 57dvh);
+  }
+  #room:has(.invitation, .ready-look)::backdrop {
+    background: white;
+    backdrop-filter: none;
+  }
+}
+
+/* The heading announces each new panel. Interactive controls retain their focus rings. */
+#dialogTitle[tabindex='-1']:focus {
+  outline: none;
+}
+
 @media(max-width:520px){.bar .help{display:none}}
 @media(max-width:360px){.bar nav{gap:3px}}
