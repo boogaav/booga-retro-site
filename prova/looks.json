@@ -686,18 +686,6 @@
     "crop": 0.193
   },
   {
-    "id": "jacquemus-ss-30",
-    "title": "White tank and red textured skirt",
-    "brand": "Jacquemus",
-    "country": "France",
-    "collection": "Spring/Summer 2027",
-    "gender": "Women",
-    "number": "30",
-    "source": "https://www.vogue.com/fashion-shows/spring-2027-ready-to-wear/jacquemus",
-    "reference": "https://assets.vogue.com/photos/6a425d8263988221d4ed3f34/master/w_960,c_limit/00030-jacquemus-spring-2027-ready-to-wear-credit-brand.jpg",
-    "crop": 0.26
-  },
-  {
     "id": "loewe-ss-41",
     "title": "Olive blouson and bright green trousers",
     "brand": "Loewe",
@@ -1267,17 +1255,6 @@
     "reference": "https://assets.vogue.com/photos/6ac000fc652d8e99615c6967/master/w_960,c_limit/00023-givenchy-spring-2027-ready-to-wear-credit-brand.jpg"
   },
   {
-    "id": "manemane-ef-1",
-    "title": "Long checked dress",
-    "brand": "ManéMané",
-    "country": "Spain",
-    "collection": "Fall/Winter 2026",
-    "gender": "Women",
-    "number": "01",
-    "source": "https://www.vogue.com/fashion-shows/spain-fall-2026/manemane",
-    "reference": "https://assets.vogue.com/photos/69cd258a523ccad18f068777/master/w_960,c_limit/00001-manemane-fall-2026-ready-to-wear-spain-credit-brand.jpg"
-  },
-  {
     "id": "gucci-ss-35",
     "title": "Glossy black belted coat",
     "brand": "Gucci",
@@ -1629,18 +1606,6 @@
     "number": "01",
     "source": "https://www.vogue.com/fashion-shows/spring-2027-ready-to-wear/missoni",
     "reference": "https://assets.vogue.com/photos/6ab4105cb9c77cc985f7d332/master/w_960,c_limit/00001-missoni-spring-2027-ready-to-wear-credit-gorunway.jpg"
-  },
-  {
-    "id": "jacquemus-ss-1",
-    "title": "White tank and yellow trousers",
-    "brand": "Jacquemus",
-    "country": "France",
-    "collection": "Spring/Summer 2027",
-    "gender": "Men",
-    "number": "01",
-    "source": "https://www.vogue.com/fashion-shows/spring-2027-ready-to-wear/jacquemus",
-    "reference": "https://assets.vogue.com/photos/6a425d66224a1b3d1a614e0b/master/w_960,c_limit/00001-jacquemus-spring-2027-ready-to-wear-credit-brand.jpg",
-    "crop": 0.26
   },
   {
     "id": "f30",
@@ -2503,18 +2468,6 @@
     "reference": "https://assets.vogue.com/photos/699f1a775165d1c3004496cf/master/w_960,c_limit/00033-fendi-fall-2026-ready-to-wear-credit-gorunway.jpg"
   },
   {
-    "id": "jacquemus-ss-40",
-    "title": "Spotted white maxi dress",
-    "brand": "Jacquemus",
-    "country": "France",
-    "collection": "Spring/Summer 2027",
-    "gender": "Women",
-    "number": "40",
-    "source": "https://www.vogue.com/fashion-shows/spring-2027-ready-to-wear/jacquemus",
-    "reference": "https://assets.vogue.com/photos/6a425d8a31ef889801b572b6/master/w_960,c_limit/00040-jacquemus-spring-2027-ready-to-wear-credit-brand.jpg",
-    "crop": 0.26
-  },
-  {
     "id": "pepa-salazar-es-10",
     "title": "Blush asymmetric dress",
     "brand": "Pepa Salazar",
@@ -2627,17 +2580,6 @@
     "number": "01",
     "source": "https://www.vogue.com/fashion-shows/fall-2026-ready-to-wear/balmain",
     "reference": "https://assets.vogue.com/photos/69a97a45fc86728495f51184/master/w_960,c_limit/00001-balmain-fall-2026-ready-to-wear-credit-brand.jpg"
-  },
-  {
-    "id": "manemane-ef-13",
-    "title": "White layered mini dress",
-    "brand": "ManéMané",
-    "country": "Spain",
-    "collection": "Fall/Winter 2026",
-    "gender": "Women",
-    "number": "13",
-    "source": "https://www.vogue.com/fashion-shows/spain-fall-2026/manemane",
-    "reference": "https://assets.vogue.com/photos/69cd259a047399c50f65f6f5/master/w_960,c_limit/00013-manemane-fall-2026-ready-to-wear-spain-credit-brand.jpg"
   },
   {
     "id": "miu-miu-ss-15",
@@ -3564,18 +3506,6 @@
     "reference": "https://assets.vogue.com/photos/6af6d55ee9958cd3edc9e71a/master/w_960,c_limit/00008-ferrari-spring-2027-ready-to-wear-credit-filippo-fior-brand.jpg"
   },
   {
-    "id": "jacquemus-ss-10",
-    "title": "Sand tank and orange trousers",
-    "brand": "Jacquemus",
-    "country": "France",
-    "collection": "Spring/Summer 2027",
-    "gender": "Men",
-    "number": "10",
-    "source": "https://www.vogue.com/fashion-shows/spring-2027-ready-to-wear/jacquemus",
-    "reference": "https://assets.vogue.com/photos/6a425d6e1de8a4d38bcc5ab0/master/w_960,c_limit/00010-jacquemus-spring-2027-ready-to-wear-credit-brand.jpg",
-    "crop": 0.26
-  },
-  {
     "id": "dolce-gabbana-pf-1",
     "title": "Coral jacket and printed scarf",
     "brand": "Dolce & Gabbana",
@@ -4053,17 +3983,6 @@
     "menswear": true
   },
   {
-    "id": "manemane-ef-19",
-    "title": "Taupe dress with textured trim",
-    "brand": "ManéMané",
-    "country": "Spain",
-    "collection": "Fall/Winter 2026",
-    "gender": "Women",
-    "number": "19",
-    "source": "https://www.vogue.com/fashion-shows/spain-fall-2026/manemane",
-    "reference": "https://assets.vogue.com/photos/69cd25a640f80b27e04ae533/master/w_960,c_limit/00019-manemane-fall-2026-ready-to-wear-spain-credit-brand.jpg"
-  },
-  {
     "id": "missoni-ss-21",
     "title": "Rose zigzag maxi dress",
     "brand": "Missoni",
@@ -4415,17 +4334,6 @@
     "number": "09",
     "source": "https://www.vogue.com/fashion-shows/spring-2027-ready-to-wear/moschino",
     "reference": "https://assets.vogue.com/photos/6ab6e926cb533291dd3b1c16/master/w_960,c_limit/00009-moschino-spring-2027-ready-to-wear-credit-gorunway.jpg"
-  },
-  {
-    "id": "jacquemus-fw-1",
-    "title": "White dress with fluted hem",
-    "brand": "Jacquemus",
-    "country": "France",
-    "collection": "Fall/Winter 2026",
-    "gender": "Women",
-    "number": "01",
-    "source": "https://www.vogue.com/fashion-shows/fall-2026-ready-to-wear/jacquemus",
-    "reference": "https://assets.vogue.com/photos/69769909bde8fe02c91451f5/master/w_960,c_limit/00001-jacquemus-fall-2026-ready-to-wear-credit-gorunway.jpg"
   },
   {
     "id": "diesel-fw-56",
@@ -5163,17 +5071,6 @@
     "reference": "https://assets.vogue.com/photos/69a545dc974d6b4090b773c2/master/w_960,c_limit/00038-ferragamo-fall-2026-ready-to-wear-credit-gorunway.jpg"
   },
   {
-    "id": "jacquemus-fw-14",
-    "title": "Coral patterned wrap coat",
-    "brand": "Jacquemus",
-    "country": "France",
-    "collection": "Fall/Winter 2026",
-    "gender": "Women",
-    "number": "14",
-    "source": "https://www.vogue.com/fashion-shows/fall-2026-ready-to-wear/jacquemus",
-    "reference": "https://assets.vogue.com/photos/697699155f5166b9f225e323/master/w_960,c_limit/00014-jacquemus-fall-2026-ready-to-wear-credit-gorunway.jpg"
-  },
-  {
     "id": "fendi-pf-26",
     "title": "Beige knit and animal-print skirt",
     "brand": "Fendi",
@@ -5592,17 +5489,6 @@
     "number": "33",
     "source": "https://www.vogue.com/fashion-shows/fall-2026-ready-to-wear/bottega-veneta",
     "reference": "https://assets.vogue.com/photos/69a4493ca6cae1d44e92d61b/master/w_960,c_limit/00033-bottega-veneta-fall-2026-ready-to-wear-credit-brand.jpg"
-  },
-  {
-    "id": "jacquemus-fw-29",
-    "title": "Turquoise jacket and dark trousers",
-    "brand": "Jacquemus",
-    "country": "France",
-    "collection": "Fall/Winter 2026",
-    "gender": "Women",
-    "number": "29",
-    "source": "https://www.vogue.com/fashion-shows/fall-2026-ready-to-wear/jacquemus",
-    "reference": "https://assets.vogue.com/photos/69769924084ba119addffa96/master/w_960,c_limit/00029-jacquemus-fall-2026-ready-to-wear-credit-gorunway.jpg"
   },
   {
     "id": "missoni-fw-8",

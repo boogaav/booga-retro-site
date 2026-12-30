@@ -1,4 +1,4 @@
-import { guestHeaders, pass, refreshPass } from './guest.js?v=shops1'
+import { guestHeaders, pass, refreshPass } from './guest.js?v=measure1'
 import { storyLink } from './social.js?v=reports1'
 
 // A transfer code gives access to the invite history, never a fitting, a

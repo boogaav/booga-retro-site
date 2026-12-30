@@ -7,8 +7,8 @@ import {
   nativePayload,
   socialImage,
 } from './social.js?v=reports1'
-import { mountActivity, saveInvites } from './activity.js?v=shops1'
-import { storeFor } from './stores.js'
+import { mountActivity, saveInvites } from './activity.js?v=measure1'
+import { storeFor } from './stores.js?v=measure1'
 import {
   guestHeaders,
   invited,
@@ -19,8 +19,9 @@ import {
   refreshPass,
   setPass,
   watchPass,
-} from './guest.js?v=shops1'
+} from './guest.js?v=measure1'
 import { portrait } from './portrait.js'
+import { productMetrics } from './metrics.js?v=measure1'
 const $ = (s) => document.querySelector(s)
 const all = (s) => Array.from(document.querySelectorAll(s))
 const paths = {
@@ -76,6 +77,7 @@ const upload = () =>
 const models = () => button('models', 'Use a model' + icon('arrow'), 'textlink')
 const home = location.pathname.startsWith('/prova/') ? '/prova/' : '/'
 const host = home === '/prova/' ? 'https://prova-milano.fly.dev' : location.origin
+const metrics = productMetrics(host, invited)
 const photoURL = (l) => host + '/runway/' + l.id + '.webp'
 function shop(look) {
   const { href, heading, description } = storeFor(look)
@@ -224,6 +226,8 @@ function collection() {
     grid.innerHTML = `<div class="empty"><h2>Your edit starts here</h2><p>Tap the heart on a look to save it ${accountId ? 'to your account' : 'on this device'}.</p>${button('reset', 'Browse all looks')}</div>`
 }
 function browse() {
+  metrics.start()
+  metrics.view(null)
   releasePanel()
   clearLookPath()
   if (dlg.open) dlg.close()
@@ -248,6 +252,14 @@ function show(body, wide = false, back = '') {
   inside.innerHTML = `<button class="close" data-do="close" aria-label="Close">${icon('close')}</button>
     ${back ? '<button class="back" data-do="' + back + '" aria-label="Back">' + icon('back') + '</button>' : ''}${body}`
   dlg.className = wide ? 'wide' : ''
+  const panel = inside.querySelector('.panel:has(a[data-store])')
+  if (panel) {
+    const box = document.createElement('aside')
+    box.className = 'metrics-choice'
+    box.setAttribute('aria-label', 'Analytics preferences')
+    metrics.mount(box)
+    panel.append(box)
+  }
   if (!dlg.open) dlg.showModal()
   dlg.scrollTop = 0
   const title = inside.querySelector('#dialogTitle')
@@ -269,6 +281,8 @@ function clearLookPath() {
     history.replaceState(null, '', home)
 }
 function close() {
+  metrics.view(null)
+  metrics.start()
   releasePanel()
   clearLookPath()
   cancel()
@@ -347,6 +361,7 @@ function choosePhoto() {
   }
 }
 function usePhoto(blob) {
+  metrics.track('photos', current?.id)
   clearPhoto()
   photo = { blob, url: URL.createObjectURL(blob) }
   syncPhoto()
@@ -405,7 +420,11 @@ function selectModel(id) {
   clearPhoto()
   photo = { ...p, url: home + 'images/' + id + '.webp' }
   results.set(p.demo, home + 'images/' + id + '-' + p.demo + '.jpg')
-  if (!current || waiting() || pass.used === 2) current = find(p.demo)
+  if (!current || waiting() || pass.used === 2) {
+    if (current?.id !== p.demo) metrics.view(p.demo)
+    current = find(p.demo)
+  }
+  if (current.id === p.demo) metrics.track('samples', current.id)
   syncPhoto()
   results.has(current.id) ? result() : detail()
 }
@@ -424,6 +443,7 @@ const season = (l) =>
   `<p class="kicker">${l.gender} &nbsp; / &nbsp; ${shortSeason(l)} &nbsp; / &nbsp; Look ${l.number}</p>`
 async function sendLook() {
   const look = current
+  metrics.track('shares', look.id)
   const url = lookLink(look)
   if (navigator.share) {
     try {
@@ -626,6 +646,7 @@ function shareScreen(platform, reshare = false) {
     name = story ? 'Instagram' : 'X',
     sample = !!photo?.id
   const look = reshare ? find(pass.look) : current
+  metrics.track('shares', look.id)
   const cached = results.get(look.id)
   const runway = reshare && !cached?.startsWith('blob:')
   const after = runway ? photoURL(look) : cached,
@@ -796,7 +817,12 @@ async function fit() {
     const blob = photo.blob || (await (await fetch(photo.url, { signal })).blob())
     const start = await fetch(host + '/api/try-on', {
       method: 'POST',
-      headers: { ...guestHeaders(), 'Content-Type': blob.type, 'X-Prova-Look': current.id },
+      headers: {
+        ...guestHeaders(),
+        ...metrics.headers(),
+        'Content-Type': blob.type,
+        'X-Prova-Look': current.id,
+      },
       redirect: 'error',
       body: blob,
       signal,
@@ -873,6 +899,16 @@ function help() {
  <div class="actions">${photo ? button('browse', 'Choose a look') : upload()}${models()}</div>`,
   )
 }
+function analyticsSettings() {
+  standard(
+    'Analytics',
+    `<aside class="metrics-choice" data-settings></aside>
+    <p>With your permission, Prova counts page opens, outfit views, saves, photo selections, sample fittings, AI fittings, share actions and store clicks. We group activity by day, traffic source and look. Brands can receive totals.</p>
+    <p>We use a separate random ID for up to 30 days. Its hash and daily counts expire after 365 days. Analytics exclude your photos, account details, invite codes and full URLs. Decline at any time to stop future product analytics.</p>
+    <p>Your free looks and invite activity work separately. See Photo privacy for details.</p>`,
+  )
+  metrics.mount(inside.querySelector('.metrics-choice'), true)
+}
 function privacy() {
   standard(
     'Photo privacy',
@@ -881,6 +917,7 @@ function privacy() {
  <p>Kie.ai retains generated images for 14 days and task logs for two months. Anyone with a valid image link can access it. Canceling a fitting may not stop processing already underway. <a class="under" href="https://docs.kie.ai/" target="_blank" rel="noopener noreferrer">Provider details</a></p>
  <h3>When you share</h3><p>Prova creates the social image on this device. Your original photo is included only if you check the box. The link and QR code point to the public runway outfit. Posting an image makes it visible to the audience you choose.</p>
  <h3>Shopping links</h3><p>Store links open a brand’s website. Most lead to a related department. Availability varies. The brand receives Prova campaign tags and the public look ID. We never send your photo, account or invite code to the store. After an invite visit, Prova counts the first store click from that browser for the same outfit within seven days. We don’t see your purchases.</p>
+ <h3>Optional analytics</h3><p>With permission, we measure activity and store clicks using a separate 30-day browser ID. Change this at any time under Analytics in the footer. Brands can receive aggregate counts.</p>
  <h3>Free looks and invites</h3><p>Prova keeps a random key in this browser. We store its hash with your outfit IDs, invite codes and free look count. When you open an invite we use that hash and visit time to count visits, prevent duplicate bonuses and count completed try-ons of the outfit. Switching browsers or clearing storage can lose your bonus.</p>
  <h3>Invite activity</h3><p>When you make your first fitting while signed in or save your invites, your Booga account links to this browser’s invite history. A transfer code lets you save it from another browser. Keep that code private. Creators see daily totals without visitors’ identities or images. They can enable a public report link showing one outfit, its invite code, totals, dates and optional self-reported Story status. Disable the link to stop access. Deleting your account clears your linked reports. Free look limits still apply.</p>
  <h3>On this device</h3><p>Remove your photo or reload to clear your fittings from the tab. Guest favorites and downloaded files stay on this device. When you sign in, your Booga account stores your display name, public passkey information and saved look IDs. Photos and results never go into your account. Delete the account from the account menu to remove synced favorites. We use daily network counters to limit usage.</p>`,
@@ -942,6 +979,7 @@ function reportRoute() {
   return false
 }
 const actions = {
+  analytics: analyticsSettings,
   activity,
   checkPass,
   invite: () => shareScreen('instagram', true),
@@ -1010,7 +1048,10 @@ const actions = {
 function onStoreClick(event) {
   if (!event.isTrusted || event.defaultPrevented) return
   const id = event.target.closest('a[data-store]')?.dataset.store
-  if (id) recordStoreClick(host, id).catch(() => {})
+  if (id) {
+    metrics.track('clicks', id)
+    recordStoreClick(host, id).catch(() => {})
+  }
 }
 document.addEventListener('click', onStoreClick)
 document.addEventListener('auxclick', (event) => {
@@ -1030,7 +1071,11 @@ document.addEventListener('click', (e) => {
     if (window.BoogaAccount?.loading) return notice('Checking your account. Try again in a moment.')
     if (accountId) {
       el.disabled = true
-      window.BoogaAccount.saveLook(id, !saved.has(id))
+      const add = !saved.has(id)
+      window.BoogaAccount.saveLook(id, add)
+        .then(() => {
+          if (add) metrics.track('saves', id)
+        })
         .catch(() => notice('Could not sync this look. Try again.'))
         .finally(() => {
           el.disabled = false
@@ -1038,7 +1083,10 @@ document.addEventListener('click', (e) => {
       return
     }
     if (saved.has(id)) saved.delete(id)
-    else saved.add(id)
+    else {
+      saved.add(id)
+      metrics.track('saves', id)
+    }
     try {
       localStorage.setItem('prova-saved', JSON.stringify([...saved]))
     } catch {
@@ -1053,6 +1101,7 @@ document.addEventListener('click', (e) => {
   }
   if (d.look) {
     current = find(d.look)
+    metrics.view(current.id)
     results.has(d.look) ? result() : detail()
   }
   if (d.model) selectModel(d.model)
@@ -1071,7 +1120,7 @@ for (const [key, select] of Object.entries(selects)) {
   select.onchange = () => changeFilters({ ...filters, [key]: select.value })
 }
 try {
-  looks = await (await fetch(home + 'looks.json')).json()
+  looks = await (await fetch(home + 'looks.json?v=measure1')).json()
   for (const id of guestSaved) if (!find(id)) guestSaved.delete(id)
   syncSaved()
   const example = $('#actions [data-do="sample"]')
@@ -1080,6 +1129,7 @@ try {
   watchPass(host, passChanged)
   window.addEventListener('hashchange', reportRoute)
   const report = reportRoute()
+  if (!report) metrics.start()
   if (shared || report) {
     // Don't fetch a screen of gallery thumbnails behind an incoming look.
     dlg.addEventListener(
@@ -1091,6 +1141,7 @@ try {
     )
     if (!report) {
       current = shared
+      metrics.view(shared.id)
       detail()
       recordVisit(host, shared)
     }

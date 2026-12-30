@@ -142,11 +142,6 @@ const stores = {
     Women: 'https://us.isabelmarant.com/collections/all-woman',
     Men: 'https://us.isabelmarant.com/collections/marant-man-all',
   },
-  Jacquemus: {
-    Women: 'https://www.jacquemus.com/en_us/ready-to-wear-all-women',
-    Men: 'https://www.jacquemus.com/en_us/ready-to-wear-all-men',
-    dresses: 'https://www.jacquemus.com/en_us/dresses-women',
-  },
   'Jean Paul Gaultier': {
     Women: 'https://fashion.jeanpaulgaultier.com/en-us/categories/new-in',
     Men: 'https://fashion.jeanpaulgaultier.com/en-us/categories/men-selection',
@@ -207,9 +202,6 @@ const stores = {
   Mans: {
     Women: 'https://www.mansconceptmenswear.com/collections/all',
     Men: 'https://www.mansconceptmenswear.com/collections/all',
-  },
-  ManéMané: {
-    Women: 'https://www.manemane.es/e-shop/',
   },
   'Marine Serre': {
     Women: 'https://www.marineserre.com/collections/all-women',
@@ -418,9 +410,6 @@ export function storeFor(look) {
   } else if (brand === 'Armani Privé') {
     heading = 'Visit Giorgio Armani'
     description = 'Milan boutique · Book an appointment'
-  } else if (brand === 'ManéMané') {
-    heading = 'Visit ManéMané'
-    description = 'Official shop · Under maintenance'
   } else if (brand === 'Mango') {
     description = 'Selection · Shop the collection'
   }
