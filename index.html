@@ -257,10 +257,12 @@ body:has(#work-preview[open]){overflow:hidden}
 
 </style>
 <script defer src="/metrics.js" data-page="Home"></script>
+<style>booga-account{margin-left:auto;margin-right:clamp(8px,1.6vw,24px)}@media(max-width:395px){nav .brand span{display:none}}</style>
+<script defer src="/account.js"></script>
 </head>
 <body>
 <div class="wrap">
-<nav aria-label="Main"><a class="brand" href="#work" data-metric="BoogaPortfolio">Booga<span>Portfolio</span></a><button class="cta" data-quote aria-haspopup="dialog" data-metric="Quote · header">Get a quote</button></nav>
+<nav aria-label="Main"><a class="brand" href="#work" data-metric="BoogaPortfolio">Booga<span>Portfolio</span></a><booga-account compact></booga-account><button class="cta" data-quote aria-haspopup="dialog" data-metric="Quote · header">Get a quote</button></nav>
 <main>
 <section class="hero">
 <div>
@@ -310,7 +312,8 @@ body:has(#work-preview[open]){overflow:hidden}
 </section>
 <div class="row" id="catalog-heading" hidden><h2><span id="category-name"></span><sup id="total" aria-live="polite"></sup></h2></div>
 <div id="writing" hidden><div class="shelf"><a href="https://jackiechain.world" data-preview="jackie" aria-haspopup="dialog" class="volume" data-metric="Jackie Chain Adventure"><span class="binding jca" aria-hidden="true"><img loading="lazy" src="/img/covers/jca.webp" alt=""></span><div><span class="kind">Comic book</span><h3>Jackie Chain Adventure</h3><p>Six illustrated episodes about Jackie’s adventures in crypto.</p><span class="read-book">Read preview →</span></div></a><a href="https://fv.booga.me" class="volume" data-metric="Flying Villages"><span class="binding villages" aria-hidden="true"><img loading="lazy" src="/img/covers/flying-villages.webp" alt=""><em>Flying<br>Villages</em><small>Booga</small></span><div><span class="kind">Research draft</span><h3>Flying Villages</h3><p>Can a community move from place to place and keep its institutions intact?</p><span class="read-book">Read draft ↗</span></div></a><a href="https://boogaav.github.io/road-to-renaissance/" class="volume" data-metric="Road to Renaissance"><span class="binding renaissance" aria-hidden="true"><em>Road to<i>Renaissance</i></em><small>Booga</small></span><div><span class="kind">Book in progress</span><h3>Road to Renaissance</h3><p>I publish the manuscript online as I write.</p><span class="read-book">Read manuscript ↗</span></div></a></div><div class="row"><h2>Maps</h2></div></div>
-<div class="grid" hidden><a href="/spark/" class="card" data-type="Products &amp; Tools" data-metric="Spark"><div><img loading="lazy" class="" alt="" src="/img/screens/spark.webp"></div><span class="kind">Products &amp; Tools</span><h3>Spark</h3><p>An app for smart glasses that notices a detail and gives you a question to ask. Join the waitlist.</p></a>
+<div class="grid" hidden><a href="/prova/" class="card" data-type="Products &amp; Tools" data-metric="Prova"><div><img loading="lazy" class="" alt="" src="/prova/images/cover.jpg"></div><span class="kind">Products &amp; Tools</span><h3>Prova</h3><p>Try on designer looks from Italy, Spain and France with your own photo.</p></a>
+<a href="/spark/" class="card" data-type="Products &amp; Tools" data-metric="Spark"><div><img loading="lazy" class="" alt="" src="/img/screens/spark.webp"></div><span class="kind">Products &amp; Tools</span><h3>Spark</h3><p>An app for smart glasses that notices a detail and gives you a question to ask. Join the waitlist.</p></a>
 <a href="https://oursong.world" class="card" data-type="Products &amp; Tools" data-metric="OurSong"><div><img loading="lazy" class="" alt="" src="/img/screens/oursong.webp"></div><span class="kind">Products &amp; Tools</span><h3>OurSong</h3><p>Turn a shared memory and someone’s favorite style of music into a song just for them.</p></a>
 <a href="https://youtu.be/cRQ3-iEyuUA?si=zPOPixYLGJKxzQHa" data-preview="pawn-star" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Pawn Star"><div><img loading="lazy" class="" alt="" src="/media/pawn-star.jpg"></div><span class="kind">Film &amp; shows</span><h3>Pawn Star</h3><p>A chess match staged as a face-off between two characters.</p></a>
 <a href="https://www.cryptomillionaire.show" data-preview="crypto-millionaire" aria-haspopup="dialog" class="card" data-type="Film &amp; shows" data-metric="Crypto Millionaire"><div><img loading="lazy" class="" alt="" src="/media/crypto-millionaire.jpg"></div><span class="kind">Film &amp; shows</span><h3>Crypto Millionaire</h3><p>I developed a live crypto quiz show and made trailers for the show and the Lumara Film Festival.</p></a>

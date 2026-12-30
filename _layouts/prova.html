@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://prova-milano.fly.dev; style-src 'self' 'unsafe-inline'; img-src 'self' https://prova-milano.fly.dev blob: data:; worker-src 'self' blob:; base-uri 'none'; object-src 'none'; form-action 'none'" />
+    <link rel="canonical" href="https://booga.me{{ page.url }}" />
+    <meta property="og:url" content="https://booga.me{{ page.url }}" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://prova-milano.fly.dev" crossorigin />
+    <script defer src="/account.js"></script>
+    <title>{{ page.title | escape }}</title>
+    <meta
+      name="description"
+      content="Try on designer collections from Italy, Spain and France with your own photo. Filter by country, brand and collection."
+    />
+    <link rel="icon" href="/prova/icon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="{{ page.title | escape }}" />
+    <meta
+      property="og:description"
+      content="See yourself in designer collections from Italy, Spain and France."
+    />
+    <meta property="og:image" content="https://prova-milano.fly.dev/runway/{{ page.look }}.webp" />
+    <link rel="preload" as="image" href="/prova/images/milano.webp" />
+    <link rel="preload" as="font" href="/prova/fonts/dm.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/prova/style.css" />
+    <script type="module" src="/prova/app.js"></script>
+    <script type="module" src="/prova/hero.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a href="/prova/" data-do="home" class="logo" aria-label="Prova home">PROVA</a>
+      <nav aria-label="Fitting room">
+        <button data-do="help" class="help">How it works</button>
+        <span class="rule"></span>
+        <button data-do="saved" id="saved" aria-label="Saved looks">
+          <span data-icon="heart"></span><span>Saved</span><i class="badge" hidden></i>
+        </button>
+        <button data-do="photo" id="mine" aria-label="My photo">
+          <span data-icon="person"></span><span>My photo</span>
+        </button>
+        <booga-account></booga-account>
+      </nav>
+    </header>
+    <main>
+      <section class="campaign" aria-labelledby="headline">
+        <div class="milano" aria-hidden="true">
+          <img src="/prova/images/milano.webp" alt="" fetchpriority="high" width="2172" height="724" />
+          <div class="casting">
+            <div class="portraits">
+              <img data-src="/prova/images/milano-2.webp" alt="" width="2172" height="724" />
+              <img data-src="/prova/images/milano-3.webp" alt="" width="2172" height="724" />
+            </div>
+          </div>
+          <svg
+            class="scanner"
+            viewBox="1300 0 540 724"
+            fill="none"
+            stroke="white"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <defs>
+              <filter id="soft-light" x="-20%" y="-200%" width="140%" height="500%">
+                <feGaussianBlur stdDeviation="8" />
+              </filter>
+              <linearGradient id="scan-light">
+                <stop stop-color="#ffdb9f" stop-opacity="0" />
+                <stop offset=".2" stop-color="#fff5de" />
+                <stop offset=".5" stop-color="white" />
+                <stop offset=".8" stop-color="#fff5de" />
+                <stop offset="1" stop-color="#ffdb9f" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              class="focus"
+              stroke-width="3"
+              d="M1350 93V63Q1350 50 1363 50H1393 M1718 50H1748Q1761 50 1761 63V93 M1761 394V424Q1761 437 1748 437H1718 M1393 437H1363Q1350 437 1350 424V394"
+            />
+            <g class="mesh">
+              <path
+                stroke-width="1.8"
+                d="M1423 177L1438 122 1478 83 1542 73 1601 98 1642 146 1685 219 1680 287 1658 360 1587 392 1511 407 1469 405 1444 373 1432 324 1419 273 1423 177Z"
+              />
+              <path
+                stroke-width="1.35"
+                opacity=".86"
+                d="M1423 177L1477 184 1564 150 1642 146 1611 225 1685 219 1598 282 1680 287 1595 338 1658 360M1438 122L1477 184 1478 83 1518 127 1542 73 1564 150 1601 98 M1438 122L1518 127 1601 98M1477 184L1518 127 1564 150 1611 225 1523 265 1598 282 1595 338 1544 324 1523 265 1487 242 1477 184 1455 252 1423 177M1419 273L1455 252 1487 242 1481 270 1455 252 1451 326 1419 273M1432 324L1451 326 1481 270 1523 265 1490 295 1481 270M1451 326L1490 295 1544 324 1598 282 1611 225M1451 326L1491 339 1544 324 1507 372 1491 339 1469 405M1444 373L1451 326 1507 372 1469 405M1444 373L1507 372 1511 407M1507 372L1587 392 1595 338 1507 372"
+              />
+              <path
+                fill="white"
+                fill-opacity=".1"
+                stroke="none"
+                d="M1518 127L1564 150 1601 98Z M1598 282L1685 219 1611 225Z M1507 372L1544 324 1595 338Z M1432 324L1451 326 1419 273Z M1423 177L1477 184 1438 122Z"
+              />
+              <path
+                stroke-width="6.5"
+                d="M1438 122h0M1478 83h0M1518 127h0M1601 98h0M1477 184h0M1564 150h0M1642 146h0M1611 225h0M1685 219h0M1455 252h0M1487 242h0M1523 265h0M1419 273h0M1598 282h0M1680 287h0M1490 295h0M1451 326h0M1544 324h0M1595 338h0M1658 360h0M1507 372h0M1469 405h0M1587 392h0"
+              />
+            </g>
+            <g class="beam" stroke="none" fill="url(#scan-light)">
+              <rect x="1302" y="-1.8" width="526" height="3.6" />
+              <rect x="1302" y="-9" width="526" height="18" opacity=".58" filter="url(#soft-light)" />
+              <circle cx="1350" r="4" fill="white" />
+              <circle cx="1761" r="4" fill="white" />
+            </g>
+          </svg>
+        </div>
+        <button id="motion" aria-label="Pause animation" hidden>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path class="pause" d="M5 4h3.4v12H5zM11.6 4H15v12h-3.4z" />
+            <path class="play" d="M5 3l11 7-11 7z" />
+          </svg>
+        </button>
+        <div class="intro">
+          <p class="eyebrow">Italy <i></i> Spain <i></i> France</p>
+          <h1 id="headline">High <span>fashion,</span><br /><em>on you.</em></h1>
+          <p class="lead">Try on designer looks with your own photo.</p>
+          <div class="actions" id="actions">
+            <button class="primary" data-do="upload"><span data-icon="upload"></span>Upload photo</button>
+            <button class="textlink" data-do="models">Use a model<span data-icon="arrow"></span></button>
+          </div>
+        </div>
+      </section>
+      <section id="collection" aria-labelledby="title">
+        <div class="toolbar">
+          <div class="heading">
+            <h2 id="title">Runway looks</h2>
+            <span role="status" id="count"></span>
+          </div>
+          <div class="types" role="group" aria-label="Gender">
+            <button data-type="All" aria-pressed="true">All</button>
+            <button data-type="Women" aria-pressed="false">Women</button>
+            <button data-type="Men" aria-pressed="false">Men</button>
+          </div>
+          <div class="options">
+            <label class="filter country">
+              <span id="countryLabel">All countries</span><span data-icon="down"></span>
+              <select id="country" aria-label="Filter by country">
+                <option value="">All countries</option>
+              </select>
+            </label>
+            <label class="filter brand">
+              <span id="brandLabel">All brands</span><span data-icon="down"></span>
+              <select id="brand" aria-label="Filter by brand">
+                <option value="">All brands</option>
+              </select>
+            </label>
+            <label class="filter season">
+              <span id="seasonLabel">All collections</span><span data-icon="down"></span>
+              <select id="season" aria-label="Filter by collection">
+                <option value="">All collections</option>
+              </select>
+            </label>
+            <span class="rule"></span>
+            <button class="layout" data-layout="large" aria-pressed="true" aria-label="Large images">
+              <span data-icon="large"></span>
+            </button>
+            <button class="layout" data-layout="small" aria-pressed="false" aria-label="Compact images">
+              <span data-icon="small"></span>
+            </button>
+          </div>
+        </div>
+        <div id="summary" hidden>
+          <span id="selection"></span><button data-do="clear" class="under">Clear filters</button>
+        </div>
+        <div id="photoBar" hidden></div>
+        <div id="grid"><p class="loading">Loading the collection…</p></div>
+        <div class="pagination" hidden>
+          <span id="progress"></span>
+          <button class="secondary" data-do="more">Show more looks<span data-icon="down"></span></button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Prova &nbsp;·&nbsp; Independent virtual fitting room</span>
+      <div>
+        <button data-do="help">How it works</button><button data-do="privacy">Photo privacy</button
+        ><button data-do="credits">Runway credits</button>
+      </div>
+    </footer>
+    <dialog id="room" aria-labelledby="dialogTitle"><div id="inside"></div></dialog>
+    <input type="file" accept="image/*,.heic,.heif" id="file" hidden />
+    <input type="file" accept="image/*" capture="user" id="camera" hidden />
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

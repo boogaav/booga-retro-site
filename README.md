@@ -49,3 +49,9 @@ Re-run it whenever the masthead or the career plot changes.
 
 The retro CRT terminal site that lived here until July 2026 is preserved in the git
 history — `git show 44a2ceb:index.html` restores it.
+
+## Booga sign-in and Prova
+
+Use `<script defer src="/account.js"></script>` in a page head and `<booga-account></booga-account>` in the navigation. The optional `compact` attribute shows a person icon on small screens. Apps on https://booga.me can read `window.BoogaAccount.user`, listen for the `booga:account` event and call `window.BoogaAccount.open()`. Only the server authorizes changes, using signed requests. Never put session keys, user names or account data in analytics, URLs or site files.
+
+The Prova repository builds account.js, account-licenses.txt, prova/ and _layouts/prova.html. Keep the GitHub Pages Jekyll build enabled so the individual look records render with their own share metadata. The main fitting room is at [booga.me/prova/](https://booga.me/prova/). The existing analytics frame and redirect pages do not run the account UI.

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2172 724" width="2172" height="724">
+  <filter id="soft"><feGaussianBlur stdDeviation="11"/></filter>
+  <!-- Include the loose strands, bun and neckline. Leave the building and shoulder still. -->
+  <path filter="url(#soft)" fill="white" d="M1100 -50H1890L1830 255 1850 425 1770 434 1730 430 1736 615 1770 780H1665L1590 575 1440 447 1350 342 1110 290Z"/>
+</svg>
