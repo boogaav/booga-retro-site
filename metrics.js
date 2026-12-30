@@ -3,7 +3,7 @@
  const page=document.currentScript.dataset.page,key='booga.metrics.v1',life=30*86400000
  if(window.top!==window||!crypto.randomUUID||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return
  let visitor,setting,started=false,frame,ready=false,pending=[]
- const paths={'Home':'/','Build':'/build/','Unit':'/unit/','Yellow Hands':'/yellowhands/'}
+ const paths={'Home':'/','Build':'/build/','Unit':'/unit/','Yellow Hands':'/yellowhands/','Spark':'/spark/','OurSong':'/oursong/','GoldPrice.Earth':'/goldprice/','Day X':'/dayx/','Dovie':'/dovie/'}
  const labels={'View':'page_view','Chat opened':'chat_open','Message accepted':'message_accepted','Review requested':'review_request','Film played':'video_start','Film finished':'video_complete','Application started':'form_start','Build With Booga':'build_open','View my work':'work_open'}
  function stopGA(){
   frame?.remove();frame=null;ready=false;pending=[]
