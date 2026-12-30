@@ -93,8 +93,6 @@ section.pad{padding:clamp(90px,14vh,170px) 0}
 .rules div{border-top:1px solid var(--line);padding:28px 0 44px}
 .rules h3{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-bottom:8px}.rules p{color:var(--grey);max-width:430px}
 
-.film{background:#000;color:#fff;text-align:center}.film .sub{color:#a1a1a6;margin:18px auto 40px}
-.film video{border-radius:20px;aspect-ratio:16/9;background:#111;max-height:82svh}
 
 .join{text-align:center}.join .sub{max-width:560px;margin:20px auto 40px}
 form,.done{max-width:480px;margin:auto;background:#fff;border-radius:28px;padding:32px;text-align:left}
@@ -120,7 +118,6 @@ footer{font-size:13px;line-height:1.5;color:var(--grey);padding:28px 0 48px;back
  .seg span{padding:11px 17px;font-size:16px}
  .lens{margin-inline:-24px;border-radius:0}.lens>div{width:172%;margin-left:-47%}
  .rules{grid-template-columns:1fr}.rules div{padding:24px 0 32px}
- .film .wrap{padding:0}.film video{aspect-ratio:9/16;border-radius:0;max-height:none}
  form{padding:24px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.scene{transform:translate(-50%,-50%)}}
@@ -137,7 +134,7 @@ footer{font-size:13px;line-height:1.5;color:var(--grey);padding:28px 0 48px;back
  <div class="wrap">
   <h1>Know what to say first.</h1>
   <p class="sub">Spark is an app for smart glasses. It notices one detail worth talking about, and gives you a question to ask.</p>
-  <div class="cta"><a class="btn" href="#join" data-metric="Join (top)">Join the waitlist</a><a class="text" href="#film">Watch the film</a></div>
+  <div class="cta"><a class="btn" href="#join" data-metric="Join (top)">Join the waitlist</a><a class="text" id="watch" href="https://youtu.be/cyXJT1A31Ss">Watch the film</a></div>
  </div>
  <div class="duo" id="duo">
   <video class="cold" muted playsinline preload="auto" data-m="before" aria-hidden="true"></video>
@@ -183,12 +180,6 @@ footer{font-size:13px;line-height:1.5;color:var(--grey);padding:28px 0 48px;back
  </div>
 </div></section>
 
-<section class="film pad" id="film"><div class="wrap">
- <h2>Twelve seconds.</h2>
- <p class="sub">One red light, one first impression. A 29-second film.</p>
- <video controls playsinline preload="none" data-film></video>
-</div></section>
-
 <section class="join pad mist" id="join"><div class="wrap">
  <h2>Be first to get Spark.</h2>
  <p class="sub">Spark isn’t out yet. Tell us which glasses you wear and we’ll email you when it’s ready.</p>
@@ -225,8 +216,6 @@ const ease=t=>(t=Math.min(1,Math.max(0,t)))*t*(3-2*t);
 // hero: the cold moment plays first, then the warm one sweeps over it; after that the visitor can drag
 const duo=$('#duo'),range=duo.querySelector('input'),[cold,warm]=duo.querySelectorAll('video');
 document.querySelectorAll('[data-m]').forEach(v=>{const f='m/'+v.dataset.m+(tall?'-v':'');v.poster=f+'.webp';v.src=f+'.mp4'});
-const film=$('[data-film]');film.poster=tall?'m/after-v.webp':'m/after.webp';film.src=tall?'m/film-v.mp4':'m/film.mp4';
-for(const[on,label]of[['play','Film played'],['ended','Film finished']])film.addEventListener(on,()=>window.boogaEvent?.(label),{once:true});
 const setX=x=>{duo.style.setProperty('--x',x);range.value=x;duo.querySelector('.l').style.opacity=x>(tall?36:16)?1:0;duo.querySelector('.r').style.opacity=x<(tall?70:88)?1:0};
 let touched=false;range.oninput=()=>{touched=true;setX(+range.value)};
 const REST=94,lock=()=>duo.classList.add('lock');setX(calm?REST:0);   // 94 keeps both question cards on the Spark side
@@ -236,22 +225,30 @@ const start=()=>calm||new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)r
  setTimeout(()=>{if(touched)return;warm.play().catch(lock);const t0=performance.now();(function go(n){if(touched)return;const t=(n-t0)/1500;setX(Math.round(ease(t)*REST*10)/10);if(t<1)requestAnimationFrame(go)})(t0)},1700)},{threshold:.25}).observe(duo);
 range.addEventListener('pointerdown',()=>{if(warm.currentTime===0)play(warm)});
 
-// first visit: the launch film from YouTube opens on top, then the page starts
-const intro=$('#intro');let seen=true;try{seen=localStorage.getItem('spark.film');localStorage.setItem('spark.film','1')}catch{}
-if(seen)start();else{
- const YT='https://www.youtube-nocookie.com',tube=document.createElement('iframe'),tell=o=>tube.contentWindow.postMessage(JSON.stringify(o),YT);
- const tubeCall=(f,...args)=>tell({event:'command',func:f,args});
- tube.title='Spark launch film';tube.allow='autoplay; encrypted-media; fullscreen';tube.referrerPolicy='strict-origin-when-cross-origin';
- tube.src=`${YT}/embed/${tall?'tL6HlJYkznI':'cyXJT1A31Ss'}?autoplay=${calm?0:1}&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&origin=${location.origin}`;
- let hello;tube.onload=()=>{hello=setInterval(()=>tell({event:'listening'}),250)};   // repeat until the player answers, it misses early calls
- const stuck=setTimeout(()=>calm||intro.close(),8000);   // YouTube blocked or offline: never leave a black box
- // the film has its own captions, so YouTube's automatic ones go off; when the film ends, the page opens
- addEventListener('message',e=>{if(e.origin!==YT||!intro.open)return;let d;try{d=JSON.parse(e.data)}catch{return}clearInterval(hello);const n=d.info?.playerState;if(n===1){clearTimeout(stuck);tubeCall('unloadModule','captions')}if(n===0)intro.close()});
- $('#sound').onclick=e=>{for(const f of['unMute','playVideo'])tubeCall(f);e.currentTarget.hidden=true;$('#skip').focus()};
- $('#skip').onclick=()=>intro.close();intro.onclick=e=>{if(e.target===intro)intro.close()};
- intro.onclose=()=>{clearTimeout(stuck);clearInterval(hello);tube.remove();start()};
- intro.showModal();intro.querySelector('.tube').append(tube);   // open first: YouTube's player stays black if it loads hidden
+// the launch film from YouTube: opens on the first visit, then from "Watch the film"
+const intro=$('#intro'),YT='https://www.youtube-nocookie.com';let tube,hello,stuck,started,known;
+const tell=o=>tube?.contentWindow?.postMessage(JSON.stringify(o),YT),call=(func,...args)=>tell({event:'command',func,args});
+function openFilm(){
+ clearTimeout(stuck);clearInterval(hello);known=0;$('#sound').hidden=false;intro.showModal();   // open first: YouTube's player stays black if it loads hidden
+ tube=document.createElement('iframe');tube.title='Spark launch film';tube.allow='autoplay; encrypted-media; fullscreen';tube.referrerPolicy='strict-origin-when-cross-origin';
+ tube.src=`${YT}/embed/${tall?'tL6HlJYkznI':'cyXJT1A31Ss'}?autoplay=${calm?0:1}&mute=1&controls=${calm?1:0}&playsinline=1&rel=0&enablejsapi=1&origin=${location.origin}`;
+ tube.onload=()=>{hello=setInterval(()=>tell({event:'listening'}),250)};   // repeat until the player answers, it misses early calls
+ intro.querySelector('.tube').replaceChildren(tube);
+ stuck=setTimeout(()=>calm||intro.close(),8000);   // YouTube blocked or offline: never leave a black box
 }
+addEventListener('message',e=>{
+ if(e.origin!==YT||e.source!==tube?.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch{return}
+ clearInterval(hello);const n=d.info?.playerState;
+ if(n===1){clearTimeout(stuck);call('unloadModule','captions');if(!known){known=1;window.boogaEvent?.('Film played')}}   // the film has its own captions
+ if(n===0&&intro.open){window.boogaEvent?.('Film finished');intro.close()}
+});
+$('#sound').onclick=e=>{call('unMute');call('playVideo');e.currentTarget.hidden=true;$('#skip').focus()};
+$('#skip').onclick=()=>intro.close();intro.onclick=e=>{if(e.target===intro)intro.close()};
+intro.onclose=()=>{if(intro.open)return;   // the close event comes late, the film may be open again
+ clearTimeout(stuck);clearInterval(hello);tube.remove();tube=null;if(!started){started=1;start()}};
+$('#watch').onclick=e=>{e.preventDefault();openFilm()};
+let seen=true;try{seen=localStorage.getItem('spark.film');localStorage.setItem('spark.film','1')}catch{}
+if(seen){started=1;start()}else openFilm();
 
 // how it works: scroll drives the lens
 const how=$('#how'),pin=how.firstElementChild,steps=[...how.querySelectorAll('.steps h2')],said=how.querySelector('.said video');let was=-1;
