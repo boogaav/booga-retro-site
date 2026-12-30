@@ -2328,5 +2328,210 @@ dialog.full-story::backdrop {
   }
 }
 
+/* The creator and the advertiser see the same measurements. */
+footer div {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.activity-button {
+  color: var(--red);
+  width: 100%;
+  min-height: 44px;
+  gap: 10px;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+}
+.activity {
+  font-size: 14px;
+  color: #524d48;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.activity p {
+  margin: 8px 0 14px;
+}
+.activity h3 {
+  font-size: 23px;
+  color: var(--ink);
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.activity .primary,
+.activity .secondary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+}
+.activity [role='status']:not(:empty) {
+  margin-top: 14px;
+  color: var(--red);
+}
+.activity .report-picker,
+.activity label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+.activity input,
+.activity select {
+  background: white;
+  color: var(--ink);
+  width: 100%;
+  font:
+    16px DM,
+    sans-serif;
+  border: 1px solid #beb8b2;
+  padding: 10px 12px;
+  border-radius: 5px;
+  margin-top: 7px;
+  min-height: 46px;
+}
+.report-outfit,
+.activity .report-heading,
+.report-tools,
+.report-links,
+.conversion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.report-outfit {
+  justify-content: flex-start;
+  margin: 0 0 18px;
+}
+.report-outfit img {
+  height: 84px;
+  width: 61px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 4px;
+}
+.report-outfit strong {
+  color: var(--ink);
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+.report-outfit p {
+  margin: 3px 0;
+  font-size: 13px;
+}
+.report-outfit code {
+  font-size: 12px;
+  color: var(--red);
+}
+.activity .measures {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  text-align: center;
+  padding: 16px 0 14px;
+  background: #f8f4ee;
+  color: #564d45;
+  font-size: 12px;
+}
+.measures div {
+  padding: 0 6px;
+}
+.measures div + div {
+  border-left: 1px solid #ded9d0;
+}
+.measures b {
+  display: block;
+  font: 400 clamp(26px, 6vw, 34px)/1.2 var(--serif);
+  letter-spacing: -0.055em;
+  color: var(--red);
+  margin-bottom: 5px;
+}
+.activity .conversion {
+  margin: 0 0 15px;
+  padding: 10px 13px;
+  border: 1px solid #f1ebe3;
+  color: var(--ink);
+}
+.activity .statement {
+  font-size: 13px;
+}
+.activity .under {
+  color: var(--red);
+  font-size: 13px;
+  min-height: 34px;
+}
+.activity .statement button {
+  margin-left: 5px;
+}
+.activity .definition {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+.activity details {
+  font-size: 13px;
+}
+.activity summary {
+  cursor: pointer;
+  padding: 10px 0;
+  color: var(--ink);
+  font-weight: 550;
+}
+.activity .report-heading,
+.activity .connect,
+.activity .handover {
+  margin: 12px 0 9px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.activity table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.activity td,
+.activity th {
+  text-align: right;
+  padding: 8px 3px;
+  border-bottom: 1px solid var(--line);
+}
+.activity th {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.activity td:first-child,
+.activity th:first-child {
+  text-align: left;
+  white-space: nowrap;
+}
+.activity .report-tools button {
+  flex: 1;
+}
+.activity .report-links {
+  margin-top: 10px;
+}
+.save-invites {
+  margin-bottom: 16px;
+}
+@media (max-width: 420px) {
+  .standard:has(.activity) {
+    padding: 53px 18px 24px;
+  }
+  .standard:has(.activity) h2 {
+    font-size: 30px;
+  }
+  .activity table,
+  .activity .measures,
+  .activity th {
+    font-size: 11px;
+  }
+  .activity .report-tools {
+    gap: 5px;
+  }
+}
+
 @media(max-width:520px){.bar .help{display:none}}
 @media(max-width:360px){.bar nav{gap:3px}}

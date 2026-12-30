@@ -50,7 +50,7 @@ function contain(ctx, img, x, y, w, h) {
 }
 
 // The full JPEG is composed in this tab. Only static fonts and a public outfit QR are fetched.
-export async function socialImage(platform, look, after, before, invite, runway = false) {
+export async function socialImage(platform, look, after, before, invite, runway = false, reward = true) {
   const story = platform === 'instagram'
   const [result, original, code] = await Promise.all([
     decode(after),
@@ -139,7 +139,7 @@ export async function socialImage(platform, look, after, before, invite, runway 
   if (invite) {
     type('Try it free.', 'italic 42px Bodoni,serif', 55, end + 150, red, 'left', -1)
     type(
-      'I can earn a free look when you visit.',
+      reward ? 'I can earn a free look when you visit.' : 'See yourself in this runway look.',
       '500 27px DM,sans-serif',
       266,
       end + 147,
