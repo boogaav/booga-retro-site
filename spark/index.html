@@ -40,6 +40,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:5
 .duo picture,.duo video{position:absolute;inset:0;height:100%;object-fit:cover}
 .duo .cold{filter:saturate(.5) brightness(.82) hue-rotate(-8deg)}
 .duo .warm{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)*1%) 0 0)}
+.duo .br{--n:14px;--l:2px;transition:opacity .35s,transform .35s}.duo.lock .br{--b:1}
+.duo .cam{left:59.5%;top:39%;width:7.5%;height:10.5%}.duo .shoe{left:27%;top:92%;width:16%;height:7.5%}
+.see{position:absolute;top:24%;width:17%;padding:1.1em 1.1em 1.2em;border-radius:14px;background:rgba(0,16,6,.78);border:1.5px solid rgba(109,255,122,.55);text-align:left;font-size:clamp(15px,1.7vw,26px)}
+.see small{font-size:max(12px,.72em);letter-spacing:.02em}
+.see.her{left:4%}.see.his{left:74.5%}
 .duo .bar{position:absolute;top:0;bottom:0;left:calc(var(--x)*1%);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
 .duo .bar:after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d1d1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:0 2px 14px rgba(0,0,0,.35)}
 .duo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
@@ -47,11 +52,17 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:5
 .tag{position:absolute;bottom:20px;padding:9px 15px;border-radius:99px;background:rgba(0,0,0,.58);color:#fff;font-size:15px;font-weight:500;pointer-events:none;transition:opacity .25s}
 .tag.l{left:20px}.tag.r{right:20px}
 
+#intro{margin:auto;padding:0;border:0;background:none;overflow:visible;width:min(92vw,1080px,(100vh - 150px)*16/9)}
+#intro::backdrop{background:rgba(0,0,0,.86)}html:has(#intro[open]){overflow:hidden}
+.tube{aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000}.tube iframe{display:block;width:100%;height:100%;border:0}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:18px}.btn.lite,.btn.lite:hover{background:#fff;color:var(--ink)}.btn.ghost{background:rgba(255,255,255,.16)}.btn.ghost:hover{background:rgba(255,255,255,.26)}
+#intro :focus-visible{outline-color:var(--glow)}
+
 .how{height:420vh;background:#000;color:#fff;margin-top:clamp(80px,12vh,140px)}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .scene{--w:max(100vw,177.78svh);position:absolute;width:var(--w);aspect-ratio:16/9;top:50%;left:50%;transform:translate(-50%,-50%) scale(calc(1 + .05*var(--p,0)))}
 .scene img{height:100%;object-fit:cover;filter:brightness(.9)}
-.br{position:absolute;left:16.2%;top:49%;width:18.2%;height:24.500%;opacity:var(--b,0);transform:scale(calc(1.25 - .25*var(--b,0)));--c:var(--glow);--l:3px;--n:26px;
+.br{position:absolute;left:16.2%;top:49%;width:18.2%;height:24.5%;opacity:var(--b,0);transform:scale(calc(1.25 - .25*var(--b,0)));--c:var(--glow);--l:3px;--n:26px;
 background:linear-gradient(var(--c) 0 0) 0 0/var(--n) var(--l),linear-gradient(var(--c) 0 0) 0 0/var(--l) var(--n),linear-gradient(var(--c) 0 0) 100% 0/var(--n) var(--l),linear-gradient(var(--c) 0 0) 100% 0/var(--l) var(--n),linear-gradient(var(--c) 0 0) 0 100%/var(--n) var(--l),linear-gradient(var(--c) 0 0) 0 100%/var(--l) var(--n),linear-gradient(var(--c) 0 0) 100% 100%/var(--n) var(--l),linear-gradient(var(--c) 0 0) 100% 100%/var(--l) var(--n);background-repeat:no-repeat;filter:drop-shadow(0 0 6px #2bff5c)}
 .hint{color:var(--glow);text-shadow:0 0 14px rgba(43,255,92,.55);font-weight:600}
 .hint small{display:flex;align-items:center;gap:.5em;font-size:.44em;letter-spacing:.08em;padding-bottom:.8em;border-bottom:2px solid;margin-bottom:.7em}
@@ -99,8 +110,10 @@ form .btn{width:100%;height:56px}form .btn:disabled{opacity:.55;cursor:default}
 footer{font-size:13px;line-height:1.5;color:var(--grey);padding:28px 0 48px;background:var(--mist)}footer .wrap{border-top:1px solid var(--line);padding-top:24px}footer p+p{margin-top:8px}
 
 @media(max-width:734px){
- .duo{width:100%;border-radius:0;aspect-ratio:4/5}
- .duo video{object-position:50% 40%}
+ .duo{width:100%;border-radius:0;aspect-ratio:5/8}
+ .duo .cam{left:66%;top:44%;width:13%;height:7%}.duo .shoe{left:24%;top:79.5%;width:27%;height:9%}
+ .see{top:3%;width:43%;font-size:17px;padding:.8em .85em .9em}.see.her{left:3%}.see.his{left:48.5%}.see small{font-size:13px}
+ #intro{width:min(88vw,(100vh - 200px)*9/16)}.tube{aspect-ratio:9/16}
  .scene{left:calc(50vw - .253*var(--w));transform:translate(0,-50%) scale(calc(1 + .05*var(--p,0)));transform-origin:25.300% 60%}
  .pin .hint{left:28px;right:28px;top:90px;width:auto;font-size:36px}
  .pin:before{content:"";position:absolute;inset:0 0 50%;background:linear-gradient(rgba(0,0,0,.78),transparent);opacity:var(--h,0);z-index:1}.pin .hint{z-index:2}
@@ -128,7 +141,11 @@ footer{font-size:13px;line-height:1.5;color:var(--grey);padding:28px 0 48px;back
  </div>
  <div class="duo" id="duo">
   <video class="cold" muted playsinline preload="auto" data-m="before" aria-hidden="true"></video>
-  <div class="warm"><video muted playsinline preload="auto" data-m="after" aria-hidden="true"></video></div>
+  <div class="warm"><video muted playsinline preload="auto" data-m="after" aria-hidden="true"></video>
+   <i class="br shoe"></i><i class="br cam"></i>
+   <div class="see hint her"><small><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s"/></svg>She sees</small><p>What did you paint in those?</p></div>
+   <div class="see hint his"><small><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s"/></svg>He sees</small><p>What’s worth a photo today?</p></div>
+  </div>
   <span class="tag l">With Spark</span><span class="tag r">Without</span>
   <div class="bar"></div>
   <input type="range" min="0" max="100" value="0" step="1" aria-label="Compare the same moment with Spark and without it">
@@ -197,6 +214,8 @@ footer{font-size:13px;line-height:1.5;color:var(--grey);padding:28px 0 48px;back
 </div></section>
 </main>
 
+<dialog id="intro" aria-label="Spark launch film"><div class="tube"></div><div class="acts"><button class="btn lite" id="sound">Turn on sound</button><button class="btn ghost" id="skip">Skip film</button></div></dialog>
+
 <footer><div class="wrap"><p>Scenes and film are AI-generated dramatizations. Lens text is illustrative. Spark is in development and features may change. Which glasses it will support is not final.</p><p>Product names belong to their owners. Listing a pair here does not mean its maker endorses Spark.</p><p>Made by <a href="/">Booga</a></p></div></footer>
 
 <script>
@@ -210,11 +229,29 @@ const film=$('[data-film]');film.poster=tall?'m/after-v.webp':'m/after.webp';fil
 for(const[on,label]of[['play','Film played'],['ended','Film finished']])film.addEventListener(on,()=>window.boogaEvent?.(label),{once:true});
 const setX=x=>{duo.style.setProperty('--x',x);range.value=x;duo.querySelector('.l').style.opacity=x>(tall?36:16)?1:0;duo.querySelector('.r').style.opacity=x<(tall?70:88)?1:0};
 let touched=false;range.oninput=()=>{touched=true;setX(+range.value)};
-const REST=calm?50:tall?100:82;setX(calm?50:0);
+const REST=94,lock=()=>duo.classList.add('lock');setX(calm?REST:0);   // 94 keeps both question cards on the Spark side
+warm.onended=lock;if(calm){warm.currentTime=9;lock()}
 const play=v=>v.play().catch(()=>{});
-if(!calm)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();play(cold);
- setTimeout(()=>{if(touched)return;play(warm);const t0=performance.now();(function go(n){if(touched)return;const t=(n-t0)/1500;setX(Math.round(ease(t)*(tall?86:REST)*10)/10);if(t<1)requestAnimationFrame(go)})(t0)},1700)},{threshold:.25}).observe(duo);
+const start=()=>calm||new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();play(cold);
+ setTimeout(()=>{if(touched)return;warm.play().catch(lock);const t0=performance.now();(function go(n){if(touched)return;const t=(n-t0)/1500;setX(Math.round(ease(t)*REST*10)/10);if(t<1)requestAnimationFrame(go)})(t0)},1700)},{threshold:.25}).observe(duo);
 range.addEventListener('pointerdown',()=>{if(warm.currentTime===0)play(warm)});
+
+// first visit: the launch film from YouTube opens on top, then the page starts
+const intro=$('#intro');let seen=true;try{seen=localStorage.getItem('spark.film');localStorage.setItem('spark.film','1')}catch{}
+if(seen)start();else{
+ const YT='https://www.youtube-nocookie.com',tube=document.createElement('iframe'),tell=o=>tube.contentWindow.postMessage(JSON.stringify(o),YT);
+ const tubeCall=(f,...args)=>tell({event:'command',func:f,args});
+ tube.title='Spark launch film';tube.allow='autoplay; encrypted-media; fullscreen';tube.referrerPolicy='strict-origin-when-cross-origin';
+ tube.src=`${YT}/embed/${tall?'tL6HlJYkznI':'cyXJT1A31Ss'}?autoplay=${calm?0:1}&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&origin=${location.origin}`;
+ let hello;tube.onload=()=>{hello=setInterval(()=>tell({event:'listening'}),250)};   // repeat until the player answers, it misses early calls
+ const stuck=setTimeout(()=>calm||intro.close(),8000);   // YouTube blocked or offline: never leave a black box
+ // the film has its own captions, so YouTube's automatic ones go off; when the film ends, the page opens
+ addEventListener('message',e=>{if(e.origin!==YT||!intro.open)return;let d;try{d=JSON.parse(e.data)}catch{return}clearInterval(hello);const n=d.info?.playerState;if(n===1){clearTimeout(stuck);tubeCall('unloadModule','captions')}if(n===0)intro.close()});
+ $('#sound').onclick=e=>{for(const f of['unMute','playVideo'])tubeCall(f);e.currentTarget.hidden=true;$('#skip').focus()};
+ $('#skip').onclick=()=>intro.close();intro.onclick=e=>{if(e.target===intro)intro.close()};
+ intro.onclose=()=>{clearTimeout(stuck);clearInterval(hello);tube.remove();start()};
+ intro.showModal();intro.querySelector('.tube').append(tube);   // open first: YouTube's player stays black if it loads hidden
+}
 
 // how it works: scroll drives the lens
 const how=$('#how'),pin=how.firstElementChild,steps=[...how.querySelectorAll('.steps h2')],said=how.querySelector('.said video');let was=-1;
