@@ -1,5 +1,22 @@
 import { browseCatalog, defaults, fields, shortSeason } from './catalog.js'
-import { lookLink, invitation, xIntent, nativePayload, socialImage } from './social.js'
+import {
+  lookLink,
+  storyLink,
+  invitation,
+  xIntent,
+  nativePayload,
+  socialImage,
+} from './social.js?v=invites1'
+import {
+  guestHeaders,
+  invited,
+  recordVisit,
+  pass,
+  waiting,
+  refreshPass,
+  setPass,
+  watchPass,
+} from './guest.js'
 import { portrait } from './portrait.js'
 const $ = (s) => document.querySelector(s)
 const all = (s) => Array.from(document.querySelectorAll(s))
@@ -46,6 +63,7 @@ const button = (action, content, cls = 'primary') =>
 // layout explicitly. Neither a referrer nor a campaign tag grants any access.
 const embeddedInstagram = /\bInstagram\b/i.test(navigator.userAgent)
 const instagramVisit =
+  invited ||
   embeddedInstagram ||
   /^https:\/\/(?:[a-z0-9-]+\.)*instagram\.com\//i.test(document.referrer) ||
   /^(ig|instagram)$/i.test(new URLSearchParams(location.search).get('utm_source') || '')
@@ -69,7 +87,7 @@ const people = [
 const startActions = () =>
   upload() + (instagramVisit ? button('sample', 'See example' + icon('arrow'), 'textlink') : models())
 if (instagramVisit) {
-  $('.campaign .lead').textContent = 'Try on a look with your photo. No sign-up needed.'
+  $('.campaign .lead').textContent = 'Your first look is free. No sign-up needed.'
   $('#actions').innerHTML = startActions()
   $('[data-do="sample"]').disabled = true
 }
@@ -265,10 +283,27 @@ function clearPhoto() {
   for (const url of results.values()) if (url.startsWith('blob:')) URL.revokeObjectURL(url)
   results.clear()
 }
-function syncPhoto() {
+function syncActions() {
+  if (pass.used) {
+    $('.campaign .lead').textContent = waiting()
+      ? 'Unlock a second look when a friend opens your link.'
+      : pass.used === 2
+        ? 'Both free looks used. Explore the collections.'
+        : 'Your second look is ready. Pick a favorite.'
+    if (waiting() || pass.used === 2) {
+      $('#actions').innerHTML =
+        (waiting()
+          ? button('invite', icon('share') + 'Share first look')
+          : button('browse', 'Browse looks' + icon('arrow'))) + models()
+      return
+    }
+  }
   $('#actions').innerHTML = photo
     ? button('browse', 'Choose a look' + icon('arrow')) + button('photo', 'Change photo', 'textlink')
     : startActions()
+}
+function syncPhoto() {
+  syncActions()
   $('#mine').innerHTML =
     (photo ? '<img src="' + photo.url + '" alt="">' : icon('person')) + '<span>My photo</span>'
   $('#photoBar').hidden = !photo
@@ -361,7 +396,7 @@ function selectModel(id) {
   clearPhoto()
   photo = { ...p, url: home + 'images/' + id + '.webp' }
   results.set(p.demo, home + 'images/' + id + '-' + p.demo + '.jpg')
-  current ??= find(p.demo)
+  if (!current || waiting() || pass.used === 2) current = find(p.demo)
   syncPhoto()
   results.has(current.id) ? result() : detail()
 }
@@ -404,7 +439,7 @@ function quickLook(l) {
     <div class="panel">
       ${season(l)}
       <div class="flex"><h2 id="dialogTitle" class="grow">${l.brand}</h2>${heart(l)}</div>
-      <p class="invite-copy">Your turn. See yourself in this look.</p>
+      <p class="invite-copy">${freeLabel()} See yourself in this look.</p>
       ${button('upload', icon('gallery') + 'Try with my photo')}
       <p class="fine guest-note">${accountId ? '' : 'No sign-up needed. '}A full-length photo works best.</p>
       <div class="file-actions">
@@ -417,24 +452,76 @@ function quickLook(l) {
   )
 }
 
+function freeLabel() {
+  return pass.used ? 'Second look unlocked.' : 'First look free.'
+}
+function offer() {
+  if (pass.used === 2) return '<b>Both free looks used.</b> You can still browse, save and share.'
+  if (pass.unlocked) return '<b>Second look unlocked.</b> Pick another outfit to try on free.'
+  return (
+    '<b>Unlock a second look.</b> Share your first look in Stories or by message. Your next try-on is free when a friend opens your link. ' +
+    button('checkPass', 'Check now', 'under')
+  )
+}
+function passChanged() {
+  syncActions()
+  if (!dlg.open || active) return
+  if (current && inside.querySelector('.fitting-detail, .invitation')) detail()
+  for (const el of inside.querySelectorAll('.offer')) el.innerHTML = offer()
+  if (inside.querySelector('.invite-steps') && !waiting()) {
+    $('.invite-steps p').textContent =
+      pass.used === 2
+        ? 'Both looks used. You can still share this outfit.'
+        : 'Second look unlocked! Choose your next outfit.'
+    const check = $('.extras [data-do=checkPass]')
+    if (check) {
+      check.dataset.do = 'browse'
+      check.textContent = 'Choose a look'
+    }
+    $('.link-note').textContent = 'The sticker link opens this outfit without your photo.'
+    notice(pass.used === 2 ? 'Both free looks used.' : 'Your second look is ready.')
+  }
+}
+async function checkPass() {
+  try {
+    await refreshPass()
+    if (waiting()) notice('No visit yet. Have a friend open your invite link.')
+  } catch {
+    notice('Couldn’t check for a visit. Try again.')
+  }
+}
 function detail(error = '') {
   const l = current
+  if (waiting() || pass.used === 2) {
+    show(
+      `<div class="split fitting-detail ready-look">
+      <div class="visual"><img src="${photoURL(l)}" alt="${l.title}"></div>
+      <div class="panel">${season(l)}<div class="flex"><h2 id="dialogTitle" class="grow">${l.brand}</h2>${heart(l)}</div>
+      <div class="offer" role="status">${offer()}</div>
+      ${waiting() ? button('invite', icon('share') + 'Share first look') : button('browse', 'Browse looks' + icon('arrow'))}
+      <div class="file-actions">${models()}${button('sendLook', icon('share') + 'Send this look', '')}</div>
+      <div class="garment"><p>${l.title}</p>${seeLook(l)}</div>
+      </div></div>`,
+      true,
+    )
+    return
+  }
   const focused = instagramVisit || (phone() && location.pathname.startsWith(home + 'look/'))
   if (!photo && focused) return quickLook(l)
   show(
-    `<div class="split${focused ? ' ready-look' : ''}">
+    `<div class="split fitting-detail${focused ? ' ready-look' : ''}">
     <div class="visual"><img src="${photoURL(l)}" alt="${l.title}"></div>
     <div class="panel">
      ${season(l)}<div class="flex"><h2 id="dialogTitle" class="grow">${l.brand}</h2>${heart(l)}</div>
      ${focused ? '' : `<p>${l.title}</p><p class="origin">${l.country} · ${l.collection}${l.line ? ' · ' + l.line : ''}</p>${seeLook(l)}<hr>`}
      ${
        photo
-         ? `<div class="flex chosen"><img src="${photo.url}" alt=""><div class="grow"><b>${photo.name || 'Your photo'}</b><p>Ready to try on</p></div>${button('photo', 'Change', 'under')}</div>
+         ? `<div class="flex chosen"><img src="${photo.url}" alt=""><div class="grow"><b>${photo.name || 'Your photo'}</b><p>${freeLabel()}</p></div>${button('photo', 'Change', 'under')}</div>
       ${error ? '<p class="error" role="alert"></p>' : ''}
       ${button('fit', 'Try on this look' + icon('arrow'))}
-      <p class="fine">Adults only. Trying this look sends your photo to Kie.ai for AI processing. It keeps results for 14 days. ${button('privacy', 'Photo privacy', 'under')}</p>
+      <p class="fine">Free while daily spots last. Adults only. Trying this look sends your photo to Kie.ai for AI processing. It keeps results for 14 days. ${button('privacy', 'Photo privacy', 'under')}</p>
       ${focused ? `<div class="garment"><p>${l.title}</p><p>${l.country} · ${l.collection}${l.line ? ' · ' + l.line : ''}</p>${seeLook(l)}</div>` : ''}`
-         : `<h3>Try this look</h3><p>Use a clear photo of yourself, facing the camera. A full-length shot works best.</p>${upload()}<div class="file-actions">${models()}${button('sendLook', icon('share') + 'Send this look', '')}</div>`
+         : `<h3>${freeLabel()}</h3><p>Use a clear photo of yourself, facing the camera. A full-length shot works best.</p>${upload()}<div class="file-actions">${models()}${button('sendLook', icon('share') + 'Send this look', '')}</div>`
      }
     </div></div>`,
     true,
@@ -444,21 +531,22 @@ function detail(error = '') {
 function result() {
   const url = results.get(current.id)
   const instant = photo.demo === current.id
+  const first = !instant && current.id === pass.look && waiting()
   show(
     `<div class="split final"><div class="visual compare"><img id="comparison" src="${url}" alt="AI preview of ${current.title}">
    <div class="switch"><button data-view="original" aria-pressed="false">Before</button><button data-view="preview" aria-pressed="true">After</button></div></div>
   <div class="panel">${season(current)}<div class="flex"><h2 id="dialogTitle" class="grow">${current.brand}</h2>${heart(current)}</div>
-   <p class="result-label">${instant ? 'Sample fitting with ' + photo.name : 'Your virtual fitting'}</p>
+   ${instant ? '<p class="result-label">Sample fitting with ' + photo.name + '</p>' : '<div class="offer" role="status">' + offer() + '</div>'}
    <div class="networks">
      ${button('instagram', icon('instagram') + 'Share to Instagram', 'primary')}
      ${button('x', icon('x') + 'Share on X', 'primary')}
    </div>
    <div class="file-actions">
     <a href="${url}" download="Prova-${current.id}.jpg">${icon('save')}Download photo</a>
-    <button data-do="copyLink">${icon('link')}Copy look link</button>
+    <button data-do="copyLink"${first ? ' data-invite' : ''}>${icon('link')}${first ? 'Copy invite link' : 'Copy look link'}</button>
    </div>
    ${photo.id ? button('upload', icon('upload') + 'Use my own photo', 'secondary own') : ''}
-   ${button('browse', 'Try another look' + icon('arrow'), 'textlink')}
+   ${button('browse', (pass.used === 2 ? 'Browse collections' : 'Try another look') + icon('arrow'), 'textlink')}
    <button class="reference" data-do="reference"><img src="${photoURL(current)}" alt=""><span>${current.title}<small class="under">See runway look</small></span></button>
    <p class="fine">AI preview. Facial features and garment details can vary. Sizing is approximate.</p>
   </div></div>`,
@@ -468,11 +556,20 @@ function result() {
 
 async function copyLook(caption = false, handoff = false) {
   const story = !!$('.social.story')
-  const url = current ? lookLink(current) : 'https://booga.me/prova/'
-  const text =
-    (caption ? invitation(current, !!photo?.id) + ' ' : '') +
-    url +
-    (story && !handoff ? '?utm_source=instagram' : '')
+  const referral = !handoff && !!inside.querySelector('[data-invite]')
+  const look = referral ? find(pass.look) : current
+  const url = referral
+    ? storyLink(look, pass.code)
+    : story && !handoff
+      ? storyLink(look)
+      : look
+        ? lookLink(look)
+        : 'https://booga.me/prova/'
+  const text = caption
+    ? invitation(look, !!photo?.id && !referral) +
+      (referral ? ' I can earn a free look when you visit. ' : ' ') +
+      url
+    : url
   const turn = transfer
   try {
     await navigator.clipboard.writeText(text)
@@ -486,7 +583,9 @@ async function copyLook(caption = false, handoff = false) {
         ? 'Caption and look link copied.'
         : story
           ? 'Link copied. Paste it into a Story link sticker.'
-          : 'Look link copied. No photos included.',
+          : referral
+            ? 'Invite copied. Your photo stays private.'
+            : 'Look link copied. No photos included.',
     )
   } catch {
     if (!dlg.open || turn !== transfer) return
@@ -510,13 +609,19 @@ async function copyLook(caption = false, handoff = false) {
   }
 }
 
-function shareScreen(platform) {
+function shareScreen(platform, reshare = false) {
   const story = platform === 'instagram',
     name = story ? 'Instagram' : 'X',
-    sample = !!photo.id
-  const look = current,
-    after = results.get(look.id),
-    before = photo.url
+    sample = !!photo?.id
+  const look = reshare ? find(pass.look) : current
+  const cached = results.get(look.id)
+  const runway = reshare && !cached?.startsWith('blob:')
+  const after = runway ? photoURL(look) : cached,
+    before = photo?.url
+  const code =
+    story && (reshare || (waiting() && pass.look === look.id && cached?.startsWith('blob:')))
+      ? pass.code
+      : null
   const saveText = story ? 'Save story image' : 'Save post image'
   show(
     `<div class="split social${story ? ' story' : ''}">
@@ -525,17 +630,25 @@ function shareScreen(platform) {
     <div class="panel">
      <p class="kicker">${story ? 'Instagram story · 9:16' : 'X post · 4:5'}</p>
      <h2 id="dialogTitle">Share on ${name}</h2>
-     <label class="optin"><input type="checkbox" id="original"> Include ${sample ? 'the' : 'my'} before photo</label>
+     ${
+       code
+         ? `<div class="invite-steps" data-invite>
+       ${button('copyLink', icon('link') + 'Copy sticker link', 'secondary')}
+       <p>Paste it into your Story’s <b>Link</b> sticker or send it directly. A friend’s visit unlocks your second look here.</p>
+     </div>`
+         : ''
+     }
+     ${runway ? '<p class="fine">Your fitting was cleared. This card shows the runway outfit only.</p>' : `<label class="optin"><input type="checkbox" id="original"> Include ${sample ? 'the' : 'my'} before photo</label>`}
      <div class="sendbox" aria-live="polite"></div>
      <p id="shareHint" class="fine" role="status">Preparing image…</p>
      <div class="extras">
-       ${button('copyLink', icon('link') + (story ? 'Copy sticker link' : 'Copy look link'), '')}
+       ${code ? button('checkPass', 'Check for a visit', 'under') : button('copyLink', icon('link') + (story ? 'Copy sticker link' : 'Copy look link'), '')}
        ${button('caption', icon('copy') + 'Copy caption', '')}
      </div>
-     <p class="fine link-note">${story ? 'Paste the link into your Story’s Link sticker. Friends open this exact outfit without your photo.' : 'Friends can try this outfit from the link or QR code. Neither includes your photo.'}</p>
+     <p class="fine link-note">${code ? 'Return to this browser for your look. Each friend’s browser can unlock one invite. The link and QR code never include your photo.' : story ? 'Paste the link into your Story’s Link sticker. Friends open this exact outfit without your photo.' : 'Friends can try this outfit from the link or QR code. Neither includes your photo.'}</p>
     </div></div>`,
     true,
-    'result',
+    reshare ? (current ? 'detail' : '') : 'result',
   )
   const preview = $('#export'),
     box = $('.sendbox'),
@@ -614,7 +727,7 @@ function shareScreen(platform) {
     preview.removeAttribute('src')
     hint.textContent = 'Preparing image…'
     try {
-      const file = await socialImage(platform, look, after, check.checked ? before : null)
+      const file = await socialImage(platform, look, after, check?.checked ? before : null, code, runway)
       if (turn !== rev) return
       imageUrl = URL.createObjectURL(file)
       preview.src = imageUrl
@@ -626,8 +739,10 @@ function shareScreen(platform) {
       if (turn !== rev) return
       preview.src = after
       preview.hidden = false
-      check.checked = false
-      check.disabled = true
+      if (check) {
+        check.checked = false
+        check.disabled = true
+      }
       box.innerHTML = `<a class="primary" href="${after}" download="Prova-${look.id}.jpg">${icon('save')}Save try-on</a>`
       hint.textContent =
         'The formatted image couldn’t load. You can save the finished try-on and share it in ' + name + '.'
@@ -638,7 +753,7 @@ function shareScreen(platform) {
       }
     }
   }
-  check.onchange = redraw
+  if (check) check.onchange = redraw
   redraw()
 }
 function reference() {
@@ -662,11 +777,13 @@ async function fit() {
     const blob = photo.blob || (await (await fetch(photo.url, { signal })).blob())
     const start = await fetch(host + '/api/try-on', {
       method: 'POST',
-      headers: { 'Content-Type': blob.type, 'X-Prova-Look': current.id },
+      headers: { ...guestHeaders(), 'Content-Type': blob.type, 'X-Prova-Look': current.id },
+      redirect: 'error',
       body: blob,
       signal,
     })
-    const { message } = await start.json()
+    const { message, pass: allowance } = await start.json()
+    setPass(allowance)
     if (!start.ok) {
       detail(message)
       return
@@ -696,6 +813,10 @@ async function fit() {
         signal.throwIfAborted()
         if (!blob.type.startsWith('image/')) throw Error()
         results.set(current.id, URL.createObjectURL(blob))
+        const allowance = r.headers.get('X-Prova-Pass')
+        if (allowance) setPass(JSON.parse(allowance))
+        else await refreshPass().catch(() => {})
+        signal.throwIfAborted()
         collection()
         result()
         return
@@ -723,7 +844,8 @@ function help() {
  <li><b>Choose a photo</b><p>Use a well-lit, full-length photo of yourself facing the camera. Keep your hands away from your outfit. You can also start with a sample model.</p></li>
  <li><b>Pick a runway look</b><p>Filter looks by country, brand and collection. Tap a look to see the full outfit, then choose “Try on this look”.</p></li>
  <li><b>Compare and share</b><p>Switch between Before and After. Save your result, or share it on Instagram or X. Friends can try the same outfit with the look link. Hearts save looks to your Booga account when signed in or to this device as a guest. Your fittings stay in this tab.</p></li>
- </ol><p class="fine">AI previews can change facial features and garment details. They can’t predict your size. Up to three live fittings per network a day while credits last. Adults only.</p>
+ <li><b>Unlock another look</b><p>Your first AI fitting is free in this browser. Share the invite from your result. For Stories, copy it into Instagram’s Link sticker. Return here after a friend opens the link or scans the QR code in another browser. Each browser can unlock one friend’s bonus. Two free fittings total. The prepared examples cost nothing.</p></li>
+ </ol><p class="fine">AI previews can change facial features and garment details. They can’t predict your size. Up to three live requests per network a day while daily capacity lasts. Adults only.</p>
  <div class="actions">${photo ? button('browse', 'Choose a look') : upload()}${models()}</div>`,
   )
 }
@@ -734,6 +856,7 @@ function privacy() {
  <h3>When you request a try-on</h3><p>Prova sends your photo and the runway outfit to Kie.ai for image generation. Prova holds your photo in memory at a random temporary link during processing, for up to 3½ minutes. The result expires on our server within two minutes of completion.</p>
  <p>Kie.ai retains generated images for 14 days and task logs for two months. Anyone with a valid image link can access it. Canceling a fitting may not stop processing already underway. <a class="under" href="https://docs.kie.ai/" target="_blank" rel="noopener noreferrer">Provider details</a></p>
  <h3>When you share</h3><p>Prova creates the social image on this device. Your original photo is included only if you check the box. The link and QR code point to the public runway outfit. Posting an image makes it visible to the audience you choose.</p>
+ <h3>Free looks and invites</h3><p>Prova keeps a random key in this browser. We store its hash with your first outfit ID, invite code and free look count. When a friend opens your invite, we record their browser key’s hash to prevent duplicate bonuses. This is separate from your Booga account. An invite never gives access to your photos. Clearing storage or switching browsers can lose your bonus.</p>
  <h3>On this device</h3><p>Remove your photo or reload to clear your fittings from the tab. Guest favorites and downloaded files stay on this device. When you sign in, your Booga account stores your display name, public passkey information and saved look IDs. Photos and results never go into your account. Delete the account from the account menu to remove synced favorites. We use daily network counters to limit usage.</p>`,
     current ? 'detail' : '',
   )
@@ -768,6 +891,8 @@ function credits() {
   )
 }
 const actions = {
+  checkPass,
+  invite: () => shareScreen('instagram', true),
   upload: choosePhoto,
   sample: () => {
     const model = current ? people.find((p) => p.demo === current.id) : people[0]
@@ -890,6 +1015,7 @@ try {
   const example = $('#actions [data-do="sample"]')
   if (example) example.disabled = false
   const shared = looks.find((l) => location.pathname.replace(/\/$/, '') === home + 'look/' + l.id)
+  watchPass(host, passChanged)
   if (shared) {
     // Don't fetch a screen of gallery thumbnails behind an incoming look.
     dlg.addEventListener(
@@ -901,6 +1027,7 @@ try {
     )
     current = shared
     detail()
+    recordVisit(host, shared)
   } else collection()
 } catch {
   grid.innerHTML = '<p>Couldn’t load the runway. <a class="under" href="' + home + '">Reload</a></p>'

@@ -2275,5 +2275,58 @@ dialog.full-story::backdrop {
   outline: none;
 }
 
+.offer,
+.invite-steps {
+  margin: 12px 0 4px;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #514942;
+}
+.offer {
+  background: #faf5ef;
+  padding: 12px 15px;
+  border-left: 2px solid var(--red);
+}
+.offer b,
+.offer button {
+  color: var(--red);
+}
+.offer button {
+  font-size: inherit;
+}
+.invite-steps p {
+  margin: 10px 0 0;
+}
+.invite-steps .secondary {
+  width: 100%;
+  color: var(--red);
+  border-color: currentColor;
+}
+.invite-steps .secondary:hover {
+  background: #faf5ef;
+  color: var(--red);
+}
+.invite-steps + .optin {
+  margin-top: 12px;
+}
+@media (max-width: 720px) {
+  .offer,
+  .invite-steps,
+  .social .panel .invite-steps p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .offer {
+    padding: 10px 12px;
+  }
+  .invite-steps {
+    margin: 8px 0 3px;
+  }
+  .story:has(.invite-steps) .social-preview {
+    height: clamp(160px, 30dvh, 410px);
+  }
+}
+
 @media(max-width:520px){.bar .help{display:none}}
 @media(max-width:360px){.bar nav{gap:3px}}

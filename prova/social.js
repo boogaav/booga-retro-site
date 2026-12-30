@@ -1,6 +1,8 @@
 import { shortSeason } from './catalog.js'
 // Shared links always identify a public runway look. Never use a portrait URL or a fitting token.
 export const lookLink = (look) => 'https://booga.me/prova/look/' + look.id + '/'
+export const storyLink = (look, code) =>
+  lookLink(look) + (code ? '?invite=' + code : '?utm_source=instagram')
 export const invitation = (look, sample) =>
   (sample ? 'Would you wear ' : 'I tried on ') +
   look.brand +
@@ -48,14 +50,14 @@ function contain(ctx, img, x, y, w, h) {
 }
 
 // The full JPEG is composed in this tab. Only static fonts and a public outfit QR are fetched.
-export async function socialImage(platform, look, after, before) {
+export async function socialImage(platform, look, after, before, invite, runway = false) {
   const story = platform === 'instagram'
   const [result, original, code] = await Promise.all([
     decode(after),
     before ? decode(before) : null,
     decode(
       new URL(
-        '/qr/' + look.id + '.png',
+        invite ? '/api/qr/' + look.id + '/' + invite : '/qr/' + look.id + '.png',
         location.origin === 'https://booga.me' ? 'https://prova-milano.fly.dev' : location.origin,
       ).href,
     ).catch(() => null),
@@ -134,10 +136,33 @@ export async function socialImage(platform, look, after, before) {
     contain(ctx, result, 56, photoTop, 968, height)
   }
   type(look.brand, '400 78px Bodoni,serif', 54, end + 94, ink, 'left', -3, 747)
-  type('Your turn.', 'italic 46px Bodoni,serif', 55, end + 159, red, 'left', -1)
-  const offset = 55 + ctx.measureText('Your turn.').width + 24
-  type(lookLink(look).slice(8), '500 27px DM,sans-serif', offset, end + 155, ink, 'left', 0, 800 - offset)
-  type('AI TRY-ON', '600 21px DM,sans-serif', 58, end + 207, '#6b625a', 'left', 3)
+  if (invite) {
+    type('Try it free.', 'italic 42px Bodoni,serif', 55, end + 150, red, 'left', -1)
+    type(
+      'I can earn a free look when you visit.',
+      '500 27px DM,sans-serif',
+      266,
+      end + 147,
+      ink,
+      'left',
+      0,
+      526,
+    )
+    type(storyLink(look, invite).slice(8), '500 26px DM,sans-serif', 56, end + 195, ink, 'left', 0, 735)
+  } else {
+    type('Your turn.', 'italic 46px Bodoni,serif', 55, end + 159, red, 'left', -1)
+    const offset = 55 + ctx.measureText('Your turn.').width + 24
+    type(lookLink(look).slice(8), '500 27px DM,sans-serif', offset, end + 155, ink, 'left', 0, 800 - offset)
+  }
+  type(
+    runway ? 'RUNWAY LOOK' : 'AI TRY-ON',
+    '600 21px DM,sans-serif',
+    58,
+    end + (invite ? 234 : 207),
+    '#6b625a',
+    'left',
+    3,
+  )
   if (code) {
     ctx.imageSmoothingEnabled = false
     ctx.drawImage(code, 1080 - 36 - code.width, end + 5)
