@@ -7,17 +7,19 @@ import {
   nativePayload,
   socialImage,
 } from './social.js?v=reports1'
-import { mountActivity, saveInvites } from './activity.js'
+import { mountActivity, saveInvites } from './activity.js?v=shops1'
+import { storeFor } from './stores.js'
 import {
   guestHeaders,
   invited,
   recordVisit,
+  recordStoreClick,
   pass,
   waiting,
   refreshPass,
   setPass,
   watchPass,
-} from './guest.js'
+} from './guest.js?v=shops1'
 import { portrait } from './portrait.js'
 const $ = (s) => document.querySelector(s)
 const all = (s) => Array.from(document.querySelectorAll(s))
@@ -29,6 +31,7 @@ const paths = {
   arrow: '<path d="M3 12h18m-7-7 7 7-7 7"/>',
   back: '<path d="M21 12H3m7 7-7-7 7-7"/>',
   ext: '<path d="M5 19 19 5M5 5h14v14"/>',
+  bag: '<path d="M4.5 7.5h15l1 13h-17z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
   down: '<path d="m5 9 7 7 7-7"/>',
   filter:
     '<path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/>',
@@ -74,12 +77,16 @@ const models = () => button('models', 'Use a model' + icon('arrow'), 'textlink')
 const home = location.pathname.startsWith('/prova/') ? '/prova/' : '/'
 const host = home === '/prova/' ? 'https://prova-milano.fly.dev' : location.origin
 const photoURL = (l) => host + '/runway/' + l.id + '.webp'
+function shop(look) {
+  const { href, heading, description } = storeFor(look)
+  return `<a data-store="${look.id}" class="store-link" href="${href.replaceAll('&', '&amp;')}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+    ${icon('bag')}<span><b>${heading}</b><small>${description}</small></span>${icon('ext')}</a>`
+}
 const seeLook = (l) =>
-  '<a class="under official" target="_blank" rel="noopener noreferrer" href="' +
-  l.source +
-  '">View collection ' +
-  icon('ext') +
-  '</a>'
+  shop(l) +
+  (l.brand === 'Mango'
+    ? ''
+    : `<a class="under official" target="_blank" rel="noopener noreferrer" href="${l.source}">View runway collection ${icon('ext')}</a>`)
 const find = (id) => looks.find((l) => l.id === id)
 const people = [
   { id: 'sofia', name: 'Sofia', demo: 'p23' },
@@ -548,6 +555,7 @@ function result() {
     <a href="${url}" download="Prova-${current.id}.jpg">${icon('save')}Download photo</a>
     <button data-do="copyLink"${code ? ' data-invite="' + code + '"' : ''}>${icon('link')}${code ? 'Copy invite link' : 'Copy look link'}</button>
    </div>
+   ${shop(current)}
    ${code ? button('activity', 'View invite activity' + icon('arrow'), 'activity-button') : ''}
    ${photo.id ? button('upload', icon('upload') + 'Use my own photo', 'secondary own') : ''}
    ${button('browse', (pass.used === 2 ? 'Browse collections' : 'Try another look') + icon('arrow'), 'textlink')}
@@ -872,6 +880,7 @@ function privacy() {
  <h3>When you request a try-on</h3><p>Prova sends your photo and the runway outfit to Kie.ai for image generation. Prova holds your photo in memory at a random temporary link during processing, for up to 3½ minutes. The result expires on our server within two minutes of completion.</p>
  <p>Kie.ai retains generated images for 14 days and task logs for two months. Anyone with a valid image link can access it. Canceling a fitting may not stop processing already underway. <a class="under" href="https://docs.kie.ai/" target="_blank" rel="noopener noreferrer">Provider details</a></p>
  <h3>When you share</h3><p>Prova creates the social image on this device. Your original photo is included only if you check the box. The link and QR code point to the public runway outfit. Posting an image makes it visible to the audience you choose.</p>
+ <h3>Shopping links</h3><p>Store links open a brand’s website. Most lead to a related department. Availability varies. The brand receives Prova campaign tags and the public look ID. We never send your photo, account or invite code to the store. After an invite visit, Prova counts the first store click from that browser for the same outfit within seven days. We don’t see your purchases.</p>
  <h3>Free looks and invites</h3><p>Prova keeps a random key in this browser. We store its hash with your outfit IDs, invite codes and free look count. When you open an invite we use that hash and visit time to count visits, prevent duplicate bonuses and count completed try-ons of the outfit. Switching browsers or clearing storage can lose your bonus.</p>
  <h3>Invite activity</h3><p>When you make your first fitting while signed in or save your invites, your Booga account links to this browser’s invite history. A transfer code lets you save it from another browser. Keep that code private. Creators see daily totals without visitors’ identities or images. They can enable a public report link showing one outfit, its invite code, totals, dates and optional self-reported Story status. Disable the link to stop access. Deleting your account clears your linked reports. Free look limits still apply.</p>
  <h3>On this device</h3><p>Remove your photo or reload to clear your fittings from the tab. Guest favorites and downloaded files stay on this device. When you sign in, your Booga account stores your display name, public passkey information and saved look IDs. Photos and results never go into your account. Delete the account from the account menu to remove synced favorites. We use daily network counters to limit usage.</p>`,
@@ -997,6 +1006,16 @@ const actions = {
     browse()
   },
 }
+// Keep native link navigation independent of the measurement request.
+function onStoreClick(event) {
+  if (!event.isTrusted || event.defaultPrevented) return
+  const id = event.target.closest('a[data-store]')?.dataset.store
+  if (id) recordStoreClick(host, id).catch(() => {})
+}
+document.addEventListener('click', onStoreClick)
+document.addEventListener('auxclick', (event) => {
+  if (event.button === 1) onStoreClick(event)
+})
 document.addEventListener('click', (e) => {
   const el = e.target.closest('button,a[data-do]')
   if (!el) return

@@ -25,8 +25,8 @@
     <meta property="og:image" content="https://prova-milano.fly.dev/runway/{{ page.look }}.webp" />
     <link rel="preload" as="image" href="https://prova-milano.fly.dev/runway/{{ page.look }}.webp" />
     <link rel="preload" as="font" href="/prova/fonts/dm.woff2" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/prova/style.css?v=reports1" />
-    <script type="module" src="/prova/app.js?v=reports1"></script>
+    <link rel="stylesheet" href="/prova/style.css?v=shops1" />
+    <script type="module" src="/prova/app.js?v=shops1"></script>
     <script type="module" src="/prova/hero.js"></script>
   </head>
   <body>
@@ -45,6 +45,8 @@
       </nav>
     </header>
     <main>
+    {% assign shop = site.data.prova_stores[page.look] %}
+    <noscript><a class="store-link" rel="noopener noreferrer" href="{{ shop.href | escape }}">{{ shop.heading | escape }} · {{ shop.description | escape }}</a></noscript>
       <section class="campaign" aria-labelledby="headline">
         <div class="milano" aria-hidden="true">
           <img src="/prova/images/milano.webp" alt="" fetchpriority="low" width="2172" height="724" />

@@ -1,5 +1,5 @@
 // Keep the private allowance token on this origin. Never include it in a
-// shared URL, the Booga account, the generated image, or an analytics event.
+// shared URL, the Booga account, the generated image or a retailer request.
 const key = 'prova-guest-v1'
 function stored() {
   for (const area of ['localStorage', 'sessionStorage']) {
@@ -28,6 +28,18 @@ export function guestHeaders() {
 
 const invite = new URLSearchParams(location.search).get('invite') || ''
 export const invited = /^[A-Za-z0-9_-]{16}$/.test(invite)
+let recording
+export async function recordStoreClick(host, id) {
+  if (!guest && !stored()) return
+  await recording
+  await fetch(host + '/api/store/' + id, {
+    method: 'POST',
+    headers: guestHeaders(),
+    keepalive: true,
+    redirect: 'error',
+    credentials: 'omit',
+  })
+}
 export function recordVisit(host, look) {
   if (!invited || window.top !== window) return
   // A GET (including a link preview) never grants a look. Only record an
@@ -46,7 +58,10 @@ export function recordVisit(host, look) {
       if (response.status >= 500) throw Error()
     }
     // A cold API start or a mobile handoff can drop the first request.
-    record().catch(() => setTimeout(() => record().catch(() => {}), 2500))
+    recording = record().catch(async () => {
+      await new Promise((done) => setTimeout(done, 2500))
+      await record().catch(() => {})
+    })
   }
   document.addEventListener('visibilitychange', visit)
   document.addEventListener('prerenderingchange', visit)

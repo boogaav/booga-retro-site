@@ -1,4 +1,4 @@
-import { guestHeaders, pass, refreshPass } from './guest.js'
+import { guestHeaders, pass, refreshPass } from './guest.js?v=shops1'
 import { storyLink } from './social.js?v=reports1'
 
 // A transfer code gives access to the invite history, never a fitting, a
@@ -47,12 +47,13 @@ function summary(data, item, publicView) {
       <div><b>${number(item.visitors)}</b>Unique browsers</div>
       <div><b>${number(item.fittings)}</b>Try-ons</div>
     </div>
-    <p class="conversion">Try-on rate <b>${rate}</b></p>
+    <p class="conversion"><span>Try-on rate <b>${rate}</b></span><span>Store clicks <b>${number(item.clicks ?? 0)}</b></span></p>
     <div class="statement">${item.reported ? 'Story posting reported by the creator<br>' + utc(item.reported) : 'No Story post reported.'}
       ${publicView ? '' : item.reported ? control('undo', 'Undo') : control('posted', 'I posted a Story')}
     </div>
     <p class="definition">All invite sources combined. Prova measures visits to the outfit page. Instagram posting, impressions and individual people are unverified.</p>
     <details class="method"><summary>How counting works</summary>
+      <p>Store clicks count browsers that followed an official brand link for this outfit within seven days of their latest matching invite. We count each browser once per invite. A click does not confirm a store visit or purchase.</p>
       <p>Visits begin when the page opens in a visible tab. Reopens within 30 minutes of activity count as one visit. Prova skips the original browser and known preview bots.</p>
       <p>Unique browsers use a random storage key. One person may have several. A try-on counts once per visiting browser when it collects a new AI result for this outfit, started within seven days of the most recent matching invitation. Samples are excluded. The rate divides these try-ons by unique browsers.</p>
       <p>Marking a Story as posted is optional. It records the time of the creator’s statement. Counts include activity before that statement, including links shared by message and QR scans.</p>
@@ -60,8 +61,8 @@ function summary(data, item, publicView) {
     <div class="report-heading"><h3>Daily activity</h3>${control('list', 'Refresh')}</div>
     ${
       item.days.length
-        ? `<table><thead><tr><th>Date · UTC</th><th>Visits</th><th>New browsers</th><th>Try-ons</th></tr></thead><tbody>
-      ${item.days.map((d) => '<tr><td>' + d.day + '</td><td>' + number(d.visits) + '</td><td>' + number(d.visitors) + '</td><td>' + number(d.fittings) + '</td></tr>').join('')}
+        ? `<table><thead><tr><th>Date · UTC</th><th>Visits</th><th>New browsers</th><th>Try-ons</th><th>Store clicks</th></tr></thead><tbody>
+      ${item.days.map((d) => '<tr><td>' + d.day + '</td><td>' + number(d.visits) + '</td><td>' + number(d.visitors) + '</td><td>' + number(d.fittings) + '</td><td>' + number(d.clicks ?? 0) + '</td></tr>').join('')}
     </tbody></table><p class="definition">Latest 30 active days. Totals cover all measured days.</p>`
         : '<p class="empty-report">No visits recorded yet.</p>'
     }
