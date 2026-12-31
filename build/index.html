@@ -34,10 +34,40 @@ em{color:#477459}
 .course-photo figcaption{position:absolute;left:6%;bottom:7%;padding:7px 16px;font:italic 21px Georgia;background:#ffea99;transform:rotate(-4deg);box-shadow:0 2px 5px #15261a22;border-radius:4px}
 .eyebrow{font:600 13px/1.45 Arial;color:var(--green);letter-spacing:.1em;text-transform:uppercase}
 .summary{max-width:31em;color:var(--muted);text-wrap:pretty}
-.bio{display:grid;grid-template-columns:1fr 1.4fr;align-items:start;gap:7%}
-.bio h2{margin-top:14px}
-.bio p+p{margin-top:16px}
-.bio a{color:var(--green)}
+.journey{padding-top:58px}
+.journey h2{font-size:clamp(40px,4.5vw,64px);margin:16px 0 22px}
+.journey .intro{max-width:61ch;text-wrap:pretty;color:var(--muted);font-size:18px}
+.climb{position:relative;margin:0 0 32px;isolation:isolate}
+.climb svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.climb ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);height:380px}
+.climb li{position:relative;padding:calc(270px - var(--step)*35px) 5px 0;text-align:center;font-size:15px;line-height:1.25}
+.climb li:before{content:"";position:absolute;top:calc(240px - var(--step)*35px);left:50%;transform:translate(-50%,-50%);width:12px;height:12px;background:var(--green);border:5px solid var(--paper);border-radius:50%;box-shadow:0 0 0 1px #73937f}
+.climb li:last-child:before{display:none}
+.climb img{display:block;position:absolute;left:50%;top:calc(240px - var(--step)*35px);transform:translate(-50%,-50%);width:40px;height:40px;padding:6px;background:white;border-radius:50%;box-shadow:0 1px 8px #1831221a}
+.climb li:last-child img{padding:0;width:56px;height:56px;outline:4px solid #ffdc76}
+.climb li:last-child{padding-top:78px}
+.climb .now{display:block;color:#365c46;font-weight:bold;font-size:13px;margin-bottom:6px}
+.climb b{display:block;font:normal clamp(18px,1.65vw,23px)/1.14 Georgia;letter-spacing:-.035em;margin-bottom:5px}
+.climb small{display:block;font-size:14px;color:#40564a;max-width:17ch;margin:auto}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.lessons article{border-top:1px solid var(--line);padding-top:22px}
+.lessons p{color:var(--muted);text-wrap:pretty;font-size:16px}
+.lessons a{color:var(--green)}
+.join h2{max-width:20ch;font-size:clamp(38px,4vw,58px)}
+.join p{max-width:50ch}
+@media(max-width:1050px){
+.climb{margin-top:34px}
+.climb svg{top:auto;bottom:0;height:38%;opacity:.54}.climb svg path:last-child{display:none}
+.climb ol{display:block;height:auto;position:relative}
+.climb li,.climb li:last-child{padding:0 0 28px 66px;text-align:left}
+.climb li:not(:last-child):after{content:"";position:absolute;top:20px;bottom:-20px;left:24px;border-left:2px dashed #93ac98;z-index:-1}
+.climb li:before,.climb img{left:25px;top:20px}
+.climb li:last-child img{width:44px;height:44px}
+.climb b{font-size:23px}
+.climb small{font-size:16px;max-width:none;margin:0}
+.climb .now{margin-bottom:3px}
+.lessons{grid-template-columns:1fr;gap:22px}
+}
 .steps p{font-size:16px;color:var(--muted);margin:12px auto 0;max-width:34ch;text-align:center;text-wrap:pretty}
 .join{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
 .join .actions{margin:0}
@@ -76,7 +106,7 @@ footer{border-top:1px solid var(--line);border-bottom:0;height:75px}
 
 [hidden]{display:none!important}
 @media(max-width:850px){
-body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-size:clamp(56px,14vw,82px);margin:22px 0}.lead{font-size:25px}.course-photo,main .eyebrow{display:none}.person{display:flex}.bio{display:block}.bio h2{margin-bottom:22px}.summary{font-size:16px}.steps p{text-align:left;max-width:none}.steps h3{text-align:left}.steps svg{max-height:250px}.steps{display:block}.steps article+article{margin-top:25px}h2{font-size:34px}section{padding:30px 0}footer{font-size:13px}}
+body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-size:clamp(56px,14vw,82px);margin:22px 0}.lead{font-size:25px}.course-photo,main .eyebrow{display:none}.person{display:flex}.summary{font-size:16px}.steps p{text-align:left;max-width:none}.steps h3{text-align:left}.steps svg{max-height:250px}.steps{display:block}.steps article+article{margin-top:25px}h2{font-size:34px}section{padding:30px 0}footer{font-size:13px}}
 @media(max-width:390px){.logo{font-size:24px}footer{flex-wrap:wrap;gap:6px}.actions .pill{min-width:0}.eyebrow{font-size:11px}dialog{padding:18px}}
 </style>
 <script defer src="/metrics.js" data-page="Build"></script>
@@ -87,23 +117,23 @@ body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-s
 <nav><a class="logo" href="/" data-metric="Booga">Booga</a><booga-account compact></booga-account><a href="/#work" data-metric="View my work">View my work ↗</a></nav>
 <main>
 <div>
-<div class="person"><img src="/portrait.webp" alt=""><div>Monthly group course<span>Booga · 10 years in tech</span></div></div>
+<div class="person"><img src="/portrait.webp" alt=""><div>Monthly group course<span>Booga · 14 years in tech</span></div></div>
 <p class="eyebrow">Monthly group course &nbsp; / &nbsp; Live online</p>
 <h1>Build With<br><em>Booga</em></h1>
-<p class="lead">Build an app. Launch it worldwide.</p>
-<p class="summary">Bring one idea. In weekly live sessions, we’ll build a working app, test it with the group and find your first users in another country.</p>
+<p class="lead">Turn your idea into a product the world can use.</p>
+<p class="summary">Bring the idea you keep coming back to. In weekly live sessions, I’ll help you decide what to build first, turn it into a working app and launch it in a new market.</p>
 <div class="actions" id="apply">
-<button class="pill" id="write" aria-haspopup="dialog">DM to join <span aria-hidden="true">↗</span></button>
+<button class="pill" id="write" aria-haspopup="dialog">DM to join the group <span aria-hidden="true">↗</span></button>
 <button class="mic" id="voice" aria-label="Record a course inquiry for transcription" aria-haspopup="dialog" title="Record a course inquiry for transcription"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/></svg></button>
 </div>
 </div>
-<figure class="course-photo"><img src="/portrait.webp" alt="Booga, your instructor"><figcaption>10 years in tech</figcaption></figure>
+<figure class="course-photo"><img src="/portrait.webp" alt="Booga, your instructor"><figcaption>14 years in tech</figcaption></figure>
 </main>
 <dialog id="composer" aria-labelledby="title">
 <header><h2 id="title">Join the group</h2><button id="closeDM" aria-label="Close">×</button></header>
 <form method="dialog" id="draft">
 <label for="message">Your message</label>
-<textarea id="message" maxlength="1000" required rows="4" placeholder="What do you want to build? An idea is enough."></textarea>
+<textarea id="message" maxlength="1000" required rows="4" placeholder="What’s your idea? Where are you stuck?"></textarea>
 <div class="actions"><button id="record" type="button" aria-pressed="false">Record</button><p>OpenAI transcribes up to 30 seconds. Edit the text before sending.</p></div>
 <p id="status" role="status"></p>
 <label for="email">Your reply email</label>
@@ -166,13 +196,35 @@ body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-s
 </article>
 </div>
 </section>
-<section class="bio">
-<div><p class="eyebrow">Your instructor</p><h2>Hi, I’m <em>Booga.</em></h2></div>
-<div><p>I’ve spent ten years in tech. For four of them, I led ecosystem and business development at <a href="https://zerion.io/">Zerion</a>, working with wallet and app teams from the first conversation through launch.</p>
-<p>I also built <a href="https://x.com/colonyfun">Colony</a>, a survival game on World. In this course I’ll show you how I chose where to launch it and how to make that choice for your own app.</p></div>
+<section class="journey" aria-labelledby="journey-title">
+<p class="eyebrow">Your instructor &nbsp; / &nbsp; In tech since 2012</p>
+<h2 id="journey-title">From marketing manager<br><em>to CEO.</em></h2>
+<p class="intro">I’m Booga. My first job in tech was getting people to notice a product. Then I became a Scrum Master, moved into product, built partnerships, raised money and eventually ran a company. Today, I use those 14 years of experience to help you decide what your app needs next.</p>
+<div class="climb">
+<svg viewBox="0 0 1120 380" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#659373" stop-opacity=".26"/><stop offset="1" stop-color="#659373" stop-opacity=".02"/></linearGradient></defs>
+<path d="M0 268L120 181 182 208 282 114 356 166 516 61 620 131 729 45 793 72 900 18 1023 94 1120 65V380H0Z" fill="#99b694" opacity=".09"/>
+<path d="M0 273L80 240 155 244 240 205 310 213 400 170 466 180 560 135 612 152 720 100 808 123 880 65 933 88 1040 30 1120 93V380H0Z" fill="url(#mist)"/>
+<path d="M80 240C151 212 177 246 240 205S344 149 400 170 505 164 560 135 647 76 720 100 810 104 880 65 967 87 1040 30" stroke="#416c50" stroke-width="2" stroke-dasharray="5 6" fill="none" stroke-linecap="round"/>
+</svg>
+<ol>
+<li style="--step:0"><span class="now">2012</span><b>Marketing Manager</b><small>First role in tech</small></li>
+<li style="--step:1"><span class="now">2016–17</span><b>Scrum &amp; product</b><small>Scrum Master at Cyber Identity Card</small></li>
+<li style="--step:2"><span class="now">2017–19</span><b>Business development</b><small>Partnerships and fundraising</small></li>
+<li style="--step:3"><span class="now">2019–21</span><b>Incognito Chain</b><small>CEO</small></li>
+<li style="--step:4"><img src="/img/unblock/zerion.webp" alt=""><span class="now">2021–25</span><b>Zerion</b><small>Head of Ecosystem &amp; Business Development</small></li>
+<li style="--step:5"><img src="/img/world-mark.png" alt=""><span class="now">2026</span><b>World</b><small>APAC Ecosystem Lead</small></li>
+<li style="--step:6"><img src="/portrait.webp" alt=""><span class="now">Today</span><b>Build With Booga</b><small>Your instructor</small></li>
+</ol>
+</div>
+<div class="lessons">
+<article><h3>What should you cut?</h3><p>As CEO of Incognito Chain, I tied funding to what teams shipped. We’ll pick one thing a first-time user should be able to do, then cut the features that get in the way.</p></article>
+<article><h3>Who can open a door?</h3><p>At <a href="https://zerion.io/">Zerion</a>, I helped bring wallet and app teams together for <a href="https://zerion.io/blog/unblock-crypto-connect-all-dapps-to-all-wallets/">Unblock Crypto</a>. We’ll find a partner who already reaches your users and write the first message.</p></article>
+<article><h3>Where should you launch?</h3><p>I mapped opportunities in Japan and Korea for <a href="https://world.org/">World</a>. I also built <a href="https://x.com/colonyfun">Colony</a>, a game on World. We’ll choose one market for your app and test whether people come back.</p></article>
+</div>
 </section>
-<section class="join"><div><h2>What do you want to build?</h2><p>Send me your idea and ask about the next group.</p></div>
-<div class="actions"><button class="pill" id="join" aria-haspopup="dialog">DM to join <span aria-hidden="true">↗</span></button></div>
+<section class="join"><div><h2>Let’s take your idea <em>into the world.</em></h2><p>Come with a rough idea. Leave with a working app, a clear audience and a launch plan for your first market.</p></div>
+<div class="actions"><button class="pill" id="join" aria-haspopup="dialog">DM to join the group <span aria-hidden="true">↗</span></button></div>
 </section>
 <footer><a href="/" data-metric="← Back to Booga">← Back to Booga</a><a href="mailto:boogaav@gmail.com" data-metric="Email">boogaav@gmail.com</a></footer>
 <script>
