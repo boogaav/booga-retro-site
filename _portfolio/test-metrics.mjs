@@ -9,7 +9,7 @@ function load(gpc=false){
  const form={addEventListener(k,fn){hooks[k]=fn}}
  const document={currentScript:{dataset:{page:'Build'}},body:el(),createElement:el,querySelector:s=>s.includes('form')?form:null,documentElement:{scrollHeight:1800},...form}
  const window={};window.top=window
- runInNewContext(code,{document,window,crypto:{randomUUID},navigator:{globalPrivacyControl:gpc},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},addEventListener:form.addEventListener,innerHeight:800,scrollY:0,fetch:async(url,opts)=>events.push(JSON.parse(opts.body))})
+ runInNewContext(code,{location:{hash:'',origin:'http://localhost'},document,window,crypto:{randomUUID},navigator:{globalPrivacyControl:gpc},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},addEventListener:form.addEventListener,innerHeight:800,scrollY:0,fetch:async(url,opts)=>events.push(JSON.parse(opts.body))})
  return window
 }
 load();assert.equal(events.length,0);choices.Decline();load();assert.equal(events.length,0)

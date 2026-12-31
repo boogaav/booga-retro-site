@@ -1,5 +1,7 @@
 # Category, project, contribution, published destination, original site artwork
 projects = [
+('Products & Tools', 'Prova', 'Try on designer looks from Italy, Spain and France with your own photo.', '/prova/', 'prova/images/cover.jpg'),
+('Products & Tools', 'Spark', 'An app for smart glasses that notices a detail and gives you a question to ask. Join the waitlist.', '/spark/', 'screens/spark'),
 ('Products & Tools', 'OurSong', 'Turn a shared memory and someone’s favorite style of music into a song just for them.', 'oursong.world', 'screens/oursong'),
 ('Film & shows', 'Pawn Star', 'A chess match staged as a face-off between two characters.', 'youtu.be/cRQ3-iEyuUA?si=zPOPixYLGJKxzQHa', 'media/pawn-star'),
 ('Film & shows', 'Crypto Millionaire', 'I developed a live crypto quiz show and made trailers for the show and the Lumara Film Festival.', 'www.cryptomillionaire.show', 'media/crypto-millionaire'),
@@ -20,15 +22,15 @@ projects = [
 ('Products & Tools', 'Zuzone', 'Explore pop-up cities and permanent hubs on a globe and add upcoming stays to your calendar.', 'zuzone.org/', 'screens/zuzone'),
 ('Products & Tools', 'Third Wheel', 'An AI companion for couples that joins their shared Telegram chat.', 'thirdwheel.tech', 'screens/third-wheel'),
 ('Products & Tools', 'Colony', 'An onchain survival game on World with a cash prize.', 'x.com/colonyfun', 'screens/colony'),
-('Writing & maps', 'The War Atlas', 'I mapped 2,711 wars so readers could explore recorded conflict by place.', 'wars.booga.me', 'peek/war-atlas'),
-('Writing & maps', 'Jackie Chain Adventure', 'Six illustrated episodes about Jackie’s adventures in crypto.', 'jackiechain.world', 'covers/jca'),
+('Products & Tools', 'The War Atlas', 'I mapped 2,711 wars so readers could explore recorded conflict by place.', 'wars.booga.me', 'peek/war-atlas'),
+('Writing', 'Jackie Chain Adventure', 'Six illustrated episodes about Jackie’s adventures in crypto.', 'jackiechain.world', 'covers/jca'),
 ('Products & Tools', 'Handshake', 'A tool for making agreements between people and AI agents.', 'handshake.monster', 'screens/handshake'),
-('Writing & maps', 'Passport Power Map', 'I made visa rules visible. Pick a passport and the map changes to show where you can travel and what you need.', 'passport.booga.me', 'screens/passport'),
+('Products & Tools', 'Passport Power Map', 'I made visa rules visible. Pick a passport and the map changes to show where you can travel and what you need.', 'passport.booga.me', 'screens/passport'),
 ('Products & Tools', 'Stockenize', 'Explore tokenized stocks, gold and property on a globe by country of origin.', 'stockenize.world', 'screens/stokenize'),
-('Writing & maps', 'Flying Villages', 'Can a community move from place to place and keep its institutions intact?', 'fv.booga.me', 'peek/flying-villages'),
+('Writing', 'Flying Villages', 'Can a community move from place to place and keep its institutions intact?', 'fv.booga.me', 'peek/flying-villages'),
 ('Products & Tools', 'Reading Room', 'Read any Wikipedia article as a book, one page at a time.', 'readingroom.booga.me', 'screens/reading-room'),
-('Writing & maps', 'Road to Renaissance', 'I publish the manuscript online as I write.', 'boogaav.github.io/road-to-renaissance/', 'peek/renaissance'),
-('Writing & maps', 'Come With Me', 'Turn a public Google Maps list into a map you can filter.', 'comewithme.booga.me', 'screens/comewithme'),
+('Writing', 'Road to Renaissance', 'I publish the manuscript online as I write.', 'boogaav.github.io/road-to-renaissance/', 'peek/renaissance'),
+('Products & Tools', 'Come With Me', 'Turn a public Google Maps list into a map you can filter.', 'comewithme.booga.me', 'screens/comewithme'),
 ]
 
 # Role and dates, organization, contribution, public link

@@ -18,7 +18,7 @@ room = {'pretend':'pretend','berlin':'berlin_v','champion':'champion','dnipro5':
 captions = {'pawn-star':'Promo','crypto-millionaire':'Trailer','colony-film':'Game trailer',
             'chainstalkerz':'Season 2 intro','vibe':'Show trailer','man-of-crypto':'Trailer'}
 
-categories = ['Selected works','Products & Tools','Career & qualifications','Film & shows','Writing & maps']
+categories = ['Selected works','Products & Tools','Career & qualifications','Film & shows','Writing']
 def filter_button(category):
     pressed = str(category == 'Selected works').lower()
     hint = ' aria-describedby="product-hint"' if category == 'Products & Tools' else ''
@@ -34,6 +34,8 @@ for cat,title,copy,url,img in projects:
     assert cat in categories
     tag = 'a' if url else 'article'
     href = f' href="https://{escape(url)}"' if url else ''
+    if url.startswith('/'):
+        href = f' href="{escape(url)}"'
     preview = {'covers/moc':'man-of-crypto','covers/chainstalkerz':'chainstalkerz','covers/jca':'jackie'}.get(img)
     if img.startswith(('media/','films/')):
         preview = img.split('/')[1]
@@ -46,6 +48,8 @@ for cat,title,copy,url,img in projects:
     cover = ''
     if img:
         src = f'img/films/hd/{img.split("/")[-1]}.jpg' if img.startswith('films/') else f'img/{img}.webp'
+        if img.endswith('.jpg'):
+            src = img
         if img.startswith('media/'):
             src = img+'.jpg'
         assert (root/src).is_file()
@@ -58,7 +62,7 @@ for cat,title,copy,url,img in projects:
         if preview=='chainstalkerz':
             src='media/chainstalkerz.jpg'
         tiles.append(f'<a data-preview="{preview}" data-caption="{caption}" aria-haspopup="dialog" href="{escape(target)}"><span class="still"><img loading="lazy" src="/{src}" alt=""></span><b>{escape(short)}</b></a>')
-    markup = f'<{tag}{href} class="{"card" if img else "entry"}" data-type="{escape(cat)}">{cover}<span class="kind">{escape("Map" if cat=="Writing & maps" else cat)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>'
+    markup = f'<{tag}{href} class="{"card" if img else "entry"}" data-type="{escape(cat)}">{cover}<span class="kind">{escape(cat)}</span><h3>{escape(title)}</h3><p>{escape(copy)}</p></{tag}>'
     (cards if img else entries).append(markup)
 roles = []
 for role,title,copy,url in career:

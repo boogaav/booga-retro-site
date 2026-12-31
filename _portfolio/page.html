@@ -235,10 +235,13 @@ BOOK_CSS
 @media(max-width:740px){.batches{grid-template-columns:1fr;gap:8px}.batches li{gap:14px;padding:10px 14px}.batches b{font-size:19px}}
 
 </style>
+<script defer src="/metrics.js" data-page="Home"></script>
+<style>booga-account{margin-left:auto;margin-right:clamp(8px,1.6vw,24px)}@media(max-width:395px){nav .brand span{display:none}}</style>
+<script defer src="/account.js"></script>
 </head>
 <body>
 <div class="wrap">
-<nav aria-label="Main"><a class="brand" href="#work">Booga<span>Portfolio</span></a>QUOTE</nav>
+<nav aria-label="Main"><a class="brand" href="#work">Booga<span>Portfolio</span></a><booga-account compact></booga-account>QUOTE</nav>
 <main>
 <section class="hero">
 <div>
@@ -263,7 +266,7 @@ BOOK_CSS
 <div class="filters" role="group" aria-label="Filter work">FILTERS</div>
 <section id="selected" aria-label="Selected works">HIGHLIGHTS</section>
 <div class="row" id="catalog-heading" hidden><h2><span id="category-name"></span><sup id="total" aria-live="polite"></sup></h2></div>
-<div id="writing" hidden><div class="shelf">BOOKS</div><div class="row"><h2>Maps</h2></div></div>
+<div id="writing" hidden><div class="shelf">BOOKS</div></div>
 <div class="grid" hidden>CARDS</div><div class="list" hidden>ENTRIES</div>
 <section id="career" hidden><h2>Career &amp; qualifications</h2>
 <p>MSc in Physics · YC Startup School · Binance X Fellow</p>
@@ -293,17 +296,17 @@ for(const btn of filters)btn.onclick=()=>{
   item.hidden=item.dataset.type!==category
   if(!item.hidden)count++
  }
- document.querySelector('#catalog-heading').hidden=!count
- const writing=category==='Writing & maps'
+ const writing=category==='Writing'
+ document.querySelector('#catalog-heading').hidden=!count&&!writing
  document.querySelector('#writing').hidden=!writing
- document.querySelector('#category-name').textContent=writing?'Writing':category
+ document.querySelector('#category-name').textContent=category
  document.querySelector('#total').textContent=writing?document.querySelectorAll('.volume').length:count
  for(const group of document.querySelectorAll('#work .grid,#work .list')){
   group.hidden=!group.querySelector('[data-type]:not([hidden])')
  }
 }
 if(location.hash==='#writing'){
- Array.from(filters).find(b=>b.textContent==='Writing & maps').onclick()
+ Array.from(filters).find(b=>b.textContent==='Writing').onclick()
  document.querySelector('#work').scrollIntoView()
 }
 const films=document.querySelectorAll('.reel a')
