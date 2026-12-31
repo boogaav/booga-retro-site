@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://booga.me/build/">
 <meta property="og:title" content="Build With Booga">
 <meta property="og:description" content="Join Booga’s monthly group course. Build an app in weekly live sessions, test it with other builders and launch it in a new market.">
-<meta property="og:image" content="https://booga.me/portrait.webp">
+<meta property="og:image" content="https://booga.me/build/booga.jpg">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#182d25;--green:#214d3f;--paper:#faf9f5;--line:#cdd4c9;--muted:#47594f}
@@ -30,7 +30,7 @@ em{color:#477459}
 .lead{font:normal clamp(24px,2.3vw,32px)/1.2 Georgia;letter-spacing:-.035em;margin-bottom:15px;text-wrap:pretty}
 
 .course-photo{margin:0;position:relative}
-.course-photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;background:#e4ebda}
+.course-photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;background:#e4ebda}
 .course-photo figcaption{position:absolute;left:6%;bottom:7%;padding:7px 16px;font:italic 21px Georgia;background:#ffea99;transform:rotate(-4deg);box-shadow:0 2px 5px #15261a22;border-radius:4px}
 .eyebrow{font:600 13px/1.45 Arial;color:var(--green);letter-spacing:.1em;text-transform:uppercase}
 .summary{max-width:31em;color:var(--muted);text-wrap:pretty}
@@ -49,10 +49,16 @@ em{color:#477459}
 .climb .now{display:block;color:#365c46;font-weight:bold;font-size:13px;margin-bottom:6px}
 .climb b{display:block;font:normal clamp(18px,1.65vw,23px)/1.14 Georgia;letter-spacing:-.035em;margin-bottom:5px}
 .climb small{display:block;font-size:14px;color:#40564a;max-width:17ch;margin:auto}
-.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
-.lessons article{border-top:1px solid var(--line);padding-top:22px}
-.lessons p{color:var(--muted);text-wrap:pretty;font-size:16px}
-.lessons a{color:var(--green)}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:52px 0 42px}
+.results article{border-top:1px solid var(--line);padding-top:22px}
+.results h3{font:600 14px/1.4 Arial;letter-spacing:0;color:var(--green)}
+.results strong{display:block;font:normal clamp(50px,5vw,74px)/1.06 Georgia;letter-spacing:-.065em;margin:14px 0 4px}
+.results .unit{font-size:16px;line-height:1.35;font-weight:600;display:block;min-height:2.7em;max-width:30ch}
+.results p,.turn p{color:var(--muted);text-wrap:pretty;font-size:16px;margin-top:14px}
+.results a,.turn a{color:var(--green)}
+.turn{display:grid;grid-template-columns:1fr 1.4fr;gap:6%;align-items:center;background:#e8ede1;padding:clamp(24px,4vw,52px);border-radius:22px}
+.turn h3{font-size:clamp(30px,3vw,44px);margin:0}
+.turn p:first-child{margin:0}
 .join h2{max-width:20ch;font-size:clamp(38px,4vw,58px)}
 .join p{max-width:50ch}
 @media(max-width:1050px){
@@ -66,7 +72,7 @@ em{color:#477459}
 .climb b{font-size:23px}
 .climb small{font-size:16px;max-width:none;margin:0}
 .climb .now{margin-bottom:3px}
-.lessons{grid-template-columns:1fr;gap:22px}
+.results{gap:20px}
 }
 .steps p{font-size:16px;color:var(--muted);margin:12px auto 0;max-width:34ch;text-align:center;text-wrap:pretty}
 .join{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
@@ -106,6 +112,11 @@ footer{border-top:1px solid var(--line);border-bottom:0;height:75px}
 
 [hidden]{display:none!important}
 @media(max-width:850px){
+.results,.turn{grid-template-columns:1fr;gap:24px}
+.results{margin:24px 0 34px}
+.results .unit{min-height:0;max-width:none}
+.results strong{margin:10px 0 2px}
+.results p{margin-top:10px}
 body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-size:clamp(56px,14vw,82px);margin:22px 0}.lead{font-size:25px}.course-photo,main .eyebrow{display:none}.person{display:flex}.summary{font-size:16px}.steps p{text-align:left;max-width:none}.steps h3{text-align:left}.steps svg{max-height:250px}.steps{display:block}.steps article+article{margin-top:25px}h2{font-size:34px}section{padding:30px 0}footer{font-size:13px}}
 @media(max-width:390px){.logo{font-size:24px}footer{flex-wrap:wrap;gap:6px}.actions .pill{min-width:0}.eyebrow{font-size:11px}dialog{padding:18px}}
 </style>
@@ -127,7 +138,7 @@ body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-s
 <button class="mic" id="voice" aria-label="Record a course inquiry for transcription" aria-haspopup="dialog" title="Record a course inquiry for transcription"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M9 22h6"/></svg></button>
 </div>
 </div>
-<figure class="course-photo"><img src="/portrait.webp" alt="Booga, your instructor"><figcaption>14 years in tech</figcaption></figure>
+<figure class="course-photo"><img src="/build/booga.jpg" width="1254" height="1254" fetchpriority="high" alt="Booga, your instructor"><figcaption>14 years in tech</figcaption></figure>
 </main>
 <dialog id="composer" aria-labelledby="title">
 <header><h2 id="title">Join the group</h2><button id="closeDM" aria-label="Close">×</button></header>
@@ -198,8 +209,8 @@ body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-s
 </section>
 <section class="journey" aria-labelledby="journey-title">
 <p class="eyebrow">Your instructor &nbsp; / &nbsp; In tech since 2012</p>
-<h2 id="journey-title">From marketing manager<br><em>to CEO.</em></h2>
-<p class="intro">I’m Booga. My first job in tech was getting people to notice a product. Then I became a Scrum Master, moved into product, built partnerships, raised money and eventually ran a company. Today, I use those 14 years of experience to help you decide what your app needs next.</p>
+<h2 id="journey-title">From marketing manager<br><em>to CEO and founder.</em></h2>
+<p class="intro">I’m Booga. I started in marketing in 2012, became a Scrum Master and moved into product. Over the next decade, I helped founders raise capital, led a company in Vietnam and built partnerships that brought apps to new markets.</p>
 <div class="climb">
 <svg viewBox="0 0 1120 380" preserveAspectRatio="none" aria-hidden="true">
 <defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#659373" stop-opacity=".26"/><stop offset="1" stop-color="#659373" stop-opacity=".02"/></linearGradient></defs>
@@ -210,17 +221,34 @@ body{max-width:610px}nav{height:68px}main{display:block;padding:28px 0}h1{font-s
 <ol>
 <li style="--step:0"><span class="now">2012</span><b>Marketing Manager</b><small>First role in tech</small></li>
 <li style="--step:1"><span class="now">2016–17</span><b>Scrum &amp; product</b><small>Scrum Master at Cyber Identity Card</small></li>
-<li style="--step:2"><span class="now">2017–19</span><b>Business development</b><small>Partnerships and fundraising</small></li>
+<li style="--step:2"><span class="now">2017–18</span><b>Cryptonomos</b><small>Business development &amp; fundraising</small></li>
 <li style="--step:3"><span class="now">2019–21</span><b>Incognito Chain</b><small>CEO</small></li>
 <li style="--step:4"><img src="/img/unblock/zerion.webp" alt=""><span class="now">2021–25</span><b>Zerion</b><small>Head of Ecosystem &amp; Business Development</small></li>
 <li style="--step:5"><img src="/img/world-mark.png" alt=""><span class="now">2026</span><b>World</b><small>APAC Ecosystem Lead</small></li>
 <li style="--step:6"><img src="/portrait.webp" alt=""><span class="now">Today</span><b>Build With Booga</b><small>Your instructor</small></li>
 </ol>
 </div>
-<div class="lessons">
-<article><h3>What should you cut?</h3><p>As CEO of Incognito Chain, I tied funding to what teams shipped. We’ll pick one thing a first-time user should be able to do, then cut the features that get in the way.</p></article>
-<article><h3>Who can open a door?</h3><p>At <a href="https://zerion.io/">Zerion</a>, I helped bring wallet and app teams together for <a href="https://zerion.io/blog/unblock-crypto-connect-all-dapps-to-all-wallets/">Unblock Crypto</a>. We’ll find a partner who already reaches your users and write the first message.</p></article>
-<article><h3>Where should you launch?</h3><p>I mapped opportunities in Japan and Korea for <a href="https://world.org/">World</a>. I also built <a href="https://x.com/colonyfun">Colony</a>, a game on World. We’ll choose one market for your app and test whether people come back.</p></article>
+<div class="results">
+<article>
+<h3>Cryptonomos · 2017–18</h3>
+<strong>~$56M</strong><span class="unit">raised by companies I worked with</span>
+<p>I helped founders raise capital from investors across multiple countries, including venture capital firms. We’ll work on your pitch, starting with who needs your product enough to pay for it.</p>
+</article>
+<article>
+<h3>Incognito Chain · 2019–21</h3>
+<strong>$50M</strong><span class="unit">in deposits</span>
+<p>As CEO, I led our team in Vietnam from the first idea to $50 million in deposits. We also secured a partnership with Binance.</p>
+</article>
+<article>
+<h3><a href="https://zerion.io/">Zerion</a> · 2021–25</h3>
+<strong>500K</strong><span class="unit">monthly active users with funded wallets</span>
+<p>We grew the mobile wallet from zero and processed nearly <b>$2 billion</b> in trading volume. Our ecosystem campaigns engaged <b>30M+</b> users.</p>
+</article>
+</div>
+<div class="turn">
+<h3>World was the peak of my corporate career. <em>Then I went independent.</em></h3>
+<div><p>As APAC Ecosystem Lead at <a href="https://world.org/">World</a>, I explored how to reach builders in Japan and Korea. After World, I decided to focus on my own products.</p>
+<p>Today I bring those same decisions into our live sessions. We’ll pick one audience for your app, decide which features can wait and write the first message to a partner who can help you launch.</p></div>
 </div>
 </section>
 <section class="join"><div><h2>Let’s take your idea <em>into the world.</em></h2><p>Come with a rough idea. Leave with a working app, a clear audience and a launch plan for your first market.</p></div>
