@@ -61,9 +61,9 @@
         #act-2 [role=tooltip] li + li:before {content:' · '}
       }
     </style>
-  </head>
+  <script defer src="/account.js"></script><style>booga-account{position:fixed;top:19px;left:185px;z-index:46;color:white;background:#102635;border-radius:30px}@media(max-width:720px){booga-account{left:180px}}@media(max-width:640px){booga-account{top:10px;left:103px}} @media print{booga-account{display:none}}</style></head>
   <body>
-    <div id="root"></div>
+    <booga-account compact></booga-account><div id="root"></div>
   <script>
       if (true) {
         const home = document.createElement('a')

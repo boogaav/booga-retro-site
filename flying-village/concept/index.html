@@ -31,7 +31,7 @@
   </script>
   <link rel="stylesheet" href="/flying-village/styles.css">
   <script type="module" src="/flying-village/village.js"></script>
-</head>
+<script defer src="/account.js"></script><style>@media(max-width:980px){#mast{gap:9px;padding-inline:3%}#nav{gap:15px}} @media(max-width:800px){#mast booga-account{margin-left:auto}#mast .reader{margin-left:0}} @media(max-width:500px){#mast .reader .icon{display:block;width:18px;height:18px}#mast .reader span{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}#mast .reader{width:36px;height:36px;justify-content:center;padding:0}} @media print{booga-account{display:none}}</style></head>
 <body>
   <a class="skip" href="#assembly">Skip to the assembly</a>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -44,9 +44,9 @@
     <a href="../" class="brand" aria-label="Flying Villages home"><img src="/flying-village/emblem.svg" alt="" width="56" height="40"><span>Flying Villages</span></a>
     <nav id="nav" aria-label="Main">
       <a href="#village">The village</a><a href="#assembly">Assembly</a><a href="#charter">Charter</a>
-      <a class="mobile-only" href="/flying-village/civ0/">Original journey</a><a class="mobile-only" href="/flying-village/account/">My account</a>
+      <a class="mobile-only" href="/flying-village/civ0/">Original journey</a><a class="mobile-only" href="/flying-village/account/">Charter account</a>
     </nav>
-    <a class="reader" href="/flying-village/paper/"><svg class="icon"><use href="#book"/></svg><span>Read Volume I</span></a>
+    <booga-account compact></booga-account><a class="reader" href="/flying-village/paper/"><svg class="icon"><use href="#book"/></svg><span>Read Volume I</span></a>
     <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
   </header>
   <main>
@@ -141,7 +141,7 @@
   </main>
   <footer>
     <a class="brand" href="#arrival"><img loading="lazy" src="/flying-village/emblem.svg" alt="" width="50" height="36"> Flying Villages</a>
-    <nav aria-label="Footer"><a href="/flying-village/civ0/">Original journey</a><a href="/flying-village/account/">My account</a><a href="https://booga.me/">By Booga ↗</a></nav>
+    <nav aria-label="Footer"><a href="/flying-village/civ0/">Original journey</a><a href="/flying-village/account/">Charter account</a><a href="https://booga.me/">By Booga ↗</a></nav>
   </footer>
   <dialog id="viewer" aria-labelledby="caption">
     <form method="dialog"><button aria-label="Close gallery" autofocus><svg class="icon"><use href="#close"/></svg></button></form>
