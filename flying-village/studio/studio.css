@@ -109,3 +109,15 @@ dialog .row{padding:8px 0;border-bottom:1px solid #e1e8ec}#url{width:100%;paddin
  #stage{position:sticky;top:0;align-self:start;height:max(675px,100svh - 70px)}
  #cost-open{padding:11px 14px}.check{padding:11px 0}
 }
+.medium{display:flex;margin:15px 0 0;font-size:13px;gap:16px;align-items:center}
+.medium b{border-bottom:2px solid #137872;padding:6px 0}
+.medium a{color:#326984}
+.medium+#tabs{margin-top:10px}
+[data-water] #view{top:0;height:100%}
+[data-water] #stage{background:#d4e8f0}
+[data-water] #scale,[data-water] #readout,[data-water] #hint{background:#f5fcfce6;border-radius:12px;padding:6px 10px}
+[data-water] #readout{max-width:360px}
+[data-water] #hint{bottom:22%}
+[data-water] #shapes svg{height:31px}
+@media(max-width:650px){[data-water] #readout{padding:4px}[data-water] #scale{top:15%}}
+@media(max-width:650px){[data-water] .tools{bottom:23%;right:2%;padding:2px}[data-water] .tools button{height:28px;width:30px}}

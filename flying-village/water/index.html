@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floating Village — 3D constructor</title>
+<meta name="description" content="Build a travelling village and explore how shape, population, supply duration and weather change the draft, range and energy budgets.">
+
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../studio/studio.css">
+<script defer src="/account.js"></script><style>@media(max-width:615px){nav .concept{display:none}} @media(max-width:465px){#share span{display:none}nav{gap:8px}} @media(max-width:400px){.logo{display:none}strong{font-size:16px}#share{padding-inline:8px}} @media(max-width:355px){header{padding-inline:2%}strong{font-size:14px}nav{gap:5px}} @media print{booga-account{display:none}}</style></head><body data-water>
+<header><a class="logo" href="../" aria-label="Flying Village home"><svg width="40" height="32" viewBox="0 0 40 32"><path d="M2 22 14 9l4 4 7-10 13 19-18 7Z M2 22l18-3 18 3M10 21 25 3l-5 16v10" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a><strong><a href="../">Floating Village</a></strong><span class="tag">Constructor</span>
+<nav><a href="../concept/" class="concept">Concept ↗</a><a href="../paper/#purpose-and-evidence-boundary" target="_blank" rel="noopener" aria-label="White paper, Volume I (opens in new tab)">White paper ↗</a><booga-account compact></booga-account><button id="share">Share<span> design</span> ↗</button></nav></header>
+<main>
+<aside class="controls">
+<div class="top"><h1>Design your village</h1><button id="reset">Reset</button></div>
+<div class="medium"><a id="switch" href="../studio/">Flying ↗</a><b>Floating</b></div>
+<div id="tabs" role="group" aria-label="Design controls"></div>
+<div id="settings">
+<div id="shapes" role="group" aria-label="Hull shape">
+<button data-shape="0"><svg viewBox="0 0 80 40"><path transform="translate(0 4)" d="M3 0 12 -3H66L77 0 66 3H12Z"/><path transform="translate(0 36)" d="M3 0 12 -3H66L77 0 66 3H12Z"/></svg>Twin hull</button><button data-shape="1"><svg viewBox="0 0 80 40"><path transform="translate(0 4)" d="M3 0 12 -3H66L77 0 66 3H12Z"/><path transform="translate(0 20)" d="M3 0 12 -3H66L77 0 66 3H12Z"/><path transform="translate(0 36)" d="M3 0 12 -3H66L77 0 66 3H12Z"/></svg>Trimaran</button><button data-shape="2"><svg viewBox="0 0 80 40"><path transform="translate(0 4)" d="M3 0 12 -3H66L77 0 66 3H12Z"/><path transform="translate(0 14.666666666666666)" d="M3 0 12 -3H66L77 0 66 3H12Z"/><path transform="translate(0 25.333333333333332)" d="M3 0 12 -3H66L77 0 66 3H12Z"/><path transform="translate(0 36)" d="M3 0 12 -3H66L77 0 66 3H12Z"/></svg>Four hulls</button></div>
+<div id="fields"></div><label id="failure" hidden><input type="checkbox" id="loss">Reserve enough lift for the largest cell</label>
+</div>
+<div id="help"></div>
+</aside>
+<section id="stage" aria-label="Interactive model">
+<canvas id="view" tabindex="0" aria-label="3D floating village. Drag to orbit, pinch or scroll to zoom. Arrow keys rotate."></canvas>
+<div class="modes" role="group" aria-label="Model view"><button data-mode="0">Underway</button><button data-mode="1">Deck</button><button data-mode="2">Hulls</button></div>
+<div id="scale"></div><div id="hint">Drag to orbit · Scroll to zoom</div>
+<div class="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home" aria-label="Reset camera" title="Reset camera">⌂</button></div>
+<div id="fallback" hidden><p>WebGL 2 is unavailable. You can still change the design, check its budgets and export the model.</p></div>
+<div class="stageFoot"><div id="readout"><span id="homeCount"></span><span id="cellCount"></span><span id="volume"></span></div>
+<button id="save">Download full model ↓</button></div></section>
+<button id="mobile-cost"></button><a id="compact" href="#checks"></a><aside class="results" id="checks">
+<div class="top"><h2>Design checks</h2><button id="method">Method ↗</button></div>
+<div id="result" aria-live="polite"></div>
+<button id="cost-open" aria-haspopup="dialog"><span>Estimated build · USD <span>↗</span></span><b id="price"></b><small id="per-resident"></small><span>View costs &amp; edit rates →</span></button>
+<div id="endurance"></div><div id="budgets"></div>
+<button id="details">View load breakdown <span>↗</span></button>
+<button id="size">Find a matching size <span>→</span></button>
+<p id="feedback" role="status"></p>
+<p class="note">Early design estimates. These checks cannot establish stability, seaworthiness or safe passage.</p>
+</aside>
+</main>
+<dialog id="cost-dialog" aria-labelledby="cost-heading">
+<form method="dialog"><button aria-label="Close cost estimate">×</button></form>
+<h2 id="cost-heading">Build estimate</h2>
+<p>One prototype · USD · Illustrative rates</p>
+<div class="cost-summary"><strong id="cost-total"></strong><span id="cost-range"></span><div id="cost-scope"></div></div>
+<p id="cost-status">This design fails one or more checks. The price covers the selected configuration. Fixing the shortfall may change the cost substantially.</p>
+<div class="cost-line cost-head"><span>Item &amp; quantity</span><span>Unit rate</span><span>Subtotal</span></div>
+<div id="cost-fields"></div>
+<div class="cost-actions"><button id="cost-reset">Reset rates</button><button id="csv">Download CSV ↓</button></div>
+<h3>What the estimate covers</h3>
+<p>Illustrative installed costs for one vessel. Engineering applies to components, then contingency applies to both. The range varies component rates by −30% and +70%. All rates are editable assumptions without shipyard quotes.</p><p>Excludes port infrastructure, classification, certification, financing, taxes, operations and resupply. A design that fails a check is priced as shown.</p></dialog>
+<dialog id="report"><form method="dialog"><button aria-label="Close">×</button></form><div id="body"></div></dialog>
+<dialog id="sharing"><form method="dialog"><button aria-label="Close">×</button></form><h2>Share this design</h2><p>This link restores the design settings, cost assumptions, view and camera. Save it to keep this iteration.</p><input id="url" readonly aria-label="Design link"><button id="copy">Copy link</button></dialog>
+<script type="module" src="../studio/model.js"></script></body></html>
