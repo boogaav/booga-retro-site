@@ -1,29 +1,58 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flying Village — Model studio</title>
-<meta name="description" content="Design a flying mountain. Shape the ridge, place homes on its terraces and look inside the shell at the helium cells.">
-<meta property="og:image" content="https://fv.booga.me/art/preview.jpg?v=mountain">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="./studio.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flying Village — A mountain in the sky</title>
+<meta name="description" content="A proposal for a village that travels between ports. Explore the terraces, open the 3D model and read Vision &amp; Civilisation, the full research paper.">
+<meta name="theme-color" content="#030c19">
+<link rel="canonical" href="https://booga.me/flying-village/">
+<meta property="og:title" content="Flying Village — A mountain in the sky">
+<meta property="og:image" content="https://booga.me/flying-village/dawn.webp">
+<link rel="icon" href="./emblem.svg">
+<link rel="preload" href="./dawn.webp" as="image">
+<link rel="stylesheet" href="./landing.css">
+<script>
+function savedLink(){
+ const h=location.hash
+ if(/^#(height|tiers|homes|cells|view|angle|polar|zoom)=/.test(h))location.replace('./studio/'+h)
+ else if(/^#(act-[1-5]|ports)$/.test(h))location.replace('./civ0/'+h)
+ else if(/^#(assembly|charter|arrival|village|volume)$/.test(h))location.replace('./concept/'+h)
+}
+savedLink();addEventListener('hashchange',savedLink)
+</script>
 </head><body>
-<header><a class="logo" href="https://booga.me/" aria-label="Booga home"><svg width="40" height="32" viewBox="0 0 40 32"><path d="M2 22 14 9l4 4 7-10 13 19-18 7Z M2 22l18-3 18 3M10 21 25 3l-5 16v10" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a><strong>Flying Village</strong><span class="tag">Model studio</span>
-<nav><a href="https://fv.booga.me/" class="concept">Concept ↗</a><a href="./paper/#purpose-and-evidence-boundary" target="_blank" rel="noopener" aria-label="White paper, Volume I (opens in new tab)">White paper ↗</a><button id="share">Share<span> design</span> ↗</button></nav></header>
+<header>
+<a class="brand" href="#top"><svg width="39" height="30" viewBox="0 0 40 32" aria-hidden="true"><path d="M2 22 14 9l4 4 7-10 13 19-18 7Z M2 22l18-3 18 3M10 21 25 3l-5 16v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Flying Village</a>
+<nav id="nav"><a href="./concept/">Concept</a><a href="#where">Where it docks</a><a href="./concept/#assembly">Assembly</a><a href="./paper/">White paper</a></nav>
+<a class="button" href="./studio/">3D studio <span>↗</span></a><button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+</header>
 <main>
-<section id="stage" aria-label="Interactive model">
-<canvas id="view" tabindex="0" aria-label="3D flying mountain. Drag to orbit, pinch or scroll to zoom. Arrow keys rotate."></canvas>
-<div class="modes" role="group" aria-label="Model view"><button data-mode="0">Exterior</button><button data-mode="1">Cutaway</button><button data-mode="2">Lift cells</button></div>
-<div id="hint">Drag to orbit · Scroll to zoom</div>
-<div class="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home" aria-label="Reset camera" title="Reset camera">⌂</button></div>
-<div id="fallback" hidden><img src="core.webp" alt="Section through the village showing the helium cells"><p>The 3D editor needs WebGL 2. This is a still preview.</p></div>
+<section class="hero" id="top">
+<img src="./dawn.webp" fetchpriority="high" alt="Concept of a terraced mountain floating above the clouds at sunrise">
+<div><h1>Flying Village</h1><p>What if your whole neighbourhood could travel?</p></div>
+<a class="scroll" href="#inside">Explore the concept <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" fill="none"><path d="M10 2v15m-6-6 6 6 6-6"/></svg></a>
 </section>
-<aside>
-<div class="top"><span>Design parameters</span><button id="reset">Reset</button></div>
-<h1>Flying mountain</h1>
-<p id="description">A protective shell holds the helium cells. Homes and gardens follow the slopes.</p>
-<div id="fields"></div>
-<button id="save">Download 3D model <span>↓</span></button>
-<p class="note">Concept geometry only. Lift, stability and structural loads haven’t been tested.</p>
-</aside>
+<section id="inside" aria-label="How the village would work">
+<div class="stage"><div class="model"><img src="./art/core.webp" alt="Cutaway of enclosed lift cells" loading="lazy"><canvas aria-hidden="true"></canvas></div></div>
+<div class="steps">
+<article><small>01 &nbsp; / &nbsp; The village</small><h2>A hillside<br> you can take<br> with you.</h2><p>Imagine moving to another part of the world and keeping your neighbours. Homes, gardens and a shared kitchen would travel together on the terraces of a hollow mountain.</p><a href="./concept/">See life on the slopes →</a></article>
+<article><small>02 &nbsp; / &nbsp; The structure</small><h2>Inside the<br> mountain.</h2><p>Behind the paths and front doors, a lightweight frame would hold separate helium cells. The outer shell would shield them from weather and debris.</p><a href="./studio/#view=1">Inspect the cutaway →</a></article>
+<article><small>03 &nbsp; / &nbsp; The open question</small><h2>Can it lift<br> a village?</h2><p>That depends on how much gas the shell can hold and what everything weighs, down to the water in each garden. This is a design study. Lift and stability are still unproven.</p><a href="./studio/#view=2">Experiment in 3D →</a></article>
+</div>
+</section>
+<section class="place">
+<div class="intro"><small>On the terraces</small><h2>Home is a short walk away.</h2><p>Follow the garden path past your neighbour’s kitchen. A few steps farther, a shared terrace becomes a classroom in the morning and an assembly hall at night.</p></div>
+<img class="wide" loading="lazy" src="./art/terraces.webp" alt="Residents outside timber homes on a garden path overlooking islands">
+<div class="port" id="where"><img loading="lazy" src="./art/port.webp" alt="A boarding bridge between a coastal terminal and the village">
+<div><small>Ports on Earth</small><h2>Where would<br> it go?</h2><p>The idea is to travel between partner ports. A bridge to the lowest terrace would let people step ashore, receive supplies or leave independently.</p><p>No route or launch site has been chosen. A first trial could happen on the ground, with neighbours living on a full-size section of the street.</p><a href="./civ0/#ports">Explore the proposed route map →</a></div></div>
+</section>
+<section class="paper"><img src="./art/volume.webp" alt="" loading="lazy">
+<div><small>White paper &nbsp; / &nbsp; Volume I</small><h2>Vision &amp;<br> Civilisation</h2><p>Who decides when to move? Who takes the night shift? Read the full research draft on how a travelling community might govern itself.</p><a class="button" href="./paper/#purpose-and-evidence-boundary">Read the white paper <span>→</span></a>
+<a class="secondary" href="./concept/#assembly">Take a seat in the assembly →</a></div></section>
 </main>
-<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2>Share this design</h2><p>This link restores the shape, view and camera. Save it to keep this iteration.</p><input id="url" readonly aria-label="Design link"><button id="copy">Copy link</button></dialog>
-<script type="module" src="./model.js"></script></body></html>
+<footer><div><strong>Flying Village</strong><p>A concept by <a href="https://booga.me/">Booga</a>.<br> AI-generated architectural views.</p></div>
+<div><a href="./concept/">The concept</a><a href="./studio/">3D studio</a><a href="./paper/">Full white paper</a></div>
+<div><a href="./civ0/">Original journey</a><a href="./concept/#charter">Founding charter</a><a href="./workshop.html">Group workshop</a></div>
+<div><a href="./concept/#assembly">Assembly</a><a href="./account/">My account</a><a href="#top">Back to top ↑</a></div></footer>
+<script type="module" src="./motion.js"></script>
+</body></html>

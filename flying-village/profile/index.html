@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script type="importmap">{"imports":{"/flying-village/assets/index-D1NAAd3d.js":"/flying-village/assets/civ0-958099f77b7f.js"}}</script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/flying-village/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1018" />
+
+    <!-- These tags are rewritten per participant by server/index.mjs for a
+         published /<username> page, so each must stay on ONE line. -->
+    <title>Flying Villages · CIV-0</title>
+    <link rel="canonical" href="https://booga.me/flying-village/profile/" />
+    <meta name="description" content="Not an aircraft carrying buildings — a mobile civic institution. Scroll into the village, stress-test its constitution, and sign the draft charter. This page is the beginning of CIV-0." />
+
+    <!-- link previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Flying Villages" />
+    <meta property="og:url" content="https://booga.me/flying-village/" />
+    <meta property="og:title" content="Flying Villages · CIV-0" />
+    <meta property="og:description" content="Not an aircraft carrying buildings — a mobile civic institution. Scroll into the village, stress-test its constitution, and sign the draft charter. This page is the beginning of CIV-0." />
+    <meta property="og:image" content="https://booga.me/flying-village/art/preview.jpg?v=mountain">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1672">
+    <meta property="og:image:height" content="941">
+    <meta property="og:image:alt" content="Concept view of a flying mountain with homes and gardens on its slopes">
+    <meta name="twitter:image" content="https://booga.me/flying-village/art/preview.jpg?v=mountain">
+    <meta name="twitter:image:alt" content="Concept view of a flying mountain with homes and gardens on its slopes">
+    <meta property="og:locale" content="en_GB" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Flying Villages · CIV-0" />
+    <meta name="twitter:description" content="Not an aircraft carrying buildings — a mobile civic institution. Scroll into the village, stress-test its constitution, and sign the draft charter. This page is the beginning of CIV-0." />
+    <script type="module" crossorigin src="/flying-village/assets/civ0-958099f77b7f.js"></script>
+    <link rel="modulepreload" crossorigin href="/flying-village/assets/rolldown-runtime-C_s2cVnS.js">
+    <link rel="modulepreload" crossorigin href="/flying-village/assets/jsx-runtime-CMaQg7dW.js">
+    <link rel="stylesheet" crossorigin href="/flying-village/assets/index-DuPh_70j.css">
+    <style>
+      /* Rotated containers surround each calendar button. Only the buttons
+         should take part in pointer hit testing. */
+      [aria-label="Civic calendar: twelve months"] .absolute.inset-0 { pointer-events:none }
+      [aria-label="Civic calendar: twelve months"] button { pointer-events:auto }
+      #act-2 li:has([aria-expanded="true"]) { z-index:3 }
+      #act-2 [role=tooltip] { pointer-events:none }
+      #act-2 canvas ~ p { pointer-events:none }
+      .return-home {position:fixed;left:44px;top:20px;z-index:45;padding:10px 14px;border-radius:25px;background:#0d283be0;color:#fff;font:12px Arial,sans-serif;text-decoration:none}
+      @media(max-width:640px) {
+        #act-3 {overflow-x:clip}
+        .return-home {left:12px;top:10px}
+        .return-home span {display:none}
+        .return-home::after {content:'Home'}
+        button.group[aria-expanded] > .label-caps:first-child {display:none}
+        button.group[aria-expanded] .label-caps {font-size:10px;letter-spacing:.105em}
+        .pointer-events-auto:has(> button.group[aria-expanded]) {display:flex;flex-direction:column;align-items:end;max-width:100%}
+        #act-2 canvas ~ ul li:has([aria-expanded="true"]) {position:static}
+        #act-2 canvas ~ ul li:has([aria-expanded="true"]) button {position:absolute;left:inherit;top:inherit}
+        #act-2 [role=tooltip] {top:auto!important;bottom:0!important;left:0!important;right:0!important;width:100%;padding:8px 12px}
+        #act-2 [role=tooltip] p {margin-bottom:2px}
+        #act-2 [role=tooltip] li {display:inline;font-size:11px}
+        #act-2 [role=tooltip] li + li:before {content:' · '}
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+  <script>
+      if (false) {
+        const home = document.createElement('a')
+        home.innerHTML = '← <span>Flying Villages</span>'
+        home.setAttribute('aria-label','Flying Villages home')
+        home.href = '../'
+        home.className = 'return-home'
+        document.body.append(home)
+        // The former homepage mounts asynchronously. Wait for the section
+        // and its fonts before navigating to a saved act or the map frame.
+        const goToAct = async () => {
+          const hash = location.hash.slice(1)
+          if (!/^(act-[1-5]|ports)$/.test(hash)) return
+          const id = hash === 'ports' ? 'act-2' : hash
+          for (let frame = 0; frame < 120 && !document.getElementById(id); ++frame) {
+            await new Promise(requestAnimationFrame)
+          }
+          const target = document.getElementById(id)
+          if (!target) return
+          await new Promise(requestAnimationFrame)
+          await document.fonts.ready
+          if (location.hash !== '#'+hash) return
+          if (hash === 'ports') {
+            const track = target.firstElementChild
+            if (track.querySelector('.sticky')) {
+              const start = track.getBoundingClientRect().top + scrollY
+              scrollTo({top:start + (track.offsetHeight-innerHeight)*.81, behavior:'instant'})
+            } else target.querySelector('canvas')?.scrollIntoView({block:'center',behavior:'instant'})
+          } else target.scrollIntoView({behavior:'instant'})
+        }
+        window.addEventListener('load',goToAct)
+        window.addEventListener('hashchange',goToAct)
+      }
+    </script>
+  </body>
+</html>

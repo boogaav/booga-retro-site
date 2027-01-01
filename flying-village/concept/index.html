@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Flying Villages — Vision &amp; Civilisation</title>
+  <meta name="theme-color" content="#f7f9fb">
+  <meta name="description" content="What if your village could fly? Explore a mobile community, question its AI adviser, and put its founding charter to the test. A research project by Booga.">
+  <link rel="canonical" href="https://booga.me/flying-village/concept/">
+  <link rel="icon" href="/flying-village/emblem.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flying Villages — Vision &amp; Civilisation">
+  <meta property="og:url" content="https://booga.me/flying-village/">
+  <meta property="og:description" content="Imagine a village that moves. Take a seat in the assembly and decide how to share a home in the sky.">
+  <meta property="og:image" content="https://booga.me/flying-village/art/preview.jpg?v=mountain">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta property="og:image:alt" content="Concept view of a flying mountain with homes and gardens on its slopes">
+  <meta name="twitter:image" content="https://booga.me/flying-village/art/preview.jpg?v=mountain">
+  <meta name="twitter:image:alt" content="Concept view of a flying mountain with homes and gardens on its slopes">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/flying-village/art/arrival.webp" as="image" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/flying-village/assets/inter-latin-wght-normal-Dx4kXJAl.woff2">
+  <script>
+    function followOriginalLink() {
+      if (/^#act-[1-5]$/.test(location.hash)) location.replace('/flying-village/civ0/'+location.hash)
+    }
+    followOriginalLink()
+    window.addEventListener('hashchange', followOriginalLink)
+  </script>
+  <link rel="stylesheet" href="/flying-village/styles.css">
+  <script type="module" src="/flying-village/village.js"></script>
+</head>
+<body>
+  <a class="skip" href="#assembly">Skip to the assembly</a>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 9V3h6m8 0h6v6m0 6v6h-6m-8 0H2v-6"/></symbol>
+  </svg>
+  <header id="mast">
+    <a href="../" class="brand" aria-label="Flying Villages home"><img src="/flying-village/emblem.svg" alt="" width="56" height="40"><span>Flying Villages</span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#village">The village</a><a href="#assembly">Assembly</a><a href="#charter">Charter</a>
+      <a class="mobile-only" href="/flying-village/civ0/">Original journey</a><a class="mobile-only" href="/flying-village/account/">My account</a>
+    </nav>
+    <a class="reader" href="/flying-village/paper/"><svg class="icon"><use href="#book"/></svg><span>Read Volume I</span></a>
+    <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+  </header>
+  <main>
+    <section id="arrival" aria-labelledby="title">
+      <div class="sky">
+        <img class="sky-art" src="/flying-village/art/arrival.webp" alt="Concept view of a flying mountain with terraced homes above a coastal inlet" fetchpriority="high">
+      </div>
+      <div class="welcome">
+        <p class="label line">CIV-0 &nbsp; / &nbsp; Concept study</p>
+        <h1 id="title">Flying<br><em>Villages</em></h1>
+        <p class="dek">A mountain in the sky. Homes and gardens climb its slopes. Helium cells lie hidden inside.</p>
+        <a href="#village" class="btn">Explore the village <svg class="icon down"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="plate">
+        <button class="view" data-image="arrival" aria-label="Explore six concept views of the village">
+          <svg class="icon"><use href="#eye"/></svg> <span>View gallery &nbsp; / &nbsp; 06</span>
+        </button>
+      </div>
+    </section>
+    <section class="spread section" id="village" aria-labelledby="life-title">
+      <div class="spread-head">
+        <p class="label line">01 &nbsp; / &nbsp; The village</p>
+        <h2 id="life-title">Life on <em>the slopes.</em></h2>
+        <p class="intro">Follow the path up from the port. It passes kitchen gardens, front doors and a terrace where neighbours meet for breakfast. Under your feet, a lightweight shell encloses the balloons that would lift the village.</p>
+      </div>
+      <div class="folio">
+        <div class="illustration">
+          <img loading="lazy" id="scene" src="/flying-village/art/core.webp" width="1200" height="800" alt="Cutaway showing helium cells behind the inhabited slopes">
+          <button class="view" id="enlarge" data-image="core" aria-label="Open this view in the gallery"><svg class="icon"><use href="#eye"/></svg></button>
+        </div>
+        <div class="chapters" id="chapters">
+          <details open name="story" data-scene="core"><summary><span>01</span> Inside the mountain</summary>
+            <p>In this cutaway, the outer panels are open so you can see the separate helium cells. In flight, the shell would shield them from weather and debris. Maintenance crews would reach them from narrow internal walkways.</p>
+            <p>Could the cells lift the frame, the gardens and everyone aboard? Would the village stay level in a crosswind? Both questions remain open.</p>
+          </details>
+          <details name="story" data-scene="terraces"><summary><span>02</span> The terraces</summary>
+            <p>The footpath is the village street. It widens outside the shared kitchen, where a long table doubles as a meeting place. A first experiment on the ground could test a full-size stretch of this street with neighbours living along it.</p>
+            <a class="text-link" href="/flying-village/civ0/#act-3">Spend a year aboard <svg class="icon"><use href="#arrow"/></svg></a>
+          </details>
+          <details name="story" data-scene="cabin"><summary><span>03</span> A private cabin</summary>
+            <p>Each home sits on the outside of the shell. A window looks out across the islands. A folding desk, built-in storage and a door that shuts out the noise of the path make a small room feel private.</p>
+          </details>
+          <details name="story" data-scene="port"><summary><span>04</span> A port on Earth</summary>
+            <p>A short bridge connects the lowest terrace to a hillside port. The right to leave depends on that crossing. Can you get home without waiting for the whole village to change course?</p>
+            <a class="text-link" href="/flying-village/civ0/#ports">Explore the route map <svg class="icon"><use href="#arrow"/></svg></a>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="assembly" aria-labelledby="assembly-title">
+      <div class="section">
+        <div class="spread-head">
+          <p class="label line">02 &nbsp; / &nbsp; CIV-0 &nbsp; · &nbsp; Simulation</p>
+          <h2 id="assembly-title">Take a seat in <em>the assembly.</em></h2>
+          <p class="intro">Should every resident have the right to demand a second plan? Question the village AI, choose a motion and hear from the neighbour who has to live with it.</p>
+        </div>
+        <div class="cases" role="group" aria-label="Choose a hearing"></div>
+        <div class="hearing" id="hearing"><noscript>Enable JavaScript to try a hearing, or <a href="/flying-village/paper/#6-4-ai-in-government">read about the limits of AI</a>.</noscript></div>
+        <div class="workshop"><p>Try the rule with your neighbours.</p><a class="text-link" id="worksheet" href="/flying-village/workshop.html">Open the group exercise ↗</a></div>
+        <div class="note"><span>Fictional cases. Dialogue drafted with Gemini Helium and edited in advance. Your choices stay in this tab.</span> <a href="/flying-village/paper/#6-4-ai-in-government">§6.4 &nbsp; AI in government ↗</a></div>
+      </div>
+    </section>
+    <section class="section" id="charter" aria-labelledby="charter-title">
+      <div class="charter-grid">
+        <div>
+          <p class="label line">03 &nbsp; / &nbsp; The founding charter</p>
+          <h2 id="charter-title">What travels<br><em>with you?</em></h2>
+          <p class="intro">A change of course should never cost you the right to privacy, a fair hearing or a way home. The draft charter sets out fifteen promises residents can hold the village to.</p>
+          <a class="btn" href="/flying-village/civ0/#act-5">Read &amp; sign the draft <svg class="icon"><use href="#arrow"/></svg></a>
+          <p class="fine">Signing saves your name on this device. Publishing a participant page is optional.</p>
+        </div>
+        <div id="articles">
+          <p class="label">Selected articles &nbsp; / &nbsp; v0.1</p>
+          <details name="article"><summary><span>04</span>The right to life and exit</summary><p>The village protects life and provides a safe, practical route to leave. Transport, identity documents and earned property may not be withheld as punishment.</p></details>
+          <details name="article"><summary><span>05</span>Privacy and data</summary><p>Residents control intimate information. Civic systems collect the minimum data required for defined purposes and are subject to audit and appeal.</p></details>
+          <details name="article"><summary><span>06</span>Democratic authority</summary><p>Public authority comes from residents under this charter. Operational expertise does not create unlimited political power.</p></details>
+          <details name="article"><summary><span>08</span>Work and care</summary><p>All work is safe, fairly rewarded and open to collective representation. Care work is recognized as essential civic infrastructure.</p></details>
+          <details name="article"><summary><span>12</span>Emergency powers</summary><p>Emergency authority is narrow, time-limited, recorded and automatically reviewed. Permanent emergency government is prohibited.</p></details>
+          <p><a href="/flying-village/paper/#17-draft-founding-charter-v0-1">Read all 15 articles ↗</a></p>
+        </div>
+      </div>
+    </section>
+    <section id="volume" aria-labelledby="volume-title">
+      <img loading="lazy" src="/flying-village/art/volume.webp" alt="Concept view of a flying mountain above coastal islands at dusk">
+      <div>
+        <p class="label">The white paper &nbsp; / &nbsp; Volume I</p>
+        <h2 id="volume-title">Vision &amp; <em>Civilisation</em></h2>
+        <p>The research behind Flying Villages, from daily rituals to emergency powers. This is a speculative proposal. Whether a village of this kind can fly remains an open question.</p>
+        <a class="btn pale" href="/flying-village/paper/"><svg class="icon"><use href="#book"/></svg>Read the full paper</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#arrival"><img loading="lazy" src="/flying-village/emblem.svg" alt="" width="50" height="36"> Flying Villages</a>
+    <nav aria-label="Footer"><a href="/flying-village/civ0/">Original journey</a><a href="/flying-village/account/">My account</a><a href="https://booga.me/">By Booga ↗</a></nav>
+  </footer>
+  <dialog id="viewer" aria-labelledby="caption">
+    <form method="dialog"><button aria-label="Close gallery" autofocus><svg class="icon"><use href="#close"/></svg></button></form>
+    <img alt="" id="full-image" draggable="false">
+    <div><button id="previous" aria-label="Previous view"><svg class="icon back"><use href="#arrow"/></svg></button><span id="caption" aria-live="polite" aria-atomic="true"></span><button id="next" aria-label="Next view"><svg class="icon"><use href="#arrow"/></svg></button></div>
+    <p class="gallery-note">AI-generated concept views · Flight feasibility remains unproven</p>
+  </dialog>
+</body>
+</html>

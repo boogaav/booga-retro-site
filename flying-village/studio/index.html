@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flying Village — Model studio</title>
+<meta name="description" content="Design a flying mountain. Shape the ridge, place homes on its terraces and look inside the shell at the helium cells.">
+<meta property="og:image" content="https://booga.me/flying-village/art/preview.jpg?v=mountain">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./studio.css">
+</head><body>
+<header><a class="logo" href="../" aria-label="Flying Village home"><svg width="40" height="32" viewBox="0 0 40 32"><path d="M2 22 14 9l4 4 7-10 13 19-18 7Z M2 22l18-3 18 3M10 21 25 3l-5 16v10" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a><strong>Flying Village</strong><span class="tag">Model studio</span>
+<nav><a href="../concept/" class="concept">Concept ↗</a><a href="../paper/#purpose-and-evidence-boundary" target="_blank" rel="noopener" aria-label="White paper, Volume I (opens in new tab)">White paper ↗</a><button id="share">Share<span> design</span> ↗</button></nav></header>
+<main>
+<section id="stage" aria-label="Interactive model">
+<canvas id="view" tabindex="0" aria-label="3D flying mountain. Drag to orbit, pinch or scroll to zoom. Arrow keys rotate."></canvas>
+<div class="modes" role="group" aria-label="Model view"><button data-mode="0">Exterior</button><button data-mode="1">Cutaway</button><button data-mode="2">Lift cells</button></div>
+<div id="hint">Drag to orbit · Scroll to zoom</div>
+<div class="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="home" aria-label="Reset camera" title="Reset camera">⌂</button></div>
+<div id="fallback" hidden><img src="core.webp" alt="Section through the village showing the helium cells"><p>The 3D editor needs WebGL 2. This is a still preview.</p></div>
+</section>
+<aside>
+<div class="top"><span>Design parameters</span><button id="reset">Reset</button></div>
+<h1>Flying mountain</h1>
+<p id="description">A protective shell holds the helium cells. Homes and gardens follow the slopes.</p>
+<div id="fields"></div>
+<button id="save">Download 3D model <span>↓</span></button>
+<p class="note">Concept geometry only. Lift, stability and structural loads haven’t been tested.</p>
+</aside>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2>Share this design</h2><p>This link restores the shape, view and camera. Save it to keep this iteration.</p><input id="url" readonly aria-label="Design link"><button id="copy">Copy link</button></dialog>
+<script type="module" src="./model.js"></script></body></html>

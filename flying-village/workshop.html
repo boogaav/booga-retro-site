@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A right to a second plan — Flying Villages</title>
+  <link rel="icon" href="/flying-village/emblem.svg">
+  <link rel="stylesheet" href="/flying-village/styles.css">
+  <style>
+    body{color:var(--ink);padding:0 5vw 4em}
+    nav,main{max-width:800px;margin:auto}
+    nav{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:2em auto 4em}
+    nav a{font-size:15px}.btn{margin:0;padding:.9em 1.35em;font-size:14px}
+    h1{font-size:clamp(42px,5vw,66px);line-height:1.02;margin:.45em 0 .38em;letter-spacing:-.052em}
+    h2{font-size:clamp(26px,3vw,34px);margin:.4em 0}
+    p{font-size:16px;color:var(--muted)}
+    .intro{color:var(--ink)}
+    section{border-block:1px solid var(--rule);padding:1.65em 0;margin:1.7em 0}
+    blockquote{font:italic 380 23px/1.37 var(--display);letter-spacing:-.02em;margin:.7em 0}
+    label{display:block;font-weight:560;line-height:1.4;margin:1.6em 0 .65em}
+    label span{font:500 13px var(--mono);color:var(--rust);padding-right:1em}
+    textarea{display:block;width:100%;resize:vertical;padding:.8em;border:1px solid var(--rule);border-radius:4px;font:inherit;min-height:5em;background:#fffefa;color:var(--ink)}
+    .answer{display:none;white-space:pre-wrap;overflow-wrap:anywhere}
+    p.fine{max-width:none;margin:2em 0}
+    p a{text-decoration:underline;color:var(--ink)}
+    small{color:var(--muted);font-size:13px}
+    @page{margin:15mm}
+    @media print {
+      body{background:white;padding:0;font-size:11pt}
+      nav,textarea,.fine,.text-link{display:none}
+      .answer{display:block;min-height:1.3cm;border-bottom:1px solid #94a4a5}
+      .label,small{font-size:8pt}h1{font-size:29pt}h2{font-size:19pt}
+      p,.intro,label{font-size:11pt;line-height:1.4}
+      section{margin:1em 0;padding:1em 0}
+      blockquote{font-size:14pt}
+      .row{break-inside:avoid}label{margin-top:1em}
+      .check{margin-top:1.3em}
+    }
+  </style>
+</head>
+<body>
+  <nav><a href="/flying-village/concept/#assembly">← Back to the assembly</a><button type="button" class="btn" onclick="window.print()">Print worksheet</button></nav>
+  <main>
+    <p class="label line">Flying Villages &nbsp; / &nbsp; CIV-0 &nbsp; · &nbsp; Field test</p>
+    <h1>A right to a <em>second plan</em></h1>
+    <p class="intro">Try this proposed rule with a group. Before a vote, anyone affected by an AI recommendation can ask for a workable alternative. A resident must explain who pays the cost of each plan and how to challenge the result.</p>
+    <section>
+      <p class="label" id="case">The hearing</p>
+      <h2 id="title"></h2><p id="brief"></p>
+      <blockquote id="advice"></blockquote>
+      <small>Fictional AI proposal &nbsp; / &nbsp; <a id="source"></a></small>
+    </section>
+    <p>Choose a chair, a resident affected by the decision and an independent reviewer. Read the proposal aloud. Have everyone vote privately before hearing the resident’s objection. Keep the first vote hidden until the second one is in.</p>
+    <div class="row"><label for="objection"><span>01</span>Resident · What did the adviser miss? Who carries the cost?</label><textarea id="objection" rows="2"></textarea><div class="answer"></div></div>
+    <div class="row"><label for="alternative"><span>02</span>Chair · Offer a second plan. Whose day changes now?</label><textarea id="alternative" rows="2"></textarea><div class="answer"></div></div>
+    <div class="row"><label for="appeal"><span>03</span>Reviewer · Which right is at stake? Who can stop or reverse the decision?</label><textarea id="appeal" rows="2"></textarea><div class="answer"></div></div>
+    <div class="row"><label for="result"><span>04</span>Vote again · What changed between the votes, and why?</label><textarea id="result" rows="2"></textarea><div class="answer"></div></div>
+    <p class="check"><strong>Test the rule.</strong> Ask the person who lost the vote to explain how they could appeal. If the answer depends on the same person who made the decision, revise the process and try again.</p>
+    <p class="fine">This exercise is a proposed addition to CIV-0. The original <a href="/flying-village/paper/#17-draft-founding-charter-v0-1">draft charter</a> is unchanged. Notes stay on this page. Print a copy before leaving if you want to keep them.</p>
+    <a href="/flying-village/concept/#assembly" class="text-link">Return to the assembly →</a>
+  </main>
+  <script type="module">
+    import {hearings} from './hearings.js'
+    const $ = id=>document.getElementById(id)
+    const key = new URL(location.href).searchParams.get('case')
+    const entry = hearings.find(h=>h.name.toLowerCase()===key) || hearings[0]
+    $('case').textContent = 'Hearing  /  '+entry.name
+    $('title').textContent = entry.title
+    $('brief').textContent = entry.brief
+    $('advice').textContent = '“'+entry.advice+'”'
+    $('source').href = '/flying-village/paper/#'+entry.link
+    $('source').textContent = 'Draft charter, Article '+entry.article+' ↗'
+    function prepareNotes(){
+      document.querySelectorAll('textarea').forEach(field=>field.nextElementSibling.textContent=field.value)
+    }
+    window.addEventListener('beforeprint',prepareNotes)
+    document.addEventListener('input',prepareNotes)
+  </script>
+</body>
+</html>
