@@ -30,9 +30,10 @@
 <div id="fallback" hidden><p>WebGL 2 is unavailable. You can still change the design, check its budgets and export the model.</p></div>
 <div class="stageFoot"><div id="readout"><span id="homeCount"></span><span id="cellCount"></span><span id="volume"></span></div>
 <button id="save">Download full model ↓</button></div></section>
-<a id="compact" href="#checks"></a><aside class="results" id="checks">
+<button id="mobile-cost"></button><a id="compact" href="#checks"></a><aside class="results" id="checks">
 <div class="top"><h2>Design checks</h2><button id="method">Method ↗</button></div>
 <div id="result" aria-live="polite"></div>
+<button id="cost-open" aria-haspopup="dialog"><span>Estimated build · USD <span>↗</span></span><b id="price"></b><small id="per-resident"></small><span>View costs &amp; edit rates →</span></button>
 <div id="endurance"></div><div id="budgets"></div>
 <button id="details">View load breakdown <span>↗</span></button>
 <button id="size">Find a matching size <span>→</span></button>
@@ -40,6 +41,21 @@
 <p class="note">Early design estimates. These checks cannot establish flight safety or survival time.</p>
 </aside>
 </main>
+<dialog id="cost-dialog" aria-labelledby="cost-heading">
+<form method="dialog"><button aria-label="Close cost estimate">×</button></form>
+<h2 id="cost-heading">Build estimate</h2>
+<p>One prototype · USD · Illustrative rates</p>
+<div class="cost-summary"><strong id="cost-total"></strong><span id="cost-range"></span><div id="cost-scope"></div></div>
+<p id="cost-status">This design fails one or more checks. The price covers the selected configuration. Fixing the shortfall may change the cost substantially.</p>
+<div class="cost-line cost-head"><span>Item &amp; quantity</span><span>Unit rate</span><span>Subtotal</span></div>
+<div id="cost-fields"></div>
+<div class="cost-actions"><button id="cost-reset">Reset rates</button><button id="csv">Download CSV ↓</button></div>
+<h3>What the estimate covers</h3>
+<p>Installed components and an initial helium inventory at the selected fill limit. Gas volume is priced at 15 °C and 1 atm. Engineering applies to components, then contingency applies to both. The range shows the effect of changing all component rates by −30% or +70% while keeping the percentage add-ons fixed.</p>
+<p>The range is a sensitivity test. Custom airframe, fabric, housing, equipment and integration rates are speculative assumptions. No supplier has quoted this design. Costs exclude purpose-built hangars, ports, certification, financing, tax, operations and resupply.</p>
+<h3>Price references</h3>
+<p>The helium assumption allows $18/m³ against a 2025 US base price of about $12/m³ before surcharges (<a target="_blank" rel="noopener" href="https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-helium.pdf">USGS</a>). The $2.80/W solar and $500/kWh battery defaults use ground installations for context (<a target="_blank" rel="noopener" href="https://www.energy.gov/cmei/systems/quarterly-solar-industry-update">DOE solar data</a>, <a target="_blank" rel="noopener" href="https://www.nrel.gov/docs/fy23osti/85332.pdf#page=19">NREL storage projections</a>). Airborne hardware may cost substantially more.</p>
+</dialog>
 <dialog id="report"><form method="dialog"><button aria-label="Close">×</button></form><div id="body"></div></dialog>
-<dialog id="sharing"><form method="dialog"><button aria-label="Close">×</button></form><h2>Share this design</h2><p>This link restores the design settings, view and camera. Save it to keep this iteration.</p><input id="url" readonly aria-label="Design link"><button id="copy">Copy link</button></dialog>
+<dialog id="sharing"><form method="dialog"><button aria-label="Close">×</button></form><h2>Share this design</h2><p>This link restores the design settings, cost assumptions, view and camera. Save it to keep this iteration.</p><input id="url" readonly aria-label="Design link"><button id="copy">Copy link</button></dialog>
 <script type="module" src="./model.js"></script></body></html>
